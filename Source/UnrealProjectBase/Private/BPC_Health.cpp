@@ -1,0 +1,64 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#include "BPC_Health.h"
+
+// Sets default values for this component's properties
+UBPC_Health::UBPC_Health()
+{
+	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
+	// off to improve performance if you don't need them.
+	PrimaryComponentTick.bCanEverTick = false;
+
+	// ...
+}
+
+void UBPC_Health::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
+{
+	if (Damage <= 0.0f || IsDead())
+	{
+		return;
+	}
+
+	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
+
+	if (IsDead())
+	{
+		OnDeath.Broadcast();
+	}
+}
+
+// Called when the game starts
+void UBPC_Health::BeginPlay()
+{
+	Super::BeginPlay();
+
+	CurHealth = MaxHealth;
+
+	if (AActor *Owner = GetOwner())
+	{
+		Owner->OnTakeAnyDamage.AddDynamic(this, &UBPC_Health::HandleTakeDamage);
+	}
+}
+
+// Called every frame
+void UBPC_Health::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	// ...
+}
+
+void UBPC_Health::Heal(float HealAmount)
+{
+	if (HealAmount <= 0.0f || IsDead())
+	{
+		return;
+	}
+
+	CurHealth = FMath::Clamp(CurHealth + HealAmount, 0.0f, MaxHealth);
+}
+
+void UBPC_Health::ResetHealth()
+{
+	CurHealth = MaxHealth;
+}
