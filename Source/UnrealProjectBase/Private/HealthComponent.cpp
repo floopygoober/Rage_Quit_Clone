@@ -1,9 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "BPC_Health.h"
+#include "HealthComponent.h"
 
 // Sets default values for this component's properties
-UBPC_Health::UBPC_Health()
+UHealthComponent::UHealthComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
@@ -12,7 +12,7 @@ UBPC_Health::UBPC_Health()
 	// ...
 }
 
-void UBPC_Health::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
+void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
 {
 	if (Damage <= 0.0f || IsDead())
 	{
@@ -28,7 +28,7 @@ void UBPC_Health::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDa
 }
 
 // Called when the game starts
-void UBPC_Health::BeginPlay()
+void UHealthComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -36,19 +36,19 @@ void UBPC_Health::BeginPlay()
 
 	if (AActor *Owner = GetOwner())
 	{
-		Owner->OnTakeAnyDamage.AddDynamic(this, &UBPC_Health::HandleTakeDamage);
+		Owner->OnTakeAnyDamage.AddDynamic(this, &UHealthComponent::HandleTakeDamage);
 	}
 }
 
 // Called every frame
-void UBPC_Health::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)
+void UHealthComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
 }
 
-void UBPC_Health::Heal(float HealAmount)
+void UHealthComponent::Heal(float HealAmount)
 {
 	if (HealAmount <= 0.0f || IsDead())
 	{
@@ -58,7 +58,7 @@ void UBPC_Health::Heal(float HealAmount)
 	CurHealth = FMath::Clamp(CurHealth + HealAmount, 0.0f, MaxHealth);
 }
 
-void UBPC_Health::ResetHealth()
+void UHealthComponent::ResetHealth()
 {
 	CurHealth = MaxHealth;
 }

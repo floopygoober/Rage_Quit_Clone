@@ -4,18 +4,18 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "BPC_Health.generated.h"
+#include "HealthComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
-class UBPC_Health : public UActorComponent
+class UHealthComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
 protected:
 	// Sets default values for this component's properties
-	UBPC_Health();
+	UHealthComponent();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Health")
 	float CurHealth;
