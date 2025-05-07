@@ -13,23 +13,6 @@ class ABaseChaosImpact : public AActor
 {
 	GENERATED_BODY()
 
-public:
-	// Sets default values for this actor's properties
-	ABaseChaosImpact();
-
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
-
-public:
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
-	void StunInRadius();
-	void DamageInRadius();
-	void ChaosExplosion();
-	void CausePushInRadius();
-
 private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<class URadialVector> RadialVector;
@@ -45,4 +28,26 @@ private:
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<class UFMODAudioComponent> FmodAudioComponent;
+
+	float Radius = 80.0f;
+	float ExplosionForce = 500.0f;
+	float Damage = 1.0f;
+	float ChaosDamage = 75000.0f;
+	
+public:
+	// Sets default values for this actor's properties
+	ABaseChaosImpact(float NewRadius, float NewExplosionForce, float NewDamage, float NewChaosDamage);
+
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+
+	void StunInRadius(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
+	void DamageInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit);
+	void ChaosExplosion(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
+	void CausePushInRadius(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
+
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
 };
