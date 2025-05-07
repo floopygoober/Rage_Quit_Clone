@@ -7,11 +7,7 @@
 
 UShieldComponent::UShieldComponent()
 {
-	if (!GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()))
-	{
-		CreateDefaultSubobject<UHealthComponent>(TEXT("Health"));
-	}
-
+	
 }
 
 void UShieldComponent::BeginPlay()
@@ -19,6 +15,19 @@ void UShieldComponent::BeginPlay()
 	Super::BeginPlay();
 
 	// create sphere around enemy, set radius
+	if (AActor* Owner = GetOwner())
+	{
+		if (UHealthComponent* ExistingHealth = Owner->FindComponentByClass<UHealthComponent>(); !ExistingHealth)
+		{
+			// Dynamically add UHealthComponent at runtime
+			if (UHealthComponent* NewHealth = NewObject<UHealthComponent>(Owner))
+			{
+				NewHealth->RegisterComponent();
+				Owner->AddInstanceComponent(NewHealth); // Optional: for editor/serialization visibility
+			}
+		}
+	}
+	
 	if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
 	{
 		SetStaticMesh(MeshAsset.Object);

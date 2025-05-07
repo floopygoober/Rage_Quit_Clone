@@ -22,7 +22,10 @@ protected:
 	float CurHealth;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	float MaxHealth;
+	float MaxHealth = 100;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+	bool OneSave;
 
 	UFUNCTION()
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
