@@ -29,22 +29,24 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<class UFMODAudioComponent> FmodAudioComponent;
 
+	
 	float Radius = 80.0f;
 	float ExplosionForce = 500.0f;
 	float Damage = 1.0f;
 	float ChaosDamage = 75000.0f;
 	
 public:
+	ABaseChaosImpact();
 	// Sets default values for this actor's properties
 	ABaseChaosImpact(float NewRadius, float NewExplosionForce, float NewDamage, float NewChaosDamage);
 
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	void StunInRadius(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
+	void StunInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit);
 	void DamageInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit);
-	void ChaosExplosion(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
-	void CausePushInRadius(float Radius, float ExplosionForce, float Damage, float ChaosDamage);
+	void ChaosExplosion(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit);
+	void CausePushInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit);
 
 
 protected:
