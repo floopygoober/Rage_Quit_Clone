@@ -7,6 +7,7 @@
 #include "HealthComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChange, float, NewHealth);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class UHealthComponent : public UActorComponent
@@ -21,7 +22,10 @@ protected:
 	float CurHealth;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	float MaxHealth;
+	float MaxHealth = 100;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+	bool OneSave;
 
 	UFUNCTION()
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
@@ -48,4 +52,7 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FOnHealthChange OnHealthChange;
 };

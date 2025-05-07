@@ -29,6 +29,7 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<class UFMODAudioComponent> FmodAudioComponent;
 
+	
 	float Radius = 80.0f;
 	float ExplosionForce = 500.0f;
 	float Damage = 1.0f;

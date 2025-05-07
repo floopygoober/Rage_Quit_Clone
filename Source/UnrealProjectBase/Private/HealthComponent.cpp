@@ -18,8 +18,17 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	{
 		return;
 	}
+	
+	if (Damage >= 10.0f && !IsDead())
+	{
+		OnHealthChange.Broadcast(0);
+		OnDeath.Broadcast();
+		return;
+	}
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
+
+	OnHealthChange.Broadcast(CurHealth);
 
 	if (IsDead())
 	{
