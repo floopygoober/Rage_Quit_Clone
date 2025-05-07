@@ -10,9 +10,6 @@ ABaseChaosImpact::ABaseChaosImpact()
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-
-	// create components
-	SetRootComponent(FieldSystemComponent);
 }
 
 // Called when the game starts or when spawned
@@ -23,10 +20,15 @@ void ABaseChaosImpact::BeginPlay()
 
 ABaseChaosImpact::ABaseChaosImpact(float NewRadius, float NewExplosionForce, float NewDamage, float NewChaosDamage)
 {
+	PrimaryActorTick.bCanEverTick = true;
+
 	Radius = NewRadius;
 	ExplosionForce = NewExplosionForce;
 	Damage = NewDamage;
 	ChaosDamage = NewChaosDamage;
+	
+	// create components
+	SetRootComponent(FieldSystemComponent);
 }
 
 // Called every frame
@@ -35,10 +37,7 @@ void ABaseChaosImpact::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
-void ABaseChaosImpact::StunInRadius(float Radius, 
-	float ExplosionForce, 
-	float Damage, 
-	float ChaosDamage)
+void ABaseChaosImpact::StunInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit)
 {
 }
 
@@ -67,16 +66,10 @@ void ABaseChaosImpact::DamageInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>
 	}
 }
 
-void ABaseChaosImpact::ChaosExplosion(float Radius, 
-	float ExplosionForce, 
-	float Damage, 
-	float ChaosDamage)
+void ABaseChaosImpact::ChaosExplosion(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit)
 {
 }
 
-void ABaseChaosImpact::CausePushInRadius(float Radius, 
-	float ExplosionForce, 
-	float Damage, 
-	float ChaosDamage)
+void ABaseChaosImpact::CausePushInRadius(const TArray<TEnumAsByte<EObjectTypeQuery>>& CollisionProfilesToHit)
 {
 }
