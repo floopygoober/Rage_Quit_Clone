@@ -18,7 +18,7 @@ protected:
 	// Sets default values for this component's properties
 	UHealthComponent();
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Health")
+	UPROPERTY(BlueprintReadWrite, Category = "Health")
 	float CurHealth;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
@@ -26,10 +26,6 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	bool OneSave;
-
-	UFUNCTION()
-	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
-												AController *InstigatedBy, AActor *DamageCauser);
 
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -52,6 +48,10 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
+
+	UFUNCTION(BlueprintCallable, Category = "Health")
+	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
+												AController *InstigatedBy, AActor *DamageCauser);
 	
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChange OnHealthChange;
