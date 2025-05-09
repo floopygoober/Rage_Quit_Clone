@@ -23,10 +23,6 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-
-	// create a delegate to send off notifications to any subscribers
-	// if you're dead, rise again. literally undead urself.
-	virtual void RespawnInRadius();
 	
 	// add a health component so this can be damaged.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Health")
