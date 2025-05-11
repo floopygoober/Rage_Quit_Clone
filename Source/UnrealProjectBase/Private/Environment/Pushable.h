@@ -10,6 +10,8 @@
 #include "Interfaces/Interactable.h"
 #include "Pushable.generated.h"
 
+class UHealthComponent;
+
 UCLASS()
 class APushable : public AActor, public IInteractable
 {

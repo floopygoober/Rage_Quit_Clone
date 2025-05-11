@@ -12,6 +12,19 @@ UHealthComponent::UHealthComponent()
 	// ...
 }
 
+// Called when the game starts
+void UHealthComponent::BeginPlay()
+{
+	Super::BeginPlay();
+
+	CurHealth = MaxHealth;
+
+	if (AActor *Owner = GetOwner())
+	{
+		Owner->OnTakeAnyDamage.AddDynamic(this, &UHealthComponent::HandleTakeDamage);
+	}
+}
+
 void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
 {
 	if (Damage <= 0.0f || IsDead())
@@ -33,19 +46,6 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	if (IsDead())
 	{
 		OnDeath.Broadcast();
-	}
-}
-
-// Called when the game starts
-void UHealthComponent::BeginPlay()
-{
-	Super::BeginPlay();
-
-	CurHealth = MaxHealth;
-
-	if (AActor *Owner = GetOwner())
-	{
-		Owner->OnTakeAnyDamage.AddDynamic(this, &UHealthComponent::HandleTakeDamage);
 	}
 }
 

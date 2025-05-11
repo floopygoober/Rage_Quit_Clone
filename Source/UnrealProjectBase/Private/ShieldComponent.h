@@ -26,7 +26,10 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UMaterialInstanceDynamic* ShieldMaterialInstance;
 
+	UPROPERTY()
 	UMaterialInstanceDynamic* ShieldMaterialDynamicInstance;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;
 
 protected:

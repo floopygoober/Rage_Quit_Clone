@@ -26,6 +26,10 @@ void UShieldComponent::BeginPlay()
 			}
 		}
 	}
+	else
+	{
+		return;
+	}
 	
 	if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
 	{
@@ -47,7 +51,7 @@ void UShieldComponent::BeginPlay()
 	Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
 }
 
-void UShieldComponent::UpdateShieldValue(float NewHealth)
+void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
 	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
 }
