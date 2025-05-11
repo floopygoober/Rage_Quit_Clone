@@ -2,7 +2,6 @@
 
 
 #include "ShieldComponent.h"
-
 #include "Kismet/KismetMaterialLibrary.h"
 
 UShieldComponent::UShieldComponent()

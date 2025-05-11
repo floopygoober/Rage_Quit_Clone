@@ -17,6 +17,7 @@ public class UnrealProjectBase : ModuleRules
 			"EnhancedInput", 
 			"FieldSystemEngine", 
 			"FMODStudio",
+			"Niagara",
 		});
 	}
 }
