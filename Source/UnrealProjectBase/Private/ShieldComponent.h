@@ -12,25 +12,25 @@
 /**
  * 
  */
-UCLASS(BlueprintType)
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class UShieldComponent : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 
 public:
 	UShieldComponent();
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float ShieldRadius = 100;
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	UMaterialInstanceDynamic* ShieldMaterialInstance;
-
 	UPROPERTY()
 	UMaterialInstanceDynamic* ShieldMaterialDynamicInstance;
+
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
+	float LaunchPlayerForce = 30000.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;
+
+	UFUNCTION(BlueprintCallable)
+	void SetShield(const bool bIsShieldUp);
 
 protected:
 	// Called when the game starts or when spawned

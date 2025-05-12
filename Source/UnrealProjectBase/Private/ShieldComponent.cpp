@@ -6,7 +6,23 @@
 
 UShieldComponent::UShieldComponent()
 {
-	
+	if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
+	{
+		UStaticMeshComponent::SetStaticMesh(MeshAsset.Object);
+		UStaticMeshComponent::SetCollisionProfileName(TEXT("Shield"));
+	}
+}
+
+void UShieldComponent::SetShield(const bool bIsShieldUp)
+{
+	if (bIsShieldUp)
+	{
+		SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	}
+	else
+	{
+		SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
 }
 
 void UShieldComponent::BeginPlay()
@@ -25,33 +41,27 @@ void UShieldComponent::BeginPlay()
 				Owner->AddInstanceComponent(NewHealth); // Optional: for editor/serialization visibility
 			}
 		}
+		
+		Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
+
+		// Create dynamic material instance
+		ShieldMaterialDynamicInstance = UKismetMaterialLibrary::CreateDynamicMaterialInstance(GetWorld(), GetMaterial(0));
+		if (ShieldMaterialDynamicInstance)
+		{
+			SetMaterial(0, ShieldMaterialDynamicInstance);
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Failed to create dynamic material instance from Material0"));
+		}
+
+		// connect to health take damage delegate
+		Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
 	}
-	else
-	{
-		return;
-	}
-	
-	if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
-	{
-		SetStaticMesh(MeshAsset.Object);
-		const float AdjustedRadius = ShieldRadius / 50.0f;
-		const FVector AdjustedRadiusVector = FVector(AdjustedRadius, AdjustedRadius, AdjustedRadius);
-		SetWorldScale3D(AdjustedRadiusVector);
-	}
-
-	Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
-
-	// Create dynamic material instance 
-	ShieldMaterialDynamicInstance = UKismetMaterialLibrary::CreateDynamicMaterialInstance(GetWorld(), ShieldMaterialInstance);
-
-	// set material as overlay
-	SetOverlayMaterial(ShieldMaterialDynamicInstance);
-
-	// connect to health take damage delegate
-	Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
 }
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
 	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
+	SetShield(NewHealth >= 1);
 }
