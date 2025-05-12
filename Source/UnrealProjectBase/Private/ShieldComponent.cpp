@@ -6,6 +6,8 @@
 
 UShieldComponent::UShieldComponent()
 {
+	// if there's no static mesh, add a new one, make it a sphere
+	// either way, set collision profile to be sure
 	if (!GetStaticMesh())
 	{
 		if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
@@ -25,7 +27,7 @@ void UShieldComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// create sphere around enemy, set radius
+	// create health component if there isn't already one
 	if (AActor* Owner = GetOwner())
 	{
 		if (UHealthComponent* ExistingHealth = Owner->FindComponentByClass<UHealthComponent>(); !ExistingHealth)
@@ -39,17 +41,14 @@ void UShieldComponent::BeginPlay()
 		}
 		
 		Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
+		Health->OneSave = true;
 
-		// Create dynamic material instance
-		ShieldMaterialDynamicInstance = UKismetMaterialLibrary::CreateDynamicMaterialInstance(GetWorld(), GetMaterial(0));
-		if (ShieldMaterialDynamicInstance)
+		// Create dynamic material instance, set
+		if (!ShieldMaterialDynamicInstance)
 		{
-			SetMaterial(0, ShieldMaterialDynamicInstance);
+			ShieldMaterialDynamicInstance = UKismetMaterialLibrary::CreateDynamicMaterialInstance(GetWorld(), GetMaterial(0));
 		}
-		else
-		{
-			UE_LOG(LogTemp, Warning, TEXT("Failed to create dynamic material instance from Material0"));
-		}
+		SetMaterial(0, ShieldMaterialDynamicInstance);
 
 		// connect to health take damage delegate
 		Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
