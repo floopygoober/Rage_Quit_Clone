@@ -6,23 +6,19 @@
 
 UShieldComponent::UShieldComponent()
 {
-	if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
+	if (!GetStaticMesh())
 	{
-		UStaticMeshComponent::SetStaticMesh(MeshAsset.Object);
-		UStaticMeshComponent::SetCollisionProfileName(TEXT("Shield"));
+		if (ConstructorHelpers::FObjectFinder<UStaticMesh> MeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere")); MeshAsset.Succeeded())
+		{
+			UStaticMeshComponent::SetStaticMesh(MeshAsset.Object);
+		}
 	}
+	UStaticMeshComponent::SetCollisionProfileName(TEXT("Shield"));
 }
 
 void UShieldComponent::SetShield(const bool bIsShieldUp)
 {
-	if (bIsShieldUp)
-	{
-		SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	}
-	else
-	{
-		SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	}
+	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 }
 
 void UShieldComponent::BeginPlay()

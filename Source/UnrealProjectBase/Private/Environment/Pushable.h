@@ -25,13 +25,13 @@ public:
 
 // components
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
-	TObjectPtr<UStaticMeshComponent> Mesh;
+	UStaticMeshComponent* Mesh;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
-	TObjectPtr<UFMODAudioComponent> Swoosh;
+	UFMODAudioComponent* Swoosh;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
-	TObjectPtr<UNiagaraComponent> TravelTrail;
+	UNiagaraComponent* TravelTrail;
 
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")

@@ -13,9 +13,18 @@ APushable::APushable()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// create components
-	Mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
-	Swoosh = CreateDefaultSubobject<UFMODAudioComponent>("Swoosh");
-	TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("TravelTrail");
+	if (Mesh = Cast<UStaticMeshComponent>(GetComponentByClass(UStaticMeshComponent::StaticClass())); !Mesh)
+	{
+		Mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
+	}
+	if (Swoosh = Cast<UFMODAudioComponent>(GetComponentByClass(UFMODAudioComponent::StaticClass())); !Swoosh)
+	{
+		Swoosh = CreateDefaultSubobject<UFMODAudioComponent>("Swoosh");
+	}
+	if (TravelTrail = Cast<UNiagaraComponent>( GetComponentByClass(UNiagaraComponent::StaticClass())); !TravelTrail)
+	{
+		TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("TravelTrail");
+	}
 	
 	RootComponent = Mesh;
 
