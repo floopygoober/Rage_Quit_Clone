@@ -24,8 +24,6 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	float MaxHealth = 100;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	bool OneSave;
 
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -33,6 +31,9 @@ protected:
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+	bool OneSave;
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void Heal(float HealAmount);

@@ -41,6 +41,8 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
 
+	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Health decreased");
+	
 	OnHealthChange.Broadcast(CurHealth);
 
 	if (IsDead())
