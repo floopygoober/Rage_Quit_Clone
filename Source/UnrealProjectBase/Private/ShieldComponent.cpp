@@ -2,6 +2,9 @@
 
 
 #include "ShieldComponent.h"
+
+#include "GameFramework/Character.h"
+#include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMaterialLibrary.h"
 
 UShieldComponent::UShieldComponent()
@@ -15,7 +18,11 @@ UShieldComponent::UShieldComponent()
 			UStaticMeshComponent::SetStaticMesh(MeshAsset.Object);
 		}
 	}
+	UPrimitiveComponent::SetNotifyRigidBodyCollision(true);
 	UStaticMeshComponent::SetCollisionProfileName(TEXT("Shield"));
+
+	//link onhit to launchplayer
+	OnComponentHit.AddUniqueDynamic(this, &UShieldComponent::LaunchPlayer);
 }
 
 void UShieldComponent::SetShield(const bool bIsShieldUp)
@@ -59,4 +66,15 @@ void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
 	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
 	SetShield(NewHealth >= 1);
+}
+
+void UShieldComponent::LaunchPlayer(UPrimitiveComponent* HitComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+{
+	if (ACharacter* OtherCharacter = Cast<ACharacter>(OtherActor))
+	{
+		FVector LaunchVector = -1 * LaunchPlayerForce * Hit.ImpactNormal;
+		LaunchVector = LaunchVector.RotateAngleAxis(-LaunchPlayerAngle, GetRightVector());
+		OtherCharacter->LaunchCharacter(LaunchVector, true, true);
+	}
 }

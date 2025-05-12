@@ -24,7 +24,10 @@ public:
 	UMaterialInstanceDynamic* ShieldMaterialDynamicInstance;
 
 	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
-	float LaunchPlayerForce = 30000.0f;
+	float LaunchPlayerForce = 600.0f;
+	
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
+	float LaunchPlayerAngle = 30.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;
@@ -39,4 +42,7 @@ protected:
 private:
 	UFUNCTION()
 	void UpdateShieldValue(float NewHealth);
+
+	UFUNCTION()
+	void LaunchPlayer(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
 };
