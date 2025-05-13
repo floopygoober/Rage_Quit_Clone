@@ -8,6 +8,7 @@
 #include "NiagaraComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
+#include "Interfaces/UniqueHit.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
@@ -35,17 +36,13 @@ public:
 
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
-	float SendForce = 30000.0f;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
-	float RageSendForce = 50000.0f;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
-	TSubclassOf<ABaseChaosImpact> HitImpulse;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
-	TSubclassOf<ABaseChaosImpact> RageHitImpulse;
+	const UImpactData* HitImpactParams;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables",
 		meta=(ToolTip="Angle used to prevent pushables from exploding on collision with the floor. /n I don't advise changing this."))
 	float MinDownAngleToHit = 10.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Tunables")
+	int PushableHealth = 1;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups",
 		meta=(ToolTip="Sound played when the object ends its travel path and explodes. /n Seperate to the explosion sound. /n No rage version."))
@@ -54,7 +51,12 @@ public:
 	UNiagaraSystem* RageTravelTrail;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups")
 	UNiagaraSystem* RegularTravelTrail;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "DONT TOUCH FOR NOW")
+	UClass* ImpactClass;
 	
+	UFUNCTION(BlueprintCallable)
+	void SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData);
 	
 protected:
 	virtual void BeginPlay() override;
@@ -65,9 +67,9 @@ protected:
 	FVector NormalImpulse,
 	const FHitResult& Hit);
 
-	UFUNCTION()
-	void SendIt(AActor* Sender, const bool RageSend = false);
-
+	UFUNCTION(BlueprintCallable)
+	void Explode();
+	
 	UFUNCTION()
 	virtual void OnMouseEnter_Implementation() override;
 	UFUNCTION()
@@ -77,6 +79,6 @@ protected:
 
 private:
 	bool bIsRageSend = false;
-	bool bIsTravelling = false;
 	bool bIsSent = false;
+	TArray<AActor*> ActorsToAvoid;
 };

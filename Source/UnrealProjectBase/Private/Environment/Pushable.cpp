@@ -4,6 +4,7 @@
 #include "Environment/Pushable.h"
 
 #include "FMODBlueprintStatics.h"
+#include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
 // Sets default values
@@ -30,13 +31,40 @@ APushable::APushable()
 
 	// bind events
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
+	SetRootComponent(Mesh);
 }
 
 // Called when the game starts or when spawned
 void APushable::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	Mesh->SetSimulatePhysics(true);
+
+	// Mesh->GetBodyInstance()->bLockXRotation
+	Mesh->BodyInstance.bLockRotation = true;
+	Mesh->BodyInstance.bLockRotation = true;
+	Mesh->BodyInstance.bLockXRotation = true;
+	Mesh->BodyInstance.bLockYRotation = true;
+}
+
+void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData)
+{
+	HitImpactParams = HitImpactData;
+	Swoosh->Play();
+	TravelTrail->Activate();
+
+	const FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
+
+	FVector ForceVector;
+	if (SenderToPushable.X >= SenderToPushable.Y)
+	{
+		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (HitImpactParams->PushForce), 0.0f, 0.0f);
+	}
+	else
+	{
+		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (HitImpactParams->PushForce), 0.0f);
+	}
+	Mesh->AddForce(ForceVector, NAME_None, true);
 }
 
 void APushable::OnHit(AActor* HitActor,
@@ -44,37 +72,38 @@ void APushable::OnHit(AActor* HitActor,
 	FVector NormalImpulse,
 	const FHitResult& Hit)
 {
-	if (bIsTravelling)
+	if (GetVelocity().Length() > 1.0f)
 	{
 		// if angle between down vector and collision is greater than MinDownAngle,
 		// prevents exploding on contact with floor
 		if (UKismetMathLibrary::DegAcos(UE::Geometry::Dot(Hit.Normal, GetActorUpVector())) >= MinDownAngleToHit)
 		{
-			UClass* PlayerClass = LoadClass<AActor>(nullptr, TEXT("/Game/Prototype/Blueprints/Characters/Player/BP_FirstPersonCharacter.BP_FirstPersonCharacter_C"));
-			
-			if (HitActor->GetClass() != PlayerClass)
+			ActorsToAvoid.Add(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
+			if (ActorsToAvoid.Contains(OtherActor) == false)
 			{
-				Swoosh->Stop();
-				const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
-					GetWorld()->SpawnActor(bIsRageSend ? RageHitImpulse : HitImpulse));
-				Impact->StunInRadius();
-				Impact->DamageInRadius();
-				Impact->ChaosExplosion();
-				UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
+				PushableHealth--;
+				if (PushableHealth <= 0)
+				{
+					Explode();
+				}
+				ActorsToAvoid.AddUnique(HitActor);
 			}
-			Destroy();
 		}
 	}
 }
 
-void APushable::SendIt(AActor* Sender, const bool RageSend)
+void APushable::Explode()
 {
-	if (!bIsSent)
-	{
-		bIsRageSend = RageSend;
-		bIsTravelling = true;
-		Swoosh->Play();
-	}
+	Swoosh->Stop();
+	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
+		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
+	Impact->Initialize(HitImpactParams);
+	Impact->StunInRadius();
+	Impact->DamageInRadius();
+	Impact->ChaosExplosion();
+	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
+
+	Destroy();
 }
 
 void APushable::OnMouseEnter_Implementation()
@@ -96,6 +125,5 @@ void APushable::Interact_Implementation()
 void APushable::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 
