@@ -2,78 +2,250 @@
 
 #include "BaseChaosImpact.h"
 
+#include "FMODBlueprintStatics.h"
+#include "Data/ImpactData.h"
+#include "Environment/Pushable.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "NiagaraFunctionLibrary.h"
+#include "Components/BoxComponent.h"
+
 
 // Called when the game starts or when spawned
+ABaseChaosImpact::ABaseChaosImpact()
+{
+	PrimaryActorTick.bCanEverTick = true;
 
+	// init components
+	FieldSystemMetaDataFilter = CreateDefaultSubobject<UFieldSystemMetaDataFilter>("Field System Meta Data Filter");
+	FieldSystemComponent = CreateDefaultSubobject<UFieldSystemComponent>("Field System");
+	CullingField = CreateDefaultSubobject<UCullingField>("Culling Field");
+	
+	RadialVector = CreateDefaultSubobject<URadialVector>("Radial Vector");
+	RadialFalloff = CreateDefaultSubobject<URadialFalloff>("Radial Falloff");
+
+	BoxFalloff = CreateDefaultSubobject<UBoxFalloff>("Box Falloff");
+	UniformVector = CreateDefaultSubobject<UUniformVector>("Uniform Vector");
+	
+	SetRootComponent(FieldSystemComponent);
+}
+
+void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
+{
+	ImpactData = ImpactParams;
+}
 
 void ABaseChaosImpact::BeginPlay()
 {
 	Super::BeginPlay();
 }
 
-
-ABaseChaosImpact::ABaseChaosImpact()
-{
-	PrimaryActorTick.bCanEverTick = true;
-
-	// init components
-	RadialVector = CreateDefaultSubobject<URadialVector>("Radial Vector");
-	CullingField = CreateDefaultSubobject<UCullingField>("Culling Field");
-	RadialFalloff = CreateDefaultSubobject<URadialFalloff>("Radial Falloff");
-	FieldSystemComponent = CreateDefaultSubobject<UFieldSystemComponent>("Field System");
-}
-
-void ABaseChaosImpact::Initialize(float NewRadius, float NewExplosionForce, float NewDamage, float NewChaosDamage,
-                                  TArray<TEnumAsByte<EObjectTypeQuery>>& NewCollisionProfilesToHit)
-{
-	Radius = NewRadius;
-	ExplosionForce = NewExplosionForce;
-	Damage = NewDamage;
-	ChaosDamage = NewChaosDamage;
-	CollisionProfilesToHit = NewCollisionProfilesToHit;
-}
-
-// Called every frame
 void ABaseChaosImpact::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
 
-void ABaseChaosImpact::StunInRadius()
+TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 {
+	if (!ImpactData)
+	{
+		UE_LOG(LogTemp, Error, TEXT("ImpactData is NULL"));
+		return {};
+	}
+
+	TArray<class AActor*> OverlappedActors;
+	
+	switch (ImpactData->ChaosExplosionType)
+	{
+	case EChaosExplosionType::Radial:
+		{
+			UKismetSystemLibrary::SphereOverlapActors(GetWorld(),
+				GetActorLocation(),
+				ImpactData->Radius,
+				CollisionProfilesToHit,
+				nullptr,
+				{},
+				OverlappedActors
+				);
+		}
+	case EChaosExplosionType::Box:
+		{
+			UKismetSystemLibrary::BoxOverlapActors(GetWorld(),
+				GetActorLocation(),
+				ImpactData->BoxExtents,
+				CollisionProfilesToHit,
+				nullptr,
+				{},
+				OverlappedActors
+				);
+		}
+	}
+
+	return OverlappedActors;
 }
 
-void ABaseChaosImpact::DamageInRadius()
+void ABaseChaosImpact::StunInRadius()
 {
-	TArray<class AActor*> OverlappedActors;
-	const TArray<AActor*> ActorsToIgnore;
-	
-	UKismetSystemLibrary::SphereOverlapActors(GetWorld(), 
-		GetActorLocation(), 
-		Radius, 
-		CollisionProfilesToHit,
-		nullptr,
-		ActorsToIgnore,
-		OverlappedActors
-		);
-
+	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		UGameplayStatics::ApplyDamage(OverlappedActor,
-			Damage,
+			0,
 			nullptr,
-			nullptr,
+			this,
 			nullptr
 			);
 	}
 }
 
-void ABaseChaosImpact::ChaosExplosion()
+void ABaseChaosImpact::DamageInRadius()
 {
+	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	for (AActor* OverlappedActor : OverlappedActors)
+	{
+		if (OverlappedActor)
+		{
+			UGameplayStatics::ApplyDamage(OverlappedActor,
+				ImpactData->ExplosionDamage,
+				nullptr,
+				this,
+				nullptr
+				);
+		}
+	}
 }
 
 void ABaseChaosImpact::CausePushInRadius()
 {
+	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	
+	if (ImpactData->PushableImpactData == nullptr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Trying to push but PushableImpactData is NULL"));
+		return;
+	}
+	
+	for (AActor* OverlappedActor : OverlappedActors)
+	{
+		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
+		{
+			PushableActor->SendIt(this, ImpactData->PushForce, ImpactData->PushableImpactData);
+		}
+	}
+}
+
+void ABaseChaosImpact::CauseUniqueHitInRadius()
+{
+	// TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	// for (AActor* OverlappedActor : OverlappedActors)
+	// {
+	// 	if (OverlappedActor)
+	// 	UGameplayStatics::ApplyDamage(OverlappedActor,
+	// 		ImpactData->ExplosionDamage,
+	// 		nullptr,
+	// 		this,
+	// 		nullptr
+	// 		);
+	// }
+}
+
+void ABaseChaosImpact::ChaosExplosion()
+{
+	if (!ImpactData)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Calling chaos explosion without setting impact data."));
+		return;
+	}
+	
+	switch (ImpactData->ChaosExplosionType)
+	{
+	case EChaosExplosionType::Radial:
+		{
+			RadialFalloff->SetRadialFalloff(ImpactData->ChaosDamage,
+				1.0f,
+				1.0f,
+				0.0f,
+				ImpactData->Radius,
+				GetActorLocation(),
+				Field_FallOff_None);
+			
+			FieldSystemComponent->ApplyPhysicsField(true,
+				Field_ExternalClusterStrain,
+				FieldSystemMetaDataFilter,
+				RadialFalloff);
+
+			RadialVector->SetRadialVector(ImpactData->ExplosionForce,
+				GetActorLocation());
+
+			CullingField->SetCullingField(RadialFalloff,
+				RadialVector,
+				Field_Culling_Outside);
+		}
+	case EChaosExplosionType::Box:
+		{
+			BoxFalloff->SetBoxFalloff(ImpactData->ChaosDamage,
+				1.0f,
+				1.0f,
+				0.0f,
+				UKismetMathLibrary::MakeTransform(
+					GetActorLocation(),
+					GetActorRotation(),
+					ImpactData->BoxExtents),
+				Field_FallOff_None);
+
+			FieldSystemComponent->ApplyPhysicsField(true,
+				Field_ExternalClusterStrain,
+				FieldSystemMetaDataFilter,
+				BoxFalloff);
+
+			const FVector LaunchDirection = GetActorForwardVector().RotateAngleAxis(ImpactData->ForceAngleFromHorizontal,GetActorRightVector());
+			UniformVector->SetUniformVector(ImpactData->ExplosionForce,
+				LaunchDirection);
+			
+			CullingField->SetCullingField(BoxFalloff,
+				UniformVector,
+				Field_Culling_Outside);
+		}
+	}
+
+	ChaosExplosionEffects();
+	Destroy();
+}
+
+void ABaseChaosImpact::ChaosExplosionEffects()
+{
+	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(),
+		ImpactData->HitFMODEvent,
+		GetActorTransform(),
+		true);
+
+	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
+		ImpactData->ExplosionVfx,
+		GetActorLocation());
+
+	if (ImpactData->bShowDebug)
+	{
+		switch (ImpactData->ChaosExplosionType)
+		{
+		case EChaosExplosionType::Radial:
+			{
+				UKismetSystemLibrary::DrawDebugSphere(GetWorld(),
+					GetActorLocation(),
+					ImpactData->Radius,
+					12,
+					FColor::White,
+					5.0f);
+			}
+		case EChaosExplosionType::Box:
+			{
+				UKismetSystemLibrary::DrawDebugBox(GetWorld(),
+					GetActorLocation(),
+					ImpactData->BoxExtents,
+					FColor::White,
+					GetActorRotation(),
+					5.0f);
+			}
+		}
+	}
 }

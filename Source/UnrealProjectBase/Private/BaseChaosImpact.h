@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Data/ImpactData.h"
 #include "GameFramework/Actor.h"
 #include "Field/FieldSystemObjects.h"
 #include "Field/FieldSystemComponent.h"
@@ -14,47 +15,66 @@ class ABaseChaosImpact : public AActor
 	GENERATED_BODY()
 
 private:
+	// general field components
 	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<class URadialVector> RadialVector;
+	UFieldSystemMetaDataFilter* FieldSystemMetaDataFilter;
 	
 	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<class UCullingField> CullingField;
-	
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<class URadialFalloff> RadialFalloff;
+	UFieldSystemComponent* FieldSystemComponent;
 
 	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<class UFieldSystemComponent> FieldSystemComponent;
+	UCullingField* CullingField;
+	
+	// radial field components
+	UPROPERTY(VisibleAnywhere)
+	URadialVector* RadialVector;
+	
+	UPROPERTY(VisibleAnywhere)
+	URadialFalloff* RadialFalloff;
+
+	// box field components
+	UPROPERTY(VisibleAnywhere)
+	UBoxFalloff* BoxFalloff;
+
+	UPROPERTY(VisibleAnywhere)
+	UUniformVector* UniformVector;
 
 	UPROPERTY(VisibleAnywhere)
 	TArray<TEnumAsByte<EObjectTypeQuery>> CollisionProfilesToHit = {
 		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_WorldDynamic),
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_PhysicsBody)
+		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_PhysicsBody),
+		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn),
 	};
+
+	UPROPERTY(EditDefaultsOnly)
+	const UImpactData* ImpactData;
+
+	UFUNCTION()
+	TArray<AActor*> ImpactGetOverlappingActors() const;
 	
-	float Radius = 80.0f;
-	float ExplosionForce = 500.0f;
-	float Damage = 1.0f;
-	float ChaosDamage = 75000.0f;
 	
 public:
 	ABaseChaosImpact();
 	
 	// Sets default values for this actor's properties
-	void Initialize(float NewRadius,
-		float NewExplosionForce,
-		float NewDamage,
-		float NewChaosDamage,
-		TArray<TEnumAsByte<EObjectTypeQuery>>& NewCollisionProfilesToHit
-	);
+	UFUNCTION(BlueprintCallable)
+	void Initialize(const UImpactData* ImpactParams);
 
+	UFUNCTION(BlueprintCallable)
+	void StunInRadius();
+	UFUNCTION(BlueprintCallable)
+	void DamageInRadius();
+	UFUNCTION(BlueprintCallable)
+	void ChaosExplosion();
+	UFUNCTION()
+	void ChaosExplosionEffects();
+	UFUNCTION(BlueprintCallable)
+	void CausePushInRadius();
+	UFUNCTION(BlueprintCallable)
+	void CauseUniqueHitInRadius();
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	void StunInRadius();
-	void DamageInRadius();
-	void ChaosExplosion();
-	void CausePushInRadius();
 
 protected:
 	// Called when the game starts or when spawned
