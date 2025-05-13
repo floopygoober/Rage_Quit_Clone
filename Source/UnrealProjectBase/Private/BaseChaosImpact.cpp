@@ -29,6 +29,10 @@ ABaseChaosImpact::ABaseChaosImpact()
 	UniformVector = CreateDefaultSubobject<UUniformVector>("Uniform Vector");
 	
 	SetRootComponent(FieldSystemComponent);
+
+	FieldSystemMetaDataFilter->SetMetaDataFilterType(Field_Filter_All,
+		Field_Object_All,
+		Field_Position_CenterOfMass);
 }
 
 void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
@@ -88,6 +92,8 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 void ABaseChaosImpact::StunInRadius()
 {
 	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	if (OverlappedActors.IsEmpty()) return;
+	
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		UGameplayStatics::ApplyDamage(OverlappedActor,
@@ -102,6 +108,8 @@ void ABaseChaosImpact::StunInRadius()
 void ABaseChaosImpact::DamageInRadius()
 {
 	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	if (OverlappedActors.IsEmpty()) return;
+	
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		if (OverlappedActor)
@@ -119,6 +127,7 @@ void ABaseChaosImpact::DamageInRadius()
 void ABaseChaosImpact::CausePushInRadius()
 {
 	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	if (OverlappedActors.IsEmpty()) return;
 	
 	if (ImpactData->PushableImpactData == nullptr)
 	{
@@ -181,6 +190,11 @@ void ABaseChaosImpact::ChaosExplosion()
 			CullingField->SetCullingField(RadialFalloff,
 				RadialVector,
 				Field_Culling_Outside);
+
+			FieldSystemComponent->ApplyPhysicsField(true,
+				Field_LinearImpulse,
+				FieldSystemMetaDataFilter,
+				CullingField);
 		}
 	case EChaosExplosionType::Box:
 		{
@@ -206,6 +220,11 @@ void ABaseChaosImpact::ChaosExplosion()
 			CullingField->SetCullingField(BoxFalloff,
 				UniformVector,
 				Field_Culling_Outside);
+
+			FieldSystemComponent->ApplyPhysicsField(true,
+				Field_LinearImpulse,
+				FieldSystemMetaDataFilter,
+				CullingField);
 		}
 	}
 
@@ -215,6 +234,8 @@ void ABaseChaosImpact::ChaosExplosion()
 
 void ABaseChaosImpact::ChaosExplosionEffects()
 {
+	if (!ImpactData) return;
+	
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(),
 		ImpactData->HitFMODEvent,
 		GetActorTransform(),
