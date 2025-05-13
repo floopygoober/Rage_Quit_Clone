@@ -20,28 +20,28 @@ class UImpactData : public UDataAsset
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	FVector BoxExtents = FVector(0.0f, 0.0f, 0.0f);
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	float ForceAngleFromHorizontal = 45.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radial")
 	float Radius = 90.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Plugins")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
 	UFMODEvent* HitFMODEvent;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Plugins")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
 	UNiagaraSystem* ExplosionVfx;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	int ExplosionDamage = 1;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ChaosDamage = 75000.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 500.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pushing")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	float PushForce = 30000.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pushing")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	EChaosExplosionType ChaosExplosionType = EChaosExplosionType::Radial;
 };
