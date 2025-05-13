@@ -10,8 +10,13 @@
 /**
  * 
  */
+UENUM(BlueprintType)
+enum class EChaosExplosionTypes : uint8
+{
+	Radial UMETA(DisplayName = "Radial"),
+	Box UMETA(DisplayName = "Box")
+};
 
-enum class EChaosExplosionType : uint8;
 class UNiagaraSystem;
 class UFMODEvent;
 UCLASS(BlueprintType)
