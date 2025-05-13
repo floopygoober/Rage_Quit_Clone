@@ -38,7 +38,13 @@ APushable::APushable()
 void APushable::BeginPlay()
 {
 	Super::BeginPlay();
-	ActorsToAvoid.Add(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
+	Mesh->SetSimulatePhysics(true);
+
+	// Mesh->GetBodyInstance()->bLockXRotation
+	Mesh->BodyInstance.bLockRotation = true;
+	Mesh->BodyInstance.bLockRotation = true;
+	Mesh->BodyInstance.bLockXRotation = true;
+	Mesh->BodyInstance.bLockYRotation = true;
 }
 
 void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData)
@@ -72,7 +78,8 @@ void APushable::OnHit(AActor* HitActor,
 		// prevents exploding on contact with floor
 		if (UKismetMathLibrary::DegAcos(UE::Geometry::Dot(Hit.Normal, GetActorUpVector())) >= MinDownAngleToHit)
 		{
-			if (!ActorsToAvoid.Contains(HitActor))
+			ActorsToAvoid.Add(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
+			if (ActorsToAvoid.Contains(OtherActor) == false)
 			{
 				PushableHealth--;
 				if (PushableHealth <= 0)

@@ -52,6 +52,7 @@ private:
 	UFUNCTION()
 	TArray<AActor*> ImpactGetOverlappingActors() const;
 	
+	
 public:
 	ABaseChaosImpact();
 	
@@ -59,15 +60,21 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void Initialize(const UImpactData* ImpactParams);
 
+	UFUNCTION(BlueprintCallable)
+	void StunInRadius();
+	UFUNCTION(BlueprintCallable)
+	void DamageInRadius();
+	UFUNCTION(BlueprintCallable)
+	void ChaosExplosion();
+	UFUNCTION()
+	void ChaosExplosionEffects();
+	UFUNCTION(BlueprintCallable)
+	void CausePushInRadius();
+	UFUNCTION(BlueprintCallable)
+	void CauseUniqueHitInRadius();
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	void StunInRadius();
-	void DamageInRadius();
-	void ChaosExplosion();
-	void ChaosExplosionEffects();
-	void CausePushInRadius();
-	void CauseUniqueHitInRadius();
 
 protected:
 	// Called when the game starts or when spawned

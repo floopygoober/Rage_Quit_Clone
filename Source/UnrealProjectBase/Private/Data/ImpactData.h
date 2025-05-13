@@ -14,7 +14,7 @@
 enum class EChaosExplosionType : uint8;
 class UNiagaraSystem;
 class UFMODEvent;
-UCLASS()
+UCLASS(BlueprintType)
 class UImpactData : public UDataAsset
 {
 	GENERATED_BODY()

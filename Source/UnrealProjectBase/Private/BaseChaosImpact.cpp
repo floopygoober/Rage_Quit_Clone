@@ -9,6 +9,7 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Components/BoxComponent.h"
 
 
 // Called when the game starts or when spawned
@@ -17,11 +18,16 @@ ABaseChaosImpact::ABaseChaosImpact()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// init components
-	RadialVector = CreateDefaultSubobject<URadialVector>("Radial Vector");
-	CullingField = CreateDefaultSubobject<UCullingField>("Culling Field");
-	RadialFalloff = CreateDefaultSubobject<URadialFalloff>("Radial Falloff");
+	FieldSystemMetaDataFilter = CreateDefaultSubobject<UFieldSystemMetaDataFilter>("Field System Meta Data Filter");
 	FieldSystemComponent = CreateDefaultSubobject<UFieldSystemComponent>("Field System");
+	CullingField = CreateDefaultSubobject<UCullingField>("Culling Field");
+	
+	RadialVector = CreateDefaultSubobject<URadialVector>("Radial Vector");
+	RadialFalloff = CreateDefaultSubobject<URadialFalloff>("Radial Falloff");
 
+	BoxFalloff = CreateDefaultSubobject<UBoxFalloff>("Box Falloff");
+	UniformVector = CreateDefaultSubobject<UUniformVector>("Uniform Vector");
+	
 	SetRootComponent(FieldSystemComponent);
 }
 
@@ -112,13 +118,14 @@ void ABaseChaosImpact::DamageInRadius()
 
 void ABaseChaosImpact::CausePushInRadius()
 {
-	if (!ImpactData->PushableImpactData)
+	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
+	
+	if (ImpactData->PushableImpactData == nullptr)
 	{
-		UE_LOG(LogTemp, Error, TEXT("Trying to push but PushableImpactData is NULL"));
+		UE_LOG(LogTemp, Warning, TEXT("Trying to push but PushableImpactData is NULL"));
 		return;
 	}
 	
-	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
@@ -145,6 +152,12 @@ void ABaseChaosImpact::CauseUniqueHitInRadius()
 
 void ABaseChaosImpact::ChaosExplosion()
 {
+	if (!ImpactData)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Calling chaos explosion without setting impact data."));
+		return;
+	}
+	
 	switch (ImpactData->ChaosExplosionType)
 	{
 	case EChaosExplosionType::Radial:
@@ -219,7 +232,10 @@ void ABaseChaosImpact::ChaosExplosionEffects()
 			{
 				UKismetSystemLibrary::DrawDebugSphere(GetWorld(),
 					GetActorLocation(),
-					ImpactData->Radius);
+					ImpactData->Radius,
+					12,
+					FColor::White,
+					5.0f);
 			}
 		case EChaosExplosionType::Box:
 			{
@@ -227,7 +243,8 @@ void ABaseChaosImpact::ChaosExplosionEffects()
 					GetActorLocation(),
 					ImpactData->BoxExtents,
 					FColor::White,
-					GetActorRotation());
+					GetActorRotation(),
+					5.0f);
 			}
 		}
 	}
