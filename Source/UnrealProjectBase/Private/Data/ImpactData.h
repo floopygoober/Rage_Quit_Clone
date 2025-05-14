@@ -4,8 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
-#include "src/Core/MathFunctions.h"
-#include "src/Core/MathFunctions.h"
 #include "ImpactData.generated.h"
 
 /**
@@ -25,7 +23,6 @@ enum class EExplosionActions : uint8
 	Damage = 1 << 0,
 	Push = 1 << 1,
 	Explosion = 1 << 2,
-	BreakShield = 1 << 3,
 };
 
 class UNiagaraSystem;

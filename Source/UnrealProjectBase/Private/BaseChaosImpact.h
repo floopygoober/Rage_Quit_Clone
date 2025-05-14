@@ -69,11 +69,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ChaosExplosion();
 	UFUNCTION()
-	void ChaosExplosionEffects();
+	void ChaosExplosionEffects() const;
 	UFUNCTION(BlueprintCallable)
 	void CausePushInRadius();
-	UFUNCTION(BlueprintCallable)
-	void CauseUniqueHitInRadius();
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 

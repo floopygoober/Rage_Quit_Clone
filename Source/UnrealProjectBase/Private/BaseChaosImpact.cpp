@@ -44,6 +44,9 @@ void ABaseChaosImpact::DoAllActions()
 {
 	if (!ImpactData) return;
 	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Damage)) DamageInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Push)) CausePushInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) ChaosExplosion();
+	if (!EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) Destroy();
 }
 
 void ABaseChaosImpact::BeginPlay()
@@ -150,21 +153,6 @@ void ABaseChaosImpact::CausePushInRadius()
 	}
 }
 
-void ABaseChaosImpact::CauseUniqueHitInRadius()
-{
-	// TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
-	// for (AActor* OverlappedActor : OverlappedActors)
-	// {
-	// 	if (OverlappedActor)
-	// 	UGameplayStatics::ApplyDamage(OverlappedActor,
-	// 		ImpactData->ExplosionDamage,
-	// 		nullptr,
-	// 		this,
-	// 		nullptr
-	// 		);
-	// }
-}
-
 void ABaseChaosImpact::ChaosExplosion()
 {
 	if (!ImpactData)
@@ -238,7 +226,7 @@ void ABaseChaosImpact::ChaosExplosion()
 	Destroy();
 }
 
-void ABaseChaosImpact::ChaosExplosionEffects()
+void ABaseChaosImpact::ChaosExplosionEffects() const
 {
 	if (!ImpactData) return;
 	
