@@ -69,6 +69,8 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void DoAllActions();
 	UFUNCTION(BlueprintCallable)
+	void DoAllActionsWithDelay(float Delay = 0.0f);
+	UFUNCTION(BlueprintCallable)
 	void StunInRadius();
 	UFUNCTION(BlueprintCallable)
 	void DamageInRadius();
