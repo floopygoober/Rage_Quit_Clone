@@ -50,6 +50,17 @@ void ABaseChaosImpact::DoAllActions()
 	if (!EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) Destroy();
 }
 
+void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
+{
+	FTimerHandle TimerHandle;
+
+	GetWorldTimerManager().SetTimer(TimerHandle,
+		this,
+		&ABaseChaosImpact::DoAllActions,
+		Delay,
+		false);
+}
+
 void ABaseChaosImpact::BeginPlay()
 {
 	Super::BeginPlay();
@@ -203,7 +214,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				UKismetMathLibrary::MakeTransform(
 					GetActorLocation(),
 					GetActorRotation(),
-					ImpactData->BoxExtents * AttackScale),
+					ImpactData->BoxExtents * AttackScale / 50.0f),
 				Field_FallOff_None);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
