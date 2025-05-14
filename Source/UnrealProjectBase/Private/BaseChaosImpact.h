@@ -61,6 +61,8 @@ public:
 	void Initialize(const UImpactData* ImpactParams);
 
 	UFUNCTION(BlueprintCallable)
+	void DoAllActions();
+	UFUNCTION(BlueprintCallable)
 	void StunInRadius();
 	UFUNCTION(BlueprintCallable)
 	void DamageInRadius();

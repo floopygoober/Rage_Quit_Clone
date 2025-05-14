@@ -4,17 +4,28 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
-#include "Enums/ChaosExplosionType.h"
+#include "src/Core/MathFunctions.h"
+#include "src/Core/MathFunctions.h"
 #include "ImpactData.generated.h"
 
 /**
  * 
  */
 UENUM(BlueprintType)
-enum class EChaosExplosionTypes : uint8
+enum class EExplosionTypes : uint8
 {
 	Radial UMETA(DisplayName = "Radial"),
 	Box UMETA(DisplayName = "Box")
+};
+
+UENUM(BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
+enum class EExplosionActions : uint8
+{
+	None = 0,
+	Damage = 1 << 0,
+	Push = 1 << 1,
+	Explosion = 1 << 2,
+	BreakShield = 1 << 3,
 };
 
 class UNiagaraSystem;
@@ -25,6 +36,8 @@ class UImpactData : public UDataAsset
 	GENERATED_BODY()
 
 public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum=EExplosionActions))
+	int32 ExplosionActions = -1;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	FVector BoxExtents = FVector(0.0f, 0.0f, 0.0f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
@@ -48,5 +61,5 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	EChaosExplosionType ChaosExplosionType = EChaosExplosionType::Radial;
+	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 };

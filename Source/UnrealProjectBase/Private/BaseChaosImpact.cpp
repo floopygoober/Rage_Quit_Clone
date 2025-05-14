@@ -40,6 +40,12 @@ void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
 	ImpactData = ImpactParams;
 }
 
+void ABaseChaosImpact::DoAllActions()
+{
+	if (!ImpactData) return;
+	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Damage)) DamageInRadius();
+}
+
 void ABaseChaosImpact::BeginPlay()
 {
 	Super::BeginPlay();
@@ -62,7 +68,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 	
 	switch (ImpactData->ChaosExplosionType)
 	{
-	case EChaosExplosionType::Radial:
+	case EExplosionTypes::Radial:
 		{
 			UKismetSystemLibrary::SphereOverlapActors(GetWorld(),
 				GetActorLocation(),
@@ -73,7 +79,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 				OverlappedActors
 				);
 		}
-	case EChaosExplosionType::Box:
+	case EExplosionTypes::Box:
 		{
 			UKismetSystemLibrary::BoxOverlapActors(GetWorld(),
 				GetActorLocation(),
@@ -169,7 +175,7 @@ void ABaseChaosImpact::ChaosExplosion()
 	
 	switch (ImpactData->ChaosExplosionType)
 	{
-	case EChaosExplosionType::Radial:
+	case EExplosionTypes::Radial:
 		{
 			RadialFalloff->SetRadialFalloff(ImpactData->ChaosDamage,
 				1.0f,
@@ -196,7 +202,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				FieldSystemMetaDataFilter,
 				CullingField);
 		}
-	case EChaosExplosionType::Box:
+	case EExplosionTypes::Box:
 		{
 			BoxFalloff->SetBoxFalloff(ImpactData->ChaosDamage,
 				1.0f,
@@ -249,7 +255,7 @@ void ABaseChaosImpact::ChaosExplosionEffects()
 	{
 		switch (ImpactData->ChaosExplosionType)
 		{
-		case EChaosExplosionType::Radial:
+		case EExplosionTypes::Radial:
 			{
 				UKismetSystemLibrary::DrawDebugSphere(GetWorld(),
 					GetActorLocation(),
@@ -258,7 +264,7 @@ void ABaseChaosImpact::ChaosExplosionEffects()
 					FColor::White,
 					5.0f);
 			}
-		case EChaosExplosionType::Box:
+		case EExplosionTypes::Box:
 			{
 				UKismetSystemLibrary::DrawDebugBox(GetWorld(),
 					GetActorLocation(),

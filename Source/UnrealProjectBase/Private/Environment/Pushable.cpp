@@ -65,7 +65,7 @@ void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData*
 	{
 		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (HitImpactParams->PushForce), 0.0f);
 	}
-	Mesh->AddForce(ForceVector, NAME_None, true);
+	Mesh->AddImpulse(ForceVector, NAME_None, true);
 }
 
 void APushable::OnHit(AActor* HitActor,
