@@ -12,12 +12,12 @@
 UENUM(BlueprintType)
 enum class EExplosionTypes : uint8
 {
-	Radial UMETA(DisplayName = "Radial"),
-	Box UMETA(DisplayName = "Box")
+	Radial = 0 UMETA(DisplayName = "Radial"),
+	Box = 1 UMETA(DisplayName = "Box")
 };
 
 UENUM(BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
-enum class EExplosionActions : uint8
+enum class EExplosionActionFlags : uint8
 {
 	None = 0,
 	Damage = 1 << 0,
@@ -33,13 +33,15 @@ class UImpactData : public UDataAsset
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum=EExplosionActions))
-	int32 ExplosionActions = -1;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum="EExplosionActionFlags"))
+	uint8 ExplosionActions = -1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
 	FVector BoxExtents = FVector(0.0f, 0.0f, 0.0f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	float ForceAngleFromHorizontal = 45.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radial")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
 	float Radius = 90.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
 	UFMODEvent* HitFMODEvent;
@@ -54,9 +56,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 500.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
-	float PushForce = 30000.0f;
+	float PushForce = 100.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 };

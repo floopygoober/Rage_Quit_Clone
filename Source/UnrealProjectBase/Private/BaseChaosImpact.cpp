@@ -35,18 +35,19 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
-void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
+void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Rescale)
 {
 	ImpactData = ImpactParams;
+	AttackScale = Rescale;
 }
 
 void ABaseChaosImpact::DoAllActions()
 {
 	if (!ImpactData) return;
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Damage)) DamageInRadius();
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Push)) CausePushInRadius();
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) ChaosExplosion();
-	if (!EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) Destroy();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) ChaosExplosion();
+	if (!EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) Destroy();
 }
 
 void ABaseChaosImpact::BeginPlay()
@@ -81,17 +82,19 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 				{},
 				OverlappedActors
 				);
+			break;
 		}
 	case EExplosionTypes::Box:
 		{
 			UKismetSystemLibrary::BoxOverlapActors(GetWorld(),
 				GetActorLocation(),
-				ImpactData->BoxExtents,
+				ImpactData->BoxExtents * AttackScale,
 				CollisionProfilesToHit,
 				nullptr,
 				{},
 				OverlappedActors
 				);
+			break;
 		}
 	}
 
@@ -189,6 +192,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				Field_LinearImpulse,
 				FieldSystemMetaDataFilter,
 				CullingField);
+			break;
 		}
 	case EExplosionTypes::Box:
 		{
@@ -199,7 +203,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				UKismetMathLibrary::MakeTransform(
 					GetActorLocation(),
 					GetActorRotation(),
-					ImpactData->BoxExtents),
+					ImpactData->BoxExtents * AttackScale),
 				Field_FallOff_None);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
@@ -219,6 +223,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				Field_LinearImpulse,
 				FieldSystemMetaDataFilter,
 				CullingField);
+			break;
 		}
 	}
 
@@ -251,15 +256,17 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 					12,
 					FColor::White,
 					5.0f);
+				break;
 			}
 		case EExplosionTypes::Box:
 			{
 				UKismetSystemLibrary::DrawDebugBox(GetWorld(),
 					GetActorLocation(),
-					ImpactData->BoxExtents,
+					ImpactData->BoxExtents * AttackScale,
 					FColor::White,
 					GetActorRotation(),
 					5.0f);
+				break;
 			}
 		}
 	}
