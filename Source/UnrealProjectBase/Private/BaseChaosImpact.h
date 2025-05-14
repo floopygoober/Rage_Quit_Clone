@@ -58,7 +58,7 @@ public:
 	
 	// Sets default values for this actor's properties
 	UFUNCTION(BlueprintCallable)
-	void Initialize(const UImpactData* ImpactParams);
+	void Initialize(UImpactData* ImpactParams);
 
 	UFUNCTION(BlueprintCallable)
 	void DoAllActions();

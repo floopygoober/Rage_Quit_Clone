@@ -42,13 +42,13 @@ void APushable::BeginPlay()
 
 	// Mesh->GetBodyInstance()->bLockXRotation
 	// Mesh->BodyInstance.bLockRotation = true;
-	// Mesh->BodyInstance.bLockRotation = true;
+	Mesh->BodyInstance.bLockRotation = true;
 	Mesh->BodyInstance.bLockXRotation = true;
 	Mesh->BodyInstance.bLockYRotation = true;
 	Mesh->BodyInstance.bLockZRotation = true;
 }
 
-void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData)
+void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData)
 {
 	HitImpactParams = HitImpactData;
 	Swoosh->Play();
@@ -59,11 +59,11 @@ void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData*
 	FVector ForceVector;
 	if (SenderToPushable.X >= SenderToPushable.Y)
 	{
-		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (HitImpactParams->PushForce), 0.0f, 0.0f);
+		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
 	}
 	else
 	{
-		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (HitImpactParams->PushForce), 0.0f);
+		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
 	}
 	Mesh->AddImpulse(ForceVector, NAME_None, true);
 }

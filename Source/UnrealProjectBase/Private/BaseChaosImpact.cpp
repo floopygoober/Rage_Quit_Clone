@@ -35,7 +35,7 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
-void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
+void ABaseChaosImpact::Initialize(UImpactData* ImpactParams)
 {
 	ImpactData = ImpactParams;
 }
@@ -43,10 +43,10 @@ void ABaseChaosImpact::Initialize(const UImpactData* ImpactParams)
 void ABaseChaosImpact::DoAllActions()
 {
 	if (!ImpactData) return;
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Damage)) DamageInRadius();
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Push)) CausePushInRadius();
-	if (EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) ChaosExplosion();
-	if (!EnumHasAnyFlags(static_cast<EExplosionActions>(ImpactData->ExplosionActions), EExplosionActions::Explosion)) Destroy();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) ChaosExplosion();
+	if (!EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) Destroy();
 }
 
 void ABaseChaosImpact::BeginPlay()

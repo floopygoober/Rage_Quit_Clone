@@ -36,7 +36,7 @@ public:
 
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
-	const UImpactData* HitImpactParams;
+	UImpactData* HitImpactParams;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables",
 		meta=(ToolTip="Angle used to prevent pushables from exploding on collision with the floor. /n I don't advise changing this."))
@@ -56,7 +56,7 @@ public:
 	UClass* ImpactClass;
 	
 	UFUNCTION(BlueprintCallable)
-	void SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData);
+	void SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData);
 	
 protected:
 	virtual void BeginPlay() override;

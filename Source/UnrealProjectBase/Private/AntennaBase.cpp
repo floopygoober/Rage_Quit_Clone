@@ -22,6 +22,5 @@ void AAntennaBase::BeginPlay()
 void AAntennaBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 

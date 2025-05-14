@@ -17,13 +17,13 @@ class USmashAttackData : public UDataAsset
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	float WidthAngle = 45.0f;
+	float WidthAngleDeg = 45.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	float Radius = 500.0f;
+	float Length = 500.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	float CentralSphereRadius;
+	int BoxCount = 5;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	uint8 BoxCount = 5;
+	float TimeBetweenBoxes = 0.1f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UImpactData* BoxImpactData;
-};
+}; 
