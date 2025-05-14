@@ -48,7 +48,7 @@ void UShieldComponent::BeginPlay()
 		}
 		
 		Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
-		Health->OneSave = true;
+		Health->SetOneSave(true);
 
 		// Create dynamic material instance, set
 		if (!ShieldMaterialDynamicInstance)

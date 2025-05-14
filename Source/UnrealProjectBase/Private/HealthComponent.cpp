@@ -2,6 +2,8 @@
 
 #include "HealthComponent.h"
 
+#include "Kismet/KismetMathLibrary.h"
+
 // Sets default values for this component's properties
 UHealthComponent::UHealthComponent()
 {
@@ -16,7 +18,7 @@ UHealthComponent::UHealthComponent()
 void UHealthComponent::BeginPlay()
 {
 	Super::BeginPlay();
-
+	
 	CurHealth = MaxHealth;
 
 	if (AActor *Owner = GetOwner())
@@ -27,10 +29,7 @@ void UHealthComponent::BeginPlay()
 
 void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
 {
-	if (Damage <= 0.0f || IsDead())
-	{
-		return;
-	}
+	if (IsDead() || Damage <= 0.0f) return;
 	
 	if (Damage >= 10.0f && !IsDead())
 	{
@@ -40,6 +39,13 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	}
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
+
+	if (OneSaveActive && UKismetMathLibrary::NearlyEqual_FloatFloat(CurHealth, 0.0f))
+	{
+		CurHealth = 1;
+		OneSaveActive = false;
+		FOnShieldBreak.Broadcast();
+	}
 
 	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Health decreased");
 	
@@ -61,10 +67,7 @@ void UHealthComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 
 void UHealthComponent::Heal(float HealAmount)
 {
-	if (HealAmount <= 0.0f || IsDead())
-	{
-		return;
-	}
+	if (IsDead() || HealAmount <= 0.0f) return;
 
 	CurHealth = FMath::Clamp(CurHealth + HealAmount, 0.0f, MaxHealth);
 }
@@ -72,4 +75,5 @@ void UHealthComponent::Heal(float HealAmount)
 void UHealthComponent::ResetHealth()
 {
 	CurHealth = MaxHealth;
+	if (OneSave) OneSaveActive = true;
 }

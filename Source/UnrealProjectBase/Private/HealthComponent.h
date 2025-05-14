@@ -7,6 +7,7 @@
 #include "HealthComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnShieldBreak);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChange, float, NewHealth);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
@@ -28,12 +29,14 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
+	UPROPERTY(Category = "Health")
+	bool OneSave;
+	
+	bool OneSaveActive;
+
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	bool OneSave;
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void Heal(float HealAmount);
@@ -47,13 +50,22 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return CurHealth <= 0.0f; }
 
-	UPROPERTY(BlueprintAssignable, Category = "Health")
-	FOnDeath OnDeath;
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
 												AController *InstigatedBy, AActor *DamageCauser);
 	
 	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FOnDeath OnDeath;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FOnDeath FOnShieldBreak;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChange OnHealthChange;
+
+	UFUNCTION()
+	void SetOneSave(bool NewOneSaveValue)
+	{
+		OneSave = NewOneSaveValue;
+		OneSaveActive = OneSave;
+	}
 };
