@@ -41,10 +41,11 @@ void APushable::BeginPlay()
 	Mesh->SetSimulatePhysics(true);
 
 	// Mesh->GetBodyInstance()->bLockXRotation
-	Mesh->BodyInstance.bLockRotation = true;
-	Mesh->BodyInstance.bLockRotation = true;
+	// Mesh->BodyInstance.bLockRotation = true;
+	// Mesh->BodyInstance.bLockRotation = true;
 	Mesh->BodyInstance.bLockXRotation = true;
 	Mesh->BodyInstance.bLockYRotation = true;
+	Mesh->BodyInstance.bLockZRotation = true;
 }
 
 void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData* HitImpactData)
@@ -64,7 +65,7 @@ void APushable::SendIt(AActor* Sender, const float SendForce, const UImpactData*
 	{
 		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (HitImpactParams->PushForce), 0.0f);
 	}
-	Mesh->AddForce(ForceVector, NAME_None, true);
+	Mesh->AddImpulse(ForceVector, NAME_None, true);
 }
 
 void APushable::OnHit(AActor* HitActor,

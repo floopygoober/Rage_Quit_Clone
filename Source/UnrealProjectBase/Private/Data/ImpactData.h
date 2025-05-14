@@ -4,14 +4,30 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
-#include "Enums/ChaosExplosionType.h"
+#include "src/Core/MathFunctions.h"
+#include "src/Core/MathFunctions.h"
 #include "ImpactData.generated.h"
 
 /**
  * 
  */
+UENUM(BlueprintType)
+enum class EExplosionTypes : uint8
+{
+	Radial UMETA(DisplayName = "Radial"),
+	Box UMETA(DisplayName = "Box")
+};
 
-enum class EChaosExplosionType : uint8;
+UENUM(BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
+enum class EExplosionActions : uint8
+{
+	None = 0,
+	Damage = 1 << 0,
+	Push = 1 << 1,
+	Explosion = 1 << 2,
+	BreakShield = 1 << 3,
+};
+
 class UNiagaraSystem;
 class UFMODEvent;
 UCLASS(BlueprintType)
@@ -20,28 +36,30 @@ class UImpactData : public UDataAsset
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum=EExplosionActions))
+	int32 ExplosionActions = -1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	FVector BoxExtents = FVector(0.0f, 0.0f, 0.0f);
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	float ForceAngleFromHorizontal = 45.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radial")
 	float Radius = 90.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Plugins")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
 	UFMODEvent* HitFMODEvent;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Plugins")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
 	UNiagaraSystem* ExplosionVfx;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	int ExplosionDamage = 1;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ChaosDamage = 75000.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Values")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 500.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pushing")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	float PushForce = 30000.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pushing")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EChaosExplosionType ChaosExplosionType = EChaosExplosionType::Radial;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 };
