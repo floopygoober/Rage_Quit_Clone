@@ -29,15 +29,14 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-	UPROPERTY(Category = "Health")
 	bool OneSave;
-	
 	bool OneSaveActive;
 
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
 
+	
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void Heal(float HealAmount);
 
@@ -49,7 +48,6 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return CurHealth <= 0.0f; }
-
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
