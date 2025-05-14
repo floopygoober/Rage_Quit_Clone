@@ -23,6 +23,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	int BoxCount = 5;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float BoxHeight = 50.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	float TimeBetweenBoxes = 0.1f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UImpactData* BoxImpactData;

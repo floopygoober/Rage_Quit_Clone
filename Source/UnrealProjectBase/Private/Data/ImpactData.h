@@ -12,8 +12,8 @@
 UENUM(BlueprintType)
 enum class EExplosionTypes : uint8
 {
-	Radial UMETA(DisplayName = "Radial"),
-	Box UMETA(DisplayName = "Box")
+	Radial = 0 UMETA(DisplayName = "Radial"),
+	Box = 1 UMETA(DisplayName = "Box")
 };
 
 UENUM(BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))

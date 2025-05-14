@@ -98,7 +98,7 @@ void APushable::Explode()
 	Swoosh->Stop();
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
-	Impact->Initialize(HitImpactParams);
+	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
 	Impact->StunInRadius();
 	Impact->DamageInRadius();
 	Impact->ChaosExplosion();
