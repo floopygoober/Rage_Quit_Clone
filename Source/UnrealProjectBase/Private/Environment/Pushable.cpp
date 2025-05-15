@@ -70,7 +70,7 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
 	FVector ForceVector;
-	if (SenderToPushable.X >= SenderToPushable.Y)
+	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
 		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
 	}
@@ -78,6 +78,7 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	{
 		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
 	}
+	
 	Mesh->AddImpulse(ForceVector, NAME_None, true);
 }
 
