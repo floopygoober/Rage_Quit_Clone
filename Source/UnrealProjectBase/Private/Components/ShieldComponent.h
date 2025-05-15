@@ -33,7 +33,7 @@ public:
 	UHealthComponent* Health;
 
 	UFUNCTION(BlueprintCallable)
-	void SetShield(const bool bIsShieldUp);
+	void SetShieldActive(const bool bIsShieldUp);
 
 protected:
 	// Called when the game starts or when spawned

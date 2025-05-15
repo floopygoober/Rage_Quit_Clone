@@ -25,11 +25,6 @@ UShieldComponent::UShieldComponent()
 	OnComponentHit.AddUniqueDynamic(this, &UShieldComponent::LaunchPlayer);
 }
 
-void UShieldComponent::SetShield(const bool bIsShieldUp)
-{
-	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
-}
-
 void UShieldComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -62,10 +57,16 @@ void UShieldComponent::BeginPlay()
 	}
 }
 
+void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
+{
+	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+	SetVisibility(bIsShieldUp);
+}
+
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
 	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
-	SetShield(NewHealth >= 1);
+	SetShieldActive(NewHealth > 1);
 }
 
 void UShieldComponent::LaunchPlayer(UPrimitiveComponent* HitComponent, AActor* OtherActor,
