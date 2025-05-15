@@ -162,7 +162,7 @@ void ABaseChaosImpact::CausePushInRadius()
 	{
 		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
 		{
-			PushableActor->SendIt(this, ImpactData->PushForce, ImpactData->PushableImpactData);
+			PushableActor->SendIt(GetInstigator(), ImpactData->PushForce, ImpactData->PushableImpactData);
 		}
 	}
 }

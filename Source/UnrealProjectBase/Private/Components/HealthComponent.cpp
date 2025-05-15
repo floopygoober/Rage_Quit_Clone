@@ -44,7 +44,7 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	{
 		CurHealth = 1;
 		OneSaveActive = false;
-		FOnShieldBreak.Broadcast();
+		OnShieldBreak.Broadcast();
 	}
 
 	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Health decreased");
