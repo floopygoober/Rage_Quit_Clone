@@ -55,7 +55,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
 	UPROPERTY(BlueprintAssignable, Category = "Health")
-	FOnDeath FOnShieldBreak;
+	FOnDeath OnShieldBreak;
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChange OnHealthChange;
 
