@@ -54,6 +54,8 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	Swoosh->Play();
 	TravelTrail->Activate();
 
+	if (!Sender) return;
+	
 	const FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
 	FVector ForceVector;
