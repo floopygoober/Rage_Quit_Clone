@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "HealthComponent.h"
+#include "Components/HealthComponent.h"
 #include "AntennaBase.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRespawnFromAntenna);
