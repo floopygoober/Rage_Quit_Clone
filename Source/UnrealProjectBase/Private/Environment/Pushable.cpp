@@ -31,7 +31,10 @@ APushable::APushable()
 
 	// bind events
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
-	SetRootComponent(Mesh);
+	RootComponent = Mesh;
+	
+	TravelTrail->SetupAttachment(RootComponent);
+	Swoosh->SetupAttachment(RootComponent);
 }
 
 // Called when the game starts or when spawned
@@ -46,17 +49,25 @@ void APushable::BeginPlay()
 	Mesh->BodyInstance.bLockXRotation = true;
 	Mesh->BodyInstance.bLockYRotation = true;
 	Mesh->BodyInstance.bLockZRotation = true;
+	Mesh->RecreatePhysicsState();
 }
 
 void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData)
 {
 	HitImpactParams = HitImpactData;
 	Swoosh->Play();
-	TravelTrail->Activate();
+
+	TArray<UNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	
+	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	{
+		TravelTrailComponent->Activate();
+	}
 
 	if (!Sender) return;
 	
-	const FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
+	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
 	FVector ForceVector;
 	if (SenderToPushable.X >= SenderToPushable.Y)
