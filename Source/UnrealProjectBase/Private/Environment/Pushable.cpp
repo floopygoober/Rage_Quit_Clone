@@ -118,6 +118,7 @@ void APushable::Explode()
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
 	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
+	Impact->SetActorLocation(GetActorLocation());
 	Impact->DoAllActions();
 	Destroy();
 }
