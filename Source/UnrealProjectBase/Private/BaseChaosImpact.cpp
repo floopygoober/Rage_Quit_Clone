@@ -109,6 +109,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 		}
 	}
 
+	
 	return OverlappedActors;
 }
 
@@ -132,7 +133,7 @@ void ABaseChaosImpact::DamageInRadius()
 {
 	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	if (OverlappedActors.IsEmpty()) return;
-	
+
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		if (OverlappedActor)

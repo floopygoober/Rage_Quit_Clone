@@ -113,12 +113,8 @@ void APushable::Explode()
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
 	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
-	Impact->StunInRadius();
-	Impact->DamageInRadius();
-	Impact->ChaosExplosion();
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
-
-	Destroy();
+	Impact->DoAllActions();
 }
 
 void APushable::OnMouseEnter_Implementation()
