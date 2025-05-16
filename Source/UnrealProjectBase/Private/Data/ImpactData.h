@@ -23,6 +23,7 @@ enum class EExplosionActionFlags : uint8
 	Damage = 1 << 0,
 	Push = 1 << 1,
 	Explosion = 1 << 2,
+	Instakill = 1 << 3,
 };
 
 class UNiagaraSystem;
@@ -34,7 +35,7 @@ class UImpactData : public UDataAsset
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum="EExplosionActionFlags"))
-	uint8 ExplosionActions = -1;
+	uint8 ExplosionActions = 7;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")

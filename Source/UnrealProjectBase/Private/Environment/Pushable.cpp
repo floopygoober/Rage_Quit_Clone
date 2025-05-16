@@ -100,11 +100,7 @@ void APushable::OnHit(AActor* HitActor,
 				// pushesh printer B, which instantly collides with a currently null printer A
 				// also generally good to have eh.
 				if (!OtherActor) return;
-				PushableHealth--;
-				if (PushableHealth <= 0)
-				{
-					Explode();
-				}
+				Explode();
 				ActorsToAvoid.AddUnique(HitActor);
 			}
 		}
