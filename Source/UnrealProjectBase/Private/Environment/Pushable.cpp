@@ -26,11 +26,20 @@ APushable::APushable()
 	{
 		TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("TravelTrail");
 	}
+	if (TravelTimeline = Cast<UTimelineComponent>( GetComponentByClass(UTimelineComponent::StaticClass())); !TravelTimeline)
+	{
+		TravelTimeline = CreateDefaultSubobject<UTimelineComponent>("TravelTimeline");
+	}
 	
 	RootComponent = Mesh;
 
 	// bind events
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
+	FOnTimelineFloat BindingFunc;
+	BindingFunc.BindUFunction(this, FName("OnTimelineFloat"));
+	FOnTimelineEvent BindingEvent;
+	BindingEvent.BindUFunction(this, FName("OnTimelineEvent"));
+	
 	RootComponent = Mesh;
 	
 	TravelTrail->SetupAttachment(RootComponent);
@@ -50,6 +59,9 @@ void APushable::BeginPlay()
 	Mesh->BodyInstance.bLockYRotation = true;
 	Mesh->BodyInstance.bLockZRotation = true;
 	Mesh->RecreatePhysicsState();
+
+	// set up stuff for timeline
+	StartPos = GetActorLocation();
 }
 
 void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData)
@@ -69,25 +81,36 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	
 	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
-	FVector ForceVector;
+	FVector2D ForceVector;
 	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
-		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
+		ForceVector = FVector2D(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f);
 	}
 	else
 	{
-		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
+		ForceVector = FVector2D(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce));
 	}
-	
-	Mesh->AddImpulse(ForceVector, NAME_None, true);
+
+	bIsSent = true;
+	TravelTimeline->PlayFromStart();
+}
+
+void APushable::OnTimelineFloat()
+{
+}
+
+void APushable::OnTimelineEvent()
+{
+	Swoosh->Stop();
+	Destroy();
 }
 
 void APushable::OnHit(AActor* HitActor,
-	AActor* OtherActor,
-	FVector NormalImpulse,
-	const FHitResult& Hit)
+                      AActor* OtherActor,
+                      FVector NormalImpulse,
+                      const FHitResult& Hit)
 {
-	if (GetVelocity().Length() > 1.0f)
+	if (bIsSent)
 	{
 		// if angle between down vector and collision is greater than MinDownAngle,
 		// prevents exploding on contact with floor
@@ -109,14 +132,14 @@ void APushable::OnHit(AActor* HitActor,
 
 void APushable::Explode()
 {
-	Swoosh->Stop();
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
+	Impact->SetActorLocation(GetActorLocation());
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
 	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
-	Impact->SetActorLocation(GetActorLocation());
 	Impact->DoAllActions();
-	Destroy();
+
+	if (!bIsRageSend) Destroy();
 }
 
 void APushable::OnMouseEnter_Implementation()

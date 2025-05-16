@@ -6,6 +6,7 @@
 #include "BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
 #include "NiagaraComponent.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
 #include "Interfaces/UniqueHit.h"
@@ -34,6 +35,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
 	UNiagaraComponent* TravelTrail;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
+	UTimelineComponent* TravelTimeline;
+
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
 	UImpactData* HitImpactParams;
@@ -57,7 +61,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData);
-	
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -66,8 +70,14 @@ protected:
 	AActor* OtherActor,
 	FVector NormalImpulse,
 	const FHitResult& Hit);
+	
+	UFUNCTION()
+	void OnTimelineEvent();
+	
+	UFUNCTION()
+	void OnTimelineFloat();
 
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void Explode();
 	
 	UFUNCTION()
@@ -80,5 +90,6 @@ protected:
 private:
 	bool bIsRageSend = false;
 	bool bIsSent = false;
+	FVector StartPos;
 	TArray<AActor*> ActorsToAvoid;
 };
