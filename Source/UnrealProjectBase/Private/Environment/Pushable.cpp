@@ -31,7 +31,10 @@ APushable::APushable()
 
 	// bind events
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
-	SetRootComponent(Mesh);
+	RootComponent = Mesh;
+	
+	TravelTrail->SetupAttachment(RootComponent);
+	Swoosh->SetupAttachment(RootComponent);
 }
 
 // Called when the game starts or when spawned
@@ -46,20 +49,28 @@ void APushable::BeginPlay()
 	Mesh->BodyInstance.bLockXRotation = true;
 	Mesh->BodyInstance.bLockYRotation = true;
 	Mesh->BodyInstance.bLockZRotation = true;
+	Mesh->RecreatePhysicsState();
 }
 
 void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData)
 {
 	HitImpactParams = HitImpactData;
 	Swoosh->Play();
-	TravelTrail->Activate();
+
+	TArray<UNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	
+	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	{
+		TravelTrailComponent->Activate();
+	}
 
 	if (!Sender) return;
 	
-	const FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
+	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
 	FVector ForceVector;
-	if (SenderToPushable.X >= SenderToPushable.Y)
+	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
 		ForceVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
 	}
@@ -67,6 +78,7 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	{
 		ForceVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
 	}
+	
 	Mesh->AddImpulse(ForceVector, NAME_None, true);
 }
 
@@ -84,6 +96,10 @@ void APushable::OnHit(AActor* HitActor,
 			ActorsToAvoid.Add(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
 			if (ActorsToAvoid.Contains(OtherActor) == false)
 			{
+				// protection for the case when printer A hit printer B, printer A destroys itself,
+				// pushesh printer B, which instantly collides with a currently null printer A
+				// also generally good to have eh.
+				if (!OtherActor) return;
 				PushableHealth--;
 				if (PushableHealth <= 0)
 				{
@@ -100,12 +116,10 @@ void APushable::Explode()
 	Swoosh->Stop();
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
-	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
-	Impact->StunInRadius();
-	Impact->DamageInRadius();
-	Impact->ChaosExplosion();
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
-
+	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
+	Impact->SetActorLocation(GetActorLocation());
+	Impact->DoAllActions();
 	Destroy();
 }
 

@@ -9,7 +9,6 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
-#include "Components/BoxComponent.h"
 
 
 // Called when the game starts or when spawned
@@ -109,6 +108,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 		}
 	}
 
+	
 	return OverlappedActors;
 }
 
@@ -132,7 +132,7 @@ void ABaseChaosImpact::DamageInRadius()
 {
 	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	if (OverlappedActors.IsEmpty()) return;
-	
+
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		if (OverlappedActor)
