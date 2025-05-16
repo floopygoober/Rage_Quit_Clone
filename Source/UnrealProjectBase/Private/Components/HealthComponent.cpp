@@ -70,12 +70,9 @@ void UHealthComponent::Heal(float HealAmount)
 
 void UHealthComponent::Kill()
 {
-	if (!IsDead())
-	{
-		CurHealth = 0.0f;
-		OnHealthChange.Broadcast(0.0f);
-		OnDeath.Broadcast();
-	}
+	CurHealth = 0.0f;
+	OnHealthChange.Broadcast(0.0f);
+	OnDeath.Broadcast();
 }
 
 void UHealthComponent::ResetHealth()
