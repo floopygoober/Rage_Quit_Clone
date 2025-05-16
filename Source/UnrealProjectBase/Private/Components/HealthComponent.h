@@ -40,6 +40,9 @@ public:
 	void Heal(float HealAmount);
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
+	void Kill();
+	
+	UFUNCTION(BlueprintCallable, Category = "Health")
 	void ResetHealth();
 
 	UFUNCTION(BlueprintPure, Category = "Health")

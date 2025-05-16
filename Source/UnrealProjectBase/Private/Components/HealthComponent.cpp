@@ -30,25 +30,16 @@ void UHealthComponent::BeginPlay()
 void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
 {
 	if (IsDead() || Damage <= 0.0f) return;
-	
-	if (Damage >= 10.0f && !IsDead())
-	{
-		OnHealthChange.Broadcast(0);
-		OnDeath.Broadcast();
-		return;
-	}
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
 
-	if (OneSaveActive && UKismetMathLibrary::NearlyEqual_FloatFloat(CurHealth, 0.0f))
+	if (OneSaveActive && CurHealth <= 1)
 	{
 		CurHealth = 1;
 		OneSaveActive = false;
 		OnShieldBreak.Broadcast();
 	}
 
-	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Health decreased");
-	
 	OnHealthChange.Broadcast(CurHealth);
 
 	if (IsDead())
@@ -70,10 +61,22 @@ void UHealthComponent::Heal(float HealAmount)
 	if (IsDead() || HealAmount <= 0.0f) return;
 
 	CurHealth = FMath::Clamp(CurHealth + HealAmount, 0.0f, MaxHealth);
+	OnHealthChange.Broadcast(CurHealth);
+}
+
+void UHealthComponent::Kill()
+{
+	if (!IsDead())
+	{
+		CurHealth = 0.0f;
+		OnHealthChange.Broadcast(0.0f);
+		OnDeath.Broadcast();
+	}
 }
 
 void UHealthComponent::ResetHealth()
 {
-	CurHealth = MaxHealth;
+	Heal(MaxHealth);
 	if (OneSave) OneSaveActive = true;
+	OnHealthChange.Broadcast(CurHealth);
 }
