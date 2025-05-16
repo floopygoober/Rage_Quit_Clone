@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{6df20a38-fb32-4302-a9d0-a888f892828f}">
+	<object class="AudioFile" id="{241f5e97-78a4-4db6-99e1-c10bf470b683}">
 		<property name="assetPath">
-			<value>Music/Main Menu.wav</value>
+			<value>Music/Rage mode.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
@@ -14,7 +14,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>69.517256235827659</value>
+			<value>68</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
