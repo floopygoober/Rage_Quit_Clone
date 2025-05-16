@@ -96,6 +96,10 @@ void APushable::OnHit(AActor* HitActor,
 			ActorsToAvoid.Add(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
 			if (ActorsToAvoid.Contains(OtherActor) == false)
 			{
+				// protection for the case when printer A hit printer B, printer A destroys itself,
+				// pushesh printer B, which instantly collides with a currently null printer A
+				// also generally good to have eh.
+				if (!OtherActor) return;
 				PushableHealth--;
 				if (PushableHealth <= 0)
 				{
@@ -112,12 +116,10 @@ void APushable::Explode()
 	Swoosh->Stop();
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
-	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
-	Impact->StunInRadius();
-	Impact->DamageInRadius();
-	Impact->ChaosExplosion();
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
-
+	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
+	Impact->SetActorLocation(GetActorLocation());
+	Impact->DoAllActions();
 	Destroy();
 }
 
