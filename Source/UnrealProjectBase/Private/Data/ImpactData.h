@@ -57,7 +57,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 500.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
-	float PushForce = 500.0f;
+	float PushDistance = 500.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
+	float PushDeceleration = 500.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
+	float PushInitialSpeed = 500.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
 };

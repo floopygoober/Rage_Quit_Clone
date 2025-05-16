@@ -59,7 +59,7 @@ public:
 	UClass* ImpactClass;
 	
 	UFUNCTION(BlueprintCallable)
-	void SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData);
+	void SendIt(AActor* Sender, const float Distance, const float InitialSpeed, const float Deceleration, UImpactData* HitImpactData);
 
 protected:
 	virtual void BeginPlay() override;
@@ -91,5 +91,6 @@ private:
 	bool bIsSent = false;
 	FVector StartPos;
 	FVector MovementVector;
+	Curve TravelCurve;
 	TArray<AActor*> ActorsToAvoid;
 };

@@ -41,7 +41,6 @@ APushable::APushable()
 	FOnTimelineEvent OnTimelineEventCallback;
 	OnTimelineEventCallback.BindUFunction(this, FName("OnTimelineEvent"));
 	
-	
 	RootComponent = Mesh;
 	
 	TravelTrail->SetupAttachment(RootComponent);
@@ -63,12 +62,13 @@ void APushable::BeginPlay()
 	Mesh->RecreatePhysicsState();
 
 	// set up stuff for timeline
-	StartPos = GetActorLocation();
 }
 
-void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData)
+void APushable::SendIt(AActor* Sender, const float Distance, const float InitialSpeed, const float Deceleration, UImpactData* HitImpactData)
 {
+	StartPos = GetActorLocation();
 	HitImpactParams = HitImpactData;
+	
 	Swoosh->Play();
 
 	TArray<UNiagaraComponent*> TravelTrailComponents = {};
