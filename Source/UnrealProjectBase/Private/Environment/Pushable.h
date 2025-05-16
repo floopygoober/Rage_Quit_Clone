@@ -9,7 +9,6 @@
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
-#include "Interfaces/UniqueHit.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
@@ -75,7 +74,7 @@ protected:
 	void OnTimelineEvent();
 	
 	UFUNCTION()
-	void OnTimelineFloat();
+	void OnTimelineFloat(float val);
 
 	UFUNCTION()
 	void Explode();
@@ -91,5 +90,6 @@ private:
 	bool bIsRageSend = false;
 	bool bIsSent = false;
 	FVector StartPos;
+	FVector MovementVector;
 	TArray<AActor*> ActorsToAvoid;
 };

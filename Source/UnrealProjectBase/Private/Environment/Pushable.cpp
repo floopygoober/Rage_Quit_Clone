@@ -33,12 +33,14 @@ APushable::APushable()
 	
 	RootComponent = Mesh;
 
-	// bind events
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
-	FOnTimelineFloat BindingFunc;
-	BindingFunc.BindUFunction(this, FName("OnTimelineFloat"));
-	FOnTimelineEvent BindingEvent;
-	BindingEvent.BindUFunction(this, FName("OnTimelineEvent"));
+	
+	// timeline setup
+	FOnTimelineFloat OnTimelineCallback;
+	OnTimelineCallback.BindUFunction(this, FName("OnTimelineFloat"));
+	FOnTimelineEvent OnTimelineEventCallback;
+	OnTimelineEventCallback.BindUFunction(this, FName("OnTimelineEvent"));
+	
 	
 	RootComponent = Mesh;
 	
@@ -81,22 +83,22 @@ void APushable::SendIt(AActor* Sender, const float SendForce, UImpactData* HitIm
 	
 	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
 
-	FVector2D ForceVector;
 	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
-		ForceVector = FVector2D(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f);
+		MovementVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
 	}
 	else
 	{
-		ForceVector = FVector2D(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce));
+		MovementVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
 	}
 
 	bIsSent = true;
 	TravelTimeline->PlayFromStart();
 }
 
-void APushable::OnTimelineFloat()
+void APushable::OnTimelineFloat(float val)
 {
+	SetActorLocation(StartPos + (MovementVector * TravelTimeline->GetPlaybackPosition()));
 }
 
 void APushable::OnTimelineEvent()
