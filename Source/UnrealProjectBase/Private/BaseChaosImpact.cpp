@@ -38,6 +38,7 @@ void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Resca
 {
 	ImpactData = ImpactParams;
 	AttackScale = Rescale;
+	ImpactGetOverlappingActors();
 }
 
 void ABaseChaosImpact::DoAllActions()
@@ -70,16 +71,14 @@ void ABaseChaosImpact::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
-TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
+void ABaseChaosImpact::ImpactGetOverlappingActors()
 {
 	if (!ImpactData)
 	{
 		UE_LOG(LogTemp, Error, TEXT("ImpactData is NULL"));
-		return {};
+		return;
 	}
 
-	TArray<class AActor*> OverlappedActors;
-	
 	switch (ImpactData->ChaosExplosionType)
 	{
 	case EExplosionTypes::Radial:
@@ -107,14 +106,10 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors() const
 			break;
 		}
 	}
-
-	
-	return OverlappedActors;
 }
 
 void ABaseChaosImpact::StunInRadius()
 {
-	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	if (OverlappedActors.IsEmpty()) return;
 	
 	for (AActor* OverlappedActor : OverlappedActors)
@@ -130,7 +125,6 @@ void ABaseChaosImpact::StunInRadius()
 
 void ABaseChaosImpact::DamageInRadius()
 {
-	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	if (OverlappedActors.IsEmpty()) return;
 
 	for (AActor* OverlappedActor : OverlappedActors)
@@ -149,7 +143,6 @@ void ABaseChaosImpact::DamageInRadius()
 
 void ABaseChaosImpact::CausePushInRadius()
 {
-	TArray<class AActor*> OverlappedActors = ImpactGetOverlappingActors();
 	if (OverlappedActors.IsEmpty()) return;
 	
 	if (ImpactData->PushableImpactData == nullptr)
@@ -162,7 +155,7 @@ void ABaseChaosImpact::CausePushInRadius()
 	{
 		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
 		{
-			PushableActor->SendIt(GetInstigator(), ImpactData->PushForce, ImpactData->PushableImpactData);
+			PushableActor->SendIt(GetInstigator(), ImpactData, ImpactData->PushableImpactData);
 		}
 	}
 }

@@ -2,8 +2,6 @@
 
 #include "HealthComponent.h"
 
-#include "Kismet/KismetMathLibrary.h"
-
 // Sets default values for this component's properties
 UHealthComponent::UHealthComponent()
 {
@@ -33,6 +31,12 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
 
+	if (Damage >= 10)
+	{
+		Kill();
+		return;
+	}
+	
 	if (OneSaveActive && CurHealth <= 1)
 	{
 		CurHealth = 1;

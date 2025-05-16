@@ -47,17 +47,15 @@ private:
 	};
 
 	UPROPERTY(EditDefaultsOnly)
-	const UImpactData* ImpactData;
+	UImpactData* ImpactData;
 
 	UFUNCTION()
-	TArray<AActor*> ImpactGetOverlappingActors() const;
-
+	void ImpactGetOverlappingActors();
 	
 	/**
 	 * DO NOT TOUCH THIS, THIS IS ONLY FOR HACKING THE BOX SCALING RESTRICTIONS
 	 */
 	FVector AttackScale = FVector(1.0f, 1.0f, 1.0f);
-	
 	
 public:
 	ABaseChaosImpact();
@@ -70,19 +68,20 @@ public:
 	void DoAllActions();
 	UFUNCTION(BlueprintCallable)
 	void DoAllActionsWithDelay(float Delay = 0.0f);
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void StunInRadius();
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void DamageInRadius();
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void ChaosExplosion();
 	UFUNCTION()
 	void ChaosExplosionEffects() const;
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void CausePushInRadius();
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	TArray<AActor*> OverlappedActors;
 
 protected:
 	// Called when the game starts or when spawned
