@@ -9,7 +9,6 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
-#include "Components/BoxComponent.h"
 
 
 // Called when the game starts or when spawned
