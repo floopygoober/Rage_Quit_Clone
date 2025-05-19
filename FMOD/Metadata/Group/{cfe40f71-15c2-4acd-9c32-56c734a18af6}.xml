@@ -14,7 +14,7 @@
 			<destination>{2131bb96-6ae9-400d-9d75-4ace8a9bc5cb}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{8c603d3b-8b11-49ad-a617-719ea28c0f7d}</destination>
 		</relationship>
 	</object>
 	<object class="Automator" id="{66952da0-a72c-45c0-9d16-61e0416d6e8d}">
