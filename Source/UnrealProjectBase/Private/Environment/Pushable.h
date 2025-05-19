@@ -6,15 +6,15 @@
 #include "BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
 #include "NiagaraComponent.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
-#include "Interfaces/UniqueHit.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
 
 UCLASS()
-class APushable : public AActor, public IInteractable
+class APushable : public AActor
 {
 	GENERATED_BODY()
 	
@@ -33,6 +33,9 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
 	UNiagaraComponent* TravelTrail;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
+	UTimelineComponent* TravelTimeline;
 
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
@@ -56,8 +59,8 @@ public:
 	UClass* ImpactClass;
 	
 	UFUNCTION(BlueprintCallable)
-	void SendIt(AActor* Sender, const float SendForce, UImpactData* HitImpactData);
-	
+	void SendIt(AActor* Sender, float Distance, float Duration, UImpactData* HitImpactData, bool RageSend);
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -66,19 +69,25 @@ protected:
 	AActor* OtherActor,
 	FVector NormalImpulse,
 	const FHitResult& Hit);
-
-	UFUNCTION(BlueprintCallable)
-	void Explode();
 	
 	UFUNCTION()
-	virtual void OnMouseEnter_Implementation() override;
+	void OnTimelineFinished();
+	
 	UFUNCTION()
-	virtual void OnMouseExit_Implementation() override;
+	void OnTimelineFloat(float CurveValue);
+
 	UFUNCTION()
-	virtual void Interact_Implementation() override;
+	void Explode();
 
 private:
 	bool bIsRageSend = false;
 	bool bIsSent = false;
+	FVector Deceleration;
+	FVector VelocityAtLaunch = FVector::Zero();
+	FVector StartPos;
+	FVector MovementVector;
 	TArray<AActor*> ActorsToAvoid;
+
+	UPROPERTY()
+	UCurveFloat* RuntimeCurve;
 };
