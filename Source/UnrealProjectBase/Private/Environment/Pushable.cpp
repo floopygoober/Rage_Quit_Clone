@@ -118,8 +118,6 @@ void APushable::OnTimelineFloat(const float CurveValue)
 	// reposition by standard kinematic displacement
 	float Time = TravelTimeline->GetPlaybackPosition();
 	FVector DisplacementFromStartPos = VelocityAtLaunch * Time + 0.5f * Time * Time * Deceleration;
-	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, FString::SanitizeFloat(Time * Time));
-	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, FString::SanitizeFloat(Time));
 	SetActorLocation(StartPos + DisplacementFromStartPos);
 }
 
