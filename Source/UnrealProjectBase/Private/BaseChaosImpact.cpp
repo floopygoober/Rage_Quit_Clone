@@ -41,6 +41,16 @@ void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Resca
 	ImpactGetOverlappingActors();
 }
 
+void ABaseChaosImpact::BeginPlay()
+{
+	Super::BeginPlay();
+}
+
+void ABaseChaosImpact::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+}
+
 void ABaseChaosImpact::DoAllActions()
 {
 	if (!ImpactData) return;
@@ -59,16 +69,6 @@ void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
 		&ABaseChaosImpact::DoAllActions,
 		Delay,
 		false);
-}
-
-void ABaseChaosImpact::BeginPlay()
-{
-	Super::BeginPlay();
-}
-
-void ABaseChaosImpact::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
 }
 
 void ABaseChaosImpact::ImpactGetOverlappingActors()
