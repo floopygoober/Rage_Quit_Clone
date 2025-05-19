@@ -14,7 +14,7 @@
 class UHealthComponent;
 
 UCLASS()
-class APushable : public AActor, public IInteractable
+class APushable : public AActor
 {
 	GENERATED_BODY()
 	
@@ -59,7 +59,7 @@ public:
 	UClass* ImpactClass;
 	
 	UFUNCTION(BlueprintCallable)
-	void SendIt(AActor* Sender, const float Distance, const float InitialSpeed, const float Deceleration, UImpactData* HitImpactData);
+	void SendIt(AActor* Sender, float Distance, float Duration, UImpactData* HitImpactData, bool RageSend);
 
 protected:
 	virtual void BeginPlay() override;
@@ -71,26 +71,23 @@ protected:
 	const FHitResult& Hit);
 	
 	UFUNCTION()
-	void OnTimelineEvent();
+	void OnTimelineFinished();
 	
 	UFUNCTION()
-	void OnTimelineFloat(float val);
+	void OnTimelineFloat(float CurveValue);
 
 	UFUNCTION()
 	void Explode();
-	
-	UFUNCTION()
-	virtual void OnMouseEnter_Implementation() override;
-	UFUNCTION()
-	virtual void OnMouseExit_Implementation() override;
-	UFUNCTION()
-	virtual void Interact_Implementation() override;
 
 private:
 	bool bIsRageSend = false;
 	bool bIsSent = false;
+	FVector Deceleration;
+	FVector VelocityAtLaunch = FVector::Zero();
 	FVector StartPos;
 	FVector MovementVector;
-	Curve TravelCurve;
 	TArray<AActor*> ActorsToAvoid;
+
+	UPROPERTY()
+	UCurveFloat* RuntimeCurve;
 };

@@ -35,14 +35,7 @@ APushable::APushable()
 
 	OnActorHit.AddDynamic(this, &APushable::OnHit);
 	
-	// timeline setup
-	FOnTimelineFloat OnTimelineCallback;
-	OnTimelineCallback.BindUFunction(this, FName("OnTimelineFloat"));
-	FOnTimelineEvent OnTimelineEventCallback;
-	OnTimelineEventCallback.BindUFunction(this, FName("OnTimelineEvent"));
-	
 	RootComponent = Mesh;
-	
 	TravelTrail->SetupAttachment(RootComponent);
 	Swoosh->SetupAttachment(RootComponent);
 }
@@ -61,16 +54,32 @@ void APushable::BeginPlay()
 	Mesh->BodyInstance.bLockZRotation = true;
 	Mesh->RecreatePhysicsState();
 
-	// set up stuff for timeline
+	// timeline setup
+	FOnTimelineFloat OnTimelineCallback;
+	OnTimelineCallback.BindUFunction(this, FName("OnTimelineFloat"));
+	FOnTimelineEventStatic OnTimelineFinishedCallback;
+	OnTimelineFinishedCallback.BindUFunction(this, FName("OnTimelineFinished"));
+	// create curve object in memory
+	RuntimeCurve = NewObject<UCurveFloat>(this, FName("RuntimeCurve"));
+	TravelTimeline->AddInterpFloat(RuntimeCurve, OnTimelineCallback);
+	TravelTimeline->SetTimelineFinishedFunc(OnTimelineFinishedCallback);
 }
 
-void APushable::SendIt(AActor* Sender, const float Distance, const float InitialSpeed, const float Deceleration, UImpactData* HitImpactData)
+void APushable::SendIt(AActor* Sender,
+                       const float Distance,
+                       const float Duration,
+                       UImpactData* HitImpactData,
+                       const bool RageSend = false)
 {
-	StartPos = GetActorLocation();
-	HitImpactParams = HitImpactData;
+	if (!Sender) return;
 	
+	bIsSent = true;
+	HitImpactParams = HitImpactData;
+	bIsRageSend = RageSend;
+	StartPos = GetActorLocation();
 	Swoosh->Play();
 
+	// activate the travel trail particle effects
 	TArray<UNiagaraComponent*> TravelTrailComponents = {};
 	GetComponents<UNiagaraComponent>(TravelTrailComponents);
 	
@@ -79,32 +88,52 @@ void APushable::SendIt(AActor* Sender, const float Distance, const float Initial
 		TravelTrailComponent->Activate();
 	}
 
-	if (!Sender) return;
-	
+	// calculate the cardinal direction of the launch from the owners position
 	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
-
 	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
-		MovementVector = FVector(FMath::Sign(SenderToPushable.X) * (SendForce), 0.0f, 0.0f);
+		MovementVector = FVector(FMath::Sign(SenderToPushable.X), 0.0f, 0.0f);
 	}
 	else
 	{
-		MovementVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y) * (SendForce), 0.0f);
+		MovementVector = FVector(0.0f, FMath::Sign(SenderToPushable.Y), 0.0f);
 	}
 
-	bIsSent = true;
+	// generate constant curve
+	// i know this is a nasty way to LITERALLY get a const 1...
+	// but it is a neat trick to create a timer that calls a function each tick, without
+	// having to track a start time...
+	// or having to create a timer to call a function on time end
+	RuntimeCurve->FloatCurve.Reset();
+	RuntimeCurve->FloatCurve.UpdateOrAddKey(0.0f, 1.0f);
+	RuntimeCurve->FloatCurve.UpdateOrAddKey(Duration, 1.0f);
+	TravelTimeline->SetTimelineLength(Duration);
+	VelocityAtLaunch = MovementVector * 2 * Distance / Duration;
+	Deceleration = -VelocityAtLaunch / Duration;
 	TravelTimeline->PlayFromStart();
 }
 
-void APushable::OnTimelineFloat(float val)
+void APushable::OnTimelineFloat(const float CurveValue)
 {
-	SetActorLocation(StartPos + (MovementVector * TravelTimeline->GetPlaybackPosition()));
+	// reposition by standard kinematic displacement
+	float Time = TravelTimeline->GetPlaybackPosition();
+	FVector DisplacementFromStartPos = VelocityAtLaunch * Time + 0.5f * Time * Time * Deceleration;
+	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, FString::SanitizeFloat(Time * Time));
+	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, FString::SanitizeFloat(Time));
+	SetActorLocation(StartPos + DisplacementFromStartPos);
 }
 
-void APushable::OnTimelineEvent()
+void APushable::OnTimelineFinished()
 {
-	Swoosh->Stop();
-	Destroy();
+	bIsSent = false;
+	// DEactivate the travel trail particle effects
+	TArray<UNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	
+	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	{
+		TravelTrailComponent->Deactivate();
+	}
 }
 
 void APushable::OnHit(AActor* HitActor,
@@ -127,6 +156,15 @@ void APushable::OnHit(AActor* HitActor,
 				if (!OtherActor) return;
 				Explode();
 				ActorsToAvoid.AddUnique(HitActor);
+
+				// if rage send and object is WorldStatic channel, destroy printer
+				if (!bIsRageSend)
+				{
+					Destroy();
+					return;
+				}
+				
+				if (bIsRageSend && Hit.Component->GetCollisionObjectType() == ECollisionChannel::ECC_WorldStatic) Destroy();
 			}
 		}
 	}
@@ -140,23 +178,6 @@ void APushable::Explode()
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
 	Impact->Initialize(HitImpactParams, FVector(1.0f, 1.0f, 1.0f));
 	Impact->DoAllActions();
-
-	if (!bIsRageSend) Destroy();
-}
-
-void APushable::OnMouseEnter_Implementation()
-{
-	IInteractable::OnMouseEnter_Implementation();
-}
-
-void APushable::OnMouseExit_Implementation()
-{
-	IInteractable::OnMouseExit_Implementation();
-}
-
-void APushable::Interact_Implementation()
-{
-	return;
 }
 
 // Called every frame

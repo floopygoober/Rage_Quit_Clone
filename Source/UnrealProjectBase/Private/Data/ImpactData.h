@@ -36,6 +36,8 @@ class UImpactData : public UDataAsset
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Bitmask, BitmaskEnum="EExplosionActionFlags"))
 	uint8 ExplosionActions = 7;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool IsRageImpact = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
@@ -57,11 +59,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 500.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
-	float PushDistance = 500.0f;
+	float PushDistance = 1000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
-	float PushDeceleration = 500.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
-	float PushInitialSpeed = 500.0f;
+	float PushDuration = 3.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
 };
