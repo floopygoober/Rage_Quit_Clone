@@ -46,8 +46,8 @@ void APushable::BeginPlay()
 	Super::BeginPlay();
 	Mesh->SetSimulatePhysics(true);
 
-	// Mesh->GetBodyInstance()->bLockXRotation
-	// Mesh->BodyInstance.bLockRotation = true;
+	
+	// lock rotation
 	Mesh->BodyInstance.bLockRotation = true;
 	Mesh->BodyInstance.bLockXRotation = true;
 	Mesh->BodyInstance.bLockYRotation = true;
@@ -170,6 +170,9 @@ void APushable::OnHit(AActor* HitActor,
 
 void APushable::Explode()
 {
+	// spawn impact object
+	// set impact object location
+	// play sound
 	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
 		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
 	Impact->SetActorLocation(GetActorLocation());

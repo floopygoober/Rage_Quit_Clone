@@ -17,6 +17,7 @@ ABaseChaosImpact::ABaseChaosImpact()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// init components
+	// fields don't need to be parented/ set transform
 	FieldSystemMetaDataFilter = CreateDefaultSubobject<UFieldSystemMetaDataFilter>("Field System Meta Data Filter");
 	FieldSystemComponent = CreateDefaultSubobject<UFieldSystemComponent>("Field System");
 	CullingField = CreateDefaultSubobject<UCullingField>("Culling Field");
@@ -29,6 +30,7 @@ ABaseChaosImpact::ABaseChaosImpact()
 	
 	SetRootComponent(FieldSystemComponent);
 
+	// set up field meta data filter to bypass default filter
 	FieldSystemMetaDataFilter->SetMetaDataFilterType(Field_Filter_All,
 		Field_Object_All,
 		Field_Position_CenterOfMass);
@@ -36,7 +38,12 @@ ABaseChaosImpact::ABaseChaosImpact()
 
 void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Rescale)
 {
+	// dependency injections
 	ImpactData = ImpactParams;
+	// this is a bit of a hack to scale the box fields
+	// will be replaced when box field explosions will be built by
+	// replicating a smaller explosion multiple times rather than
+	// one big, scaled explosion
 	AttackScale = Rescale;
 	ImpactGetOverlappingActors();
 }
@@ -53,6 +60,7 @@ void ABaseChaosImpact::Tick(float DeltaTime)
 
 void ABaseChaosImpact::DoAllActions()
 {
+	// sort of master explosion function, rather than calling all functions in sequentially in blueprint
 	if (!ImpactData) return;
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
@@ -62,6 +70,8 @@ void ABaseChaosImpact::DoAllActions()
 
 void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
 {
+	// same as above, just with optional delay
+	// could just merge into one with 0 delay default... doesn't feel right
 	FTimerHandle TimerHandle;
 
 	GetWorldTimerManager().SetTimer(TimerHandle,
@@ -73,6 +83,8 @@ void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
 
 void ABaseChaosImpact::ImpactGetOverlappingActors()
 {
+	// get all obverlapping actors.
+	// collision profiles is available to edit, but for now no need has arisen
 	if (!ImpactData)
 	{
 		UE_LOG(LogTemp, Error, TEXT("ImpactData is NULL"));
@@ -164,6 +176,13 @@ void ABaseChaosImpact::CausePushInRadius()
 	}
 }
 
+
+/*
+this is a dual purpose function
+firstly, apply an external strain to forcibly break any chaos objects
+then, create a vector field culled to the size of the explosion
+apply linear impulse to objects in field
+ */
 void ABaseChaosImpact::ChaosExplosion()
 {
 	if (!ImpactData)
@@ -197,7 +216,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				Field_Culling_Outside);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
-				Field_LinearImpulse,
+				Field_LinearVelocity,
 				FieldSystemMetaDataFilter,
 				CullingField);
 			break;
@@ -228,7 +247,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				Field_Culling_Outside);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
-				Field_LinearImpulse,
+				Field_LinearVelocity,
 				FieldSystemMetaDataFilter,
 				CullingField);
 			break;
@@ -239,6 +258,12 @@ void ABaseChaosImpact::ChaosExplosion()
 	Destroy();
 }
 
+
+/**
+ * play sound
+ * spawn vfx
+ * draw debug
+ */
 void ABaseChaosImpact::ChaosExplosionEffects() const
 {
 	if (!ImpactData) return;
