@@ -45,7 +45,7 @@ NormalDX [RGB] ( BC5 )
 ### ---------------------------------------------------------------
 
 # Rage Quit
-Rage Quit is a first-person, fast-paced, highly destructive Hack N’Smash Hammer Game. You play as the last human office worker in a soulless mega corporation to get replaced by a robot, but you have a Sledgehammer. Smash Your Way through a destructible office full of robot employees. Use your Sledgehammer and your environment to avoid perishing against the security bots as you descend the tower to confront the CEO who fired you.
+Rage Quit is a fast-paced first-person Melee combat game set in a soulless 90s-style mega-corporate tower, where you play as the last human employee. After being fired by email, you grab your sledgehammer and go on a rampage. With physics-driven movement, a Rage-fueled combat system, and a destructible environment that reacts to every hit. Players must smash through hordes of robotic coworkers, break through shielded defenses and creatively manipulate props and hazards to fight their way up floor by floor to confront the robotic CEO. Every swing powers your Rage Meter, every shattered object is a stepping stone to power, and your hammer is your weapon, your defense, and your key to progression.
 
 ### Documentation  
 https://drive.google.com/drive/folders/16L8PIpwuHl1om6tN25Jk-emRuk_vNh0G?usp=sharing
@@ -58,12 +58,25 @@ Aim                  | Mouse Look        | NA
 Light Attack         | Mouse L (click)   | NA
 Heavy Attack         | Mouse L (Hold)    | NA
 Dash                 | Shift             | NA
+Parry                | Mouse R (click)   | NA
+Pause                | P                 | NA
 
 ### Debug Controls  
 Action               | Keyboard Control
 ---                  |---          
 Heal                 | 1              
-Level ReLoad         | 2                         
+Instant Rage         | 2 
+Exit to Main Menu    | 3
+Debug Tools Menu     | /       
+
+### Debug Menu Options ###
+---
+No Clip
+God Mode
+Beat 1,2,3 teleport
+Instant Heal
+Instant Rage
+  
 ===================================================================
 ### Team Over Scope 
 Chris Gomez, Project Manager, Chris@gntech.com
@@ -81,8 +94,13 @@ throwable props and sliding props can currently destroy walls
 ===================================================================
 Bugs
 
-Bullets can still travel through some props and enemies
-Jump dash is unintentional TEK (jump will be removed enjoy it while you can)
-Rage mode does not delete items its just gives them so much force that they go to space instantly
-Sometimes the heavy attack is less responsive sometimes even after a hold it doesn't fire
+Melee Bots get stuck on props and rubble
+Players can get caught on props and flung through the map
+Rage not given to players on enemy kills
+Executive cabinet model has a invis hitbox Infront of it
+Hitting printers 2 times makes them instant kill (like its getting hit by 2 printers)
+Dashing while in noclip turns back on gravity and your still in noclip XD
+Nav Mesh updates every time the level is tweaked and it causes enemy movement problems
+Ranged bots don't move 
+
 ===================================================================
