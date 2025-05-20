@@ -46,9 +46,7 @@ public:
 	float ForceAngleFromHorizontal = 45.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
 	float Radius = 90.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
-	UFMODEvent* HitFMODEvent;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugins")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugs")
 	UNiagaraSystem* ExplosionVfx;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
