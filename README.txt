@@ -109,5 +109,5 @@ Dashing while in noclip turns back on gravity and your still in noclip XD
 Nav Mesh updates every time the level is tweaked and it causes enemy movement problems, and causes robots to not have good nav meshes in build
 Ranged bots don't move
 Parry auto-aim could target unintended targets.
-
+Ui bars have grabbable handles
 ===================================================================
