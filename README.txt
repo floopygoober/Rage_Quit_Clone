@@ -50,6 +50,12 @@ Rage Quit is a fast-paced first-person Melee combat game set in a soulless 90s-s
 ### Documentation  
 https://drive.google.com/drive/folders/16L8PIpwuHl1om6tN25Jk-emRuk_vNh0G?usp=sharing
 
+## Feedback Forms
+https://docs.google.com/spreadsheets/d/1N_RoC1SD2cQJbyTD4kxkPB1EDMUsmR92nZalgRR3-kQ/edit?gid=1958302819#gid=1958302819\
+
+## Level Design Factors
+https://docs.google.com/document/d/1ehc-OdcEjhZ-r4bKV2TPgCoMvgrhyriVntRf9aBeU7U/edit?usp=sharing
+
 ### Gameplay Controls  
 Action               | Keyboard Control  | Gamepad Control
 ---                  |---                |---
@@ -101,6 +107,7 @@ Executive cabinet model has a invis hitbox Infront of it
 Hitting printers 2 times makes them instant kill (like its getting hit by 2 printers)
 Dashing while in noclip turns back on gravity and your still in noclip XD
 Nav Mesh updates every time the level is tweaked and it causes enemy movement problems, and causes robots to not have good nav meshes in build
-Ranged bots don't move 
+Ranged bots don't move
+Parry auto-aim could target unintended targets.
 
 ===================================================================
