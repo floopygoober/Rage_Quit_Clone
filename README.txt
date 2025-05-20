@@ -100,7 +100,7 @@ Rage not given to players on enemy kills
 Executive cabinet model has a invis hitbox Infront of it
 Hitting printers 2 times makes them instant kill (like its getting hit by 2 printers)
 Dashing while in noclip turns back on gravity and your still in noclip XD
-Nav Mesh updates every time the level is tweaked and it causes enemy movement problems
+Nav Mesh updates every time the level is tweaked and it causes enemy movement problems, and causes robots to not have good nav meshes in build
 Ranged bots don't move 
 
 ===================================================================
