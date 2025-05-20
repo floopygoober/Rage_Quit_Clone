@@ -25,6 +25,15 @@ void UHealthComponent::BeginPlay()
 	}
 }
 
+
+/**
+ * 
+ * @param DamagedActor 
+ * @param Damage 
+ * @param DamageType 
+ * @param InstigatedBy 
+ * @param DamageCauser 
+ */
 void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType, AController *InstigatedBy, AActor *DamageCauser)
 {
 	if (IsDead() || Damage <= 0.0f) return;
@@ -75,6 +84,7 @@ void UHealthComponent::Kill()
 	OnDeath.Broadcast();
 }
 
+// also resets the onesave nature of the shield
 void UHealthComponent::ResetHealth()
 {
 	Heal(MaxHealth);

@@ -57,7 +57,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ChaosDamage = 75000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
-	float ExplosionForce = 250000.0f;
+	float ExplosionForce = 250.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	float PushDistance = 1000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
