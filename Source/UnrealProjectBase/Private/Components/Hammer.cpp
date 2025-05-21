@@ -8,31 +8,37 @@
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties
-UHammer::UHammer()
+AHammer::AHammer()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = true;
 
-	// ...
-	// RageVFX = CreateDefaultSubobject<UNiagaraComponent>("RageVFX");
-	// RageVFX->SetupAttachment(this);
+	// create components
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
+	Mesh->RegisterComponent();
+	Mesh->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
+	RootComponent = Mesh;
+	
+	RageVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
+	RageVFX->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
+	RageVFX->RegisterComponent();
 }
 
 
 // Called when the game starts
-void UHammer::BeginPlay()
+void AHammer::BeginPlay()
 {
 	Super::BeginPlay();
 
 	// get ref to player
 	if (GetWorld())
 	{
-		// if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		// {
-		// 	PlayerCharacter->OnRageUsed.AddDynamic(this, &UHammer::OnPlayerRageUsed);
-		// 	PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
-		// }
+		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
+		{
+			PlayerCharacter->OnRageUsed.AddDynamic(this, &AHammer::OnPlayerRageUsed);
+			PlayerCharacter->OnRageEmptied.AddDynamic(this, &AHammer::OnPlayerRageEmptied);
+		}
 	}
 
 	if (RageVFX) RageVFX->SetActive(false);
@@ -41,14 +47,14 @@ void UHammer::BeginPlay()
 
 
 // Called every frame
-void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void AHammer::Tick(float DeltaTime)
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	Super::Tick(DeltaTime);
 
 	// ...
 }
 
-void UHammer::OnPlayerRageUsed()
+void AHammer::OnPlayerRageUsed()
 {
 	if (RageVFX)
 	{
@@ -57,7 +63,7 @@ void UHammer::OnPlayerRageUsed()
 	}
 }
 
-void UHammer::OnPlayerRageEmptied()
+void AHammer::OnPlayerRageEmptied()
 {
 	if (RageVFX)
 	{
