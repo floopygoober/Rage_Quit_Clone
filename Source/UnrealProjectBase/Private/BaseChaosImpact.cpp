@@ -268,10 +268,10 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 {
 	if (!ImpactData) return;
 	
-	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(),
-		ImpactData->HitFMODEvent,
-		GetActorTransform(),
-		true);
+	// UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(),
+	// 	ImpactData->HitFMODEvent,
+	// 	GetActorTransform(),
+	// 	true);
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
 		ImpactData->ExplosionVfx,

@@ -104,6 +104,7 @@ void APushable::SendIt(AActor* Sender,
 	// but it is a neat trick to create a timer that calls a function each tick, without
 	// having to track a start time...
 	// or having to create a timer to call a function on time end
+	TravelTimeline->Stop();
 	RuntimeCurve->FloatCurve.Reset();
 	RuntimeCurve->FloatCurve.UpdateOrAddKey(0.0f, 1.0f);
 	RuntimeCurve->FloatCurve.UpdateOrAddKey(Duration, 1.0f);
