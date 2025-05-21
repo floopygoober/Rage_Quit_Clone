@@ -45,13 +45,20 @@ NormalDX [RGB] ( BC5 )
 ### ---------------------------------------------------------------
 
 # Rage Quit
-Rage Quit is a fast-paced first-person Melee combat game set in a soulless 90s-style mega-corporate tower, where you play as the last human employee. After being fired by email, you grab your sledgehammer and go on a rampage. With physics-driven movement, a Rage-fueled combat system, and a destructible environment that reacts to every hit. Players must smash through hordes of robotic coworkers, break through shielded defenses and creatively manipulate props and hazards to fight their way up floor by floor to confront the robotic CEO. Every swing powers your Rage Meter, every shattered object is a stepping stone to power, and your hammer is your weapon, your defense, and your key to progression.
+Rage Quit is a fast-paced first-person Melee combat game set in a soulless 90s-style mega-corporate tower, where you play as the last human employee. 
+After being fired by email, you grab your sledgehammer and go on a rampage. With physics-driven movement, a Rage-fueled combat system, and a destructible 
+environment that reacts to every hit. Players must smash through hordes of robotic coworkers, break through shielded defenses and creatively manipulate props
+ and hazards to fight their way up floor by floor to confront the robotic CEO. Every swing powers your Rage Meter, every shattered object is a stepping stone to power, 
+and your hammer is your weapon, your defense, and your key to progression.
 
 ### Documentation  
 https://drive.google.com/drive/folders/16L8PIpwuHl1om6tN25Jk-emRuk_vNh0G?usp=sharing
 
 ## Feedback Forms
 https://docs.google.com/spreadsheets/d/1N_RoC1SD2cQJbyTD4kxkPB1EDMUsmR92nZalgRR3-kQ/edit?gid=1958302819#gid=1958302819\
+
+##Milestone Reports
+M1: https://docs.google.com/document/d/1JVdL3n4tLxn8DvpffH42mrZnO3TG8TSBbv6qtJaCZOI/edit?usp=sharing
 
 ## Level Design Factors
 https://docs.google.com/document/d/1ehc-OdcEjhZ-r4bKV2TPgCoMvgrhyriVntRf9aBeU7U/edit?usp=sharing
