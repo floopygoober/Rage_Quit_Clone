@@ -8,26 +8,27 @@
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties
-AHammer::AHammer()
+UHammer::UHammer()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = true;
 
 	// create components
-	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
-	Mesh->RegisterComponent();
-	Mesh->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
-	RootComponent = Mesh;
-	
+	FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
+
 	RageVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
-	RageVFX->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
-	RageVFX->RegisterComponent();
+	RageVFX->SetupAttachment(this, FName("HammerHead"));
+	SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	
+	SwingVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SwingVFX"));
+	SwingVFX->SetupAttachment(this, FName("HammerHead"));
+	SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
 
 // Called when the game starts
-void AHammer::BeginPlay()
+void UHammer::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -36,25 +37,26 @@ void AHammer::BeginPlay()
 	{
 		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
 		{
-			PlayerCharacter->OnRageUsed.AddDynamic(this, &AHammer::OnPlayerRageUsed);
-			PlayerCharacter->OnRageEmptied.AddDynamic(this, &AHammer::OnPlayerRageEmptied);
+			PlayerCharacter->OnRageUsed.AddDynamic(this, &UHammer::OnPlayerRageUsed);
+			PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
 		}
 	}
 
-	if (RageVFX) RageVFX->SetActive(false);
+	RageVFX->SetAsset(RageVFXSystem);
+	SwingVFX->SetAsset(SwingVFXSystem);
+	RageVFX->SetActive(false);
+	SwingVFX->SetActive(false);
 }
 
 
 
 // Called every frame
-void AHammer::Tick(float DeltaTime)
+void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)
 {
-	Super::Tick(DeltaTime);
-
-	// ...
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 }
 
-void AHammer::OnPlayerRageUsed()
+void UHammer::OnPlayerRageUsed()
 {
 	if (RageVFX)
 	{
@@ -63,7 +65,7 @@ void AHammer::OnPlayerRageUsed()
 	}
 }
 
-void AHammer::OnPlayerRageEmptied()
+void UHammer::OnPlayerRageEmptied()
 {
 	if (RageVFX)
 	{

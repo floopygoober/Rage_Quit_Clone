@@ -7,14 +7,14 @@
 #include "Hammer.generated.h"
 
 
-UCLASS(Blueprintable)
-class AHammer : public AActor
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
+class UHammer : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 
 public:	
 	// Sets default values for this component's properties
-	AHammer();
+	UHammer();
 
 protected:
 	// Called when the game starts
@@ -22,12 +22,16 @@ protected:
 
 public:	
 	// Called every frame
-	virtual void Tick(float DeltaTime) override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite);
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UNiagaraSystem* SwingVFXSystem;
+	UPROPERTY(BlueprintReadWrite);
+	UNiagaraComponent* SwingVFX;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UNiagaraSystem* RageVFXSystem;
+	UPROPERTY(BlueprintReadWrite);
 	UNiagaraComponent* RageVFX;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite);
-	UStaticMeshComponent* Mesh;
 	UFUNCTION(BlueprintCallable)
 	void OnPlayerRageUsed();
 	UFUNCTION(BlueprintCallable)
