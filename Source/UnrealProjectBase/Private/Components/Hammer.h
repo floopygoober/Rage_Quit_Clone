@@ -26,11 +26,11 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UNiagaraSystem* SwingVFXSystem;
-	UPROPERTY(BlueprintReadWrite);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
 	UNiagaraComponent* SwingVFX;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UNiagaraSystem* RageVFXSystem;
-	UPROPERTY(BlueprintReadWrite);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
 	UNiagaraComponent* RageVFX;
 	UFUNCTION(BlueprintCallable)
 	void OnPlayerRageUsed();

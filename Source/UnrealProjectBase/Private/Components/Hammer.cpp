@@ -18,12 +18,10 @@ UHammer::UHammer()
 	FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
 
 	RageVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
-	RageVFX->SetupAttachment(this, FName("HammerHead"));
-	SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	
 	SwingVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SwingVFX"));
-	SwingVFX->SetupAttachment(this, FName("HammerHead"));
-	SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	SwingVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
 
@@ -41,11 +39,13 @@ void UHammer::BeginPlay()
 			PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
 		}
 	}
-
+	
+	RageVFX->SetupAttachment(this, FName("HammerHead"));
+	SwingVFX->SetupAttachment(this, FName("HammerHead"));
 	RageVFX->SetAsset(RageVFXSystem);
 	SwingVFX->SetAsset(SwingVFXSystem);
-	RageVFX->SetActive(false);
-	SwingVFX->SetActive(false);
+	RageVFX->DeactivateImmediate();
+	SwingVFX->DeactivateImmediate();
 }
 
 
@@ -60,8 +60,7 @@ void UHammer::OnPlayerRageUsed()
 {
 	if (RageVFX)
 	{
-		RageVFX->ResetSystem();
-		RageVFX->SetActive(true);
+		RageVFX->Activate(true);
 	}
 }
 
@@ -69,7 +68,7 @@ void UHammer::OnPlayerRageEmptied()
 {
 	if (RageVFX)
 	{
-		RageVFX->SetActive(false);
+		RageVFX->Deactivate();
 	}
 }
 

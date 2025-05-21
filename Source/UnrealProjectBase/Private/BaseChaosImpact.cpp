@@ -30,6 +30,8 @@ ABaseChaosImpact::ABaseChaosImpact()
 	
 	SetRootComponent(FieldSystemComponent);
 
+	FieldSystemComponent->bIsWorldField = true;
+	
 	// set up field meta data filter to bypass default filter
 	FieldSystemMetaDataFilter->SetMetaDataFilterType(Field_Filter_All,
 		Field_Object_All,
