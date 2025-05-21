@@ -14,9 +14,14 @@ UHammer::UHammer()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	// ...
-	// RageVFX = CreateDefaultSubobject<UNiagaraComponent>("RageVFX");
-	// RageVFX->SetupAttachment(this);
+	// create components
+	FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
+
+	RageVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
+	RageVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	
+	SwingVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SwingVFX"));
+	SwingVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
 
@@ -28,32 +33,34 @@ void UHammer::BeginPlay()
 	// get ref to player
 	if (GetWorld())
 	{
-		// if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		// {
-		// 	PlayerCharacter->OnRageUsed.AddDynamic(this, &UHammer::OnPlayerRageUsed);
-		// 	PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
-		// }
+		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
+		{
+			PlayerCharacter->OnRageUsed.AddDynamic(this, &UHammer::OnPlayerRageUsed);
+			PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
+		}
 	}
-
-	if (RageVFX) RageVFX->SetActive(false);
+	
+	RageVFX->SetupAttachment(this, FName("HammerHead"));
+	SwingVFX->SetupAttachment(this, FName("HammerHead"));
+	RageVFX->SetAsset(RageVFXSystem);
+	SwingVFX->SetAsset(SwingVFXSystem);
+	RageVFX->DeactivateImmediate();
+	SwingVFX->DeactivateImmediate();
 }
 
 
 
 // Called every frame
-void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
 }
 
 void UHammer::OnPlayerRageUsed()
 {
 	if (RageVFX)
 	{
-		RageVFX->ResetSystem();
-		RageVFX->SetActive(true);
+		RageVFX->Activate(true);
 	}
 }
 
@@ -61,7 +68,7 @@ void UHammer::OnPlayerRageEmptied()
 {
 	if (RageVFX)
 	{
-		RageVFX->SetActive(false);
+		RageVFX->Deactivate();
 	}
 }
 

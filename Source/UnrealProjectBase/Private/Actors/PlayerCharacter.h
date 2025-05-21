@@ -30,10 +30,10 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-	UPROPERTY(BlueprintAssignable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
-	UPROPERTY(BlueprintAssignable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageFilled OnRageFilled;
-	UPROPERTY(BlueprintAssignable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageEmptied OnRageEmptied;
 };

@@ -4,11 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "NiagaraSystem.h"
-#include "Components/ActorComponent.h"
 #include "Hammer.generated.h"
 
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class UHammer : public UStaticMeshComponent
 {
 	GENERATED_BODY()
@@ -23,8 +22,14 @@ protected:
 
 public:	
 	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UNiagaraSystem* SwingVFXSystem;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
+	UNiagaraComponent* SwingVFX;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UNiagaraSystem* RageVFXSystem;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite);
 	UNiagaraComponent* RageVFX;
 	UFUNCTION(BlueprintCallable)
