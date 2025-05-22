@@ -38,7 +38,7 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
-void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Rescale)
+void ABaseChaosImpact::Initialize(UImpactData* ImpactParams)
 {
 	// dependency injections
 	ImpactData = ImpactParams;
@@ -46,7 +46,6 @@ void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const FVector Resca
 	// will be replaced when box field explosions will be built by
 	// replicating a smaller explosion multiple times rather than
 	// one big, scaled explosion
-	AttackScale = Rescale;
 	ImpactGetOverlappingActors();
 }
 
@@ -111,7 +110,7 @@ void ABaseChaosImpact::ImpactGetOverlappingActors()
 		{
 			UKismetSystemLibrary::BoxOverlapActors(GetWorld(),
 				GetActorLocation(),
-				ImpactData->BoxExtents * AttackScale,
+				ImpactData->BoxExtents,
 				CollisionProfilesToHit,
 				nullptr,
 				{},
@@ -229,10 +228,11 @@ void ABaseChaosImpact::ChaosExplosion()
 				1.0f,
 				1.0f,
 				0.0f,
+				// FIXME: comment why there's the 50.0f in there?
 				UKismetMathLibrary::MakeTransform(
 					GetActorLocation(),
 					GetActorRotation(),
-					ImpactData->BoxExtents * AttackScale / 50.0f),
+					ImpactData->BoxExtents / 50.0f),
 				Field_FallOff_None);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
@@ -297,7 +297,7 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 			{
 				UKismetSystemLibrary::DrawDebugBox(GetWorld(),
 					GetActorLocation(),
-					ImpactData->BoxExtents * AttackScale,
+					ImpactData->BoxExtents,
 					FColor::White,
 					GetActorRotation(),
 					5.0f);
