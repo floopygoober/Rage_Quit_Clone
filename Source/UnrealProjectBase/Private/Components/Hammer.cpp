@@ -44,8 +44,8 @@ void UHammer::BeginPlay()
 	SwingVFX->SetupAttachment(this, FName("HammerHead"));
 	RageVFX->SetAsset(RageVFXSystem);
 	SwingVFX->SetAsset(SwingVFXSystem);
-	RageVFX->DeactivateImmediate();
-	SwingVFX->DeactivateImmediate();
+	RageVFX->Deactivate();
+	SwingVFX->Deactivate();
 }
 
 
