@@ -41,7 +41,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	EExplosionTypes ChaosExplosionType = EExplosionTypes::Radial;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Box")
-	FVector BoxExtents = FVector(0.0f, 0.0f, 0.0f);
+	FVector BoxExtents = FVector(50.0f, 50.0f, 50.0f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Box")
 	float ForceAngleFromHorizontal = 45.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
