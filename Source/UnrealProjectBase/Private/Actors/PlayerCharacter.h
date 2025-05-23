@@ -3,12 +3,21 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
+
+// UENUM(BlueprintType)
+// enum class EPlayerAttackStates : uint8
+// {
+// 	None = 0 UMETA(DisplayName = "None"),
+// 	Attacking = 1 UMETA(DisplayName = "Attacking"),
+// 	Charging = 2 UMETA(DisplayName = "Charging"),
+// };
 
 UCLASS()
 class UNREALPROJECTBASE_API APlayerCharacter : public ACharacter
@@ -22,18 +31,42 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	
+	UFUNCTION()
+	void OnOverlapBegin(UPrimitiveComponent* OverlappedComp,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep, const
+		FHitResult& SweepResult);
 
-public:
+	UFUNCTION()
+	void OnOverlapEnd(UPrimitiveComponent* OverlappedComp,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex);
+
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+public:
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPlayerStats* PlayerStats;
+	
+	UFUNCTION(BlueprintCallable)
+	AActor* GetCurrentDashSmashTarget();
+	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageFilled OnRageFilled;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageEmptied OnRageEmptied;
+
+private:
+	TObjectPtr<UCapsuleComponent> DashSmashTargetingCapsule;
+	TArray<TObjectPtr<AActor>> CurrentTargetableActors; 
 };
