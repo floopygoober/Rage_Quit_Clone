@@ -5,16 +5,18 @@
 #include "CoreMinimal.h"
 #include "BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
+#include "GameplayTagAssetInterface.h"
 #include "NiagaraComponent.h"
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
+#include "Interfaces/TargettableForDashSmash.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
 
 UCLASS()
-class APushable : public AActor
+class APushable : public AActor, public ITargettableForDashSmash
 {
 	GENERATED_BODY()
 	

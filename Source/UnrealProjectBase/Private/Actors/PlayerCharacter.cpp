@@ -3,6 +3,10 @@
 
 #include "PlayerCharacter.h"
 
+#include "GameplayTagAssetInterface.h"
+#include "Components/CapsuleComponent.h"
+#include "Interfaces/TargettableForDashSmash.h"
+
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -11,11 +15,28 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 }
 
-// Called when the game starts or when spawned
+#pragma region Callbacks
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	DashSmashTargetingCapsule = Cast<UCapsuleComponent>(GetDefaultSubobjectByName(FName("DashSmashTargetingCapsule")));
+	if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player"));
+
+	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
+	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
+}
+
+void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	CurrentTargetableActors.Add(OtherActor);
+}
+
+void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	CurrentTargetableActors.Remove(OtherActor);
 }
 
 // Called every frame
@@ -30,3 +51,33 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 }
 
+#pragma endregion
+
+/**
+ * WILL RETURN NULLPTR IF NO VALID ACTOR IS FOUND
+ * @return 
+ */
+AActor* APlayerCharacter::GetCurrentDashSmashTarget()
+{
+	TObjectPtr<AActor> TargetActor = nullptr;
+	float CurrentTargetDistanceSqr = 0.0f;
+	
+	for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
+	{
+		if (PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
+		{
+			if (!TargetActor)
+			{
+				TargetActor = PotentialTargetableActor;
+				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
+			}
+			else if (FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation()) < CurrentTargetDistanceSqr)
+			{
+				TargetActor = PotentialTargetableActor;
+				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
+			}
+		}
+	}
+
+	return TargetActor;
+}
