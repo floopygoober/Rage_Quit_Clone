@@ -18,10 +18,11 @@ UHammer::UHammer()
 	FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
 
 	RageVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
-	RageVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
-	
 	SwingVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SwingVFX"));
+	RageVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	SwingVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageVFX->SetAutoActivate(false);
+	SwingVFX->SetAutoActivate(false);
 }
 
 
@@ -44,11 +45,7 @@ void UHammer::BeginPlay()
 	SwingVFX->SetupAttachment(this, FName("HammerHead"));
 	RageVFX->SetAsset(RageVFXSystem);
 	SwingVFX->SetAsset(SwingVFXSystem);
-	RageVFX->DeactivateImmediate();
-	SwingVFX->DeactivateImmediate();
 }
-
-
 
 // Called every frame
 void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction)

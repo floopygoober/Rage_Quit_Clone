@@ -277,7 +277,9 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
 		ImpactData->ExplosionVfx,
-		GetActorLocation());
+		GetActorLocation(),
+		GetActorRotation()
+		);
 
 	if (ImpactData->bShowDebug)
 	{
