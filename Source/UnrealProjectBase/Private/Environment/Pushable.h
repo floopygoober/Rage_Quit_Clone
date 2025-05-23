@@ -10,12 +10,13 @@
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/Interactable.h"
+#include "Interfaces/TargettableForDashSmash.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
 
 UCLASS()
-class APushable : public AActor
+class APushable : public AActor, public ITargettableForDashSmash
 {
 	GENERATED_BODY()
 	

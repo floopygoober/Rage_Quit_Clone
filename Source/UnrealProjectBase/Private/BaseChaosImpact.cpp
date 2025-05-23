@@ -178,7 +178,7 @@ void ABaseChaosImpact::CausePushInRadius()
 
 
 /*
-this is a dual purpose function
+this is a dual-purpose function
 firstly, apply an external strain to forcibly break any chaos objects
 then, create a vector field culled to the size of the explosion
 apply linear impulse to objects in field
