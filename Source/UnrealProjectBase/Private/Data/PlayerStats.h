@@ -1,0 +1,78 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "PlayerStats.generated.h"
+
+/**
+ * 
+ */
+UCLASS(BlueprintType, Blueprintable)
+class UPlayerStats : public UDataAsset
+{
+	GENERATED_BODY()
+
+public:
+	// Default
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
+    float InteractableDistance = 300.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
+    float FreezeFrameDuration = 0.1f;
+
+    // Attack
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float AttackSpeed = 1.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float AttackSpeed_Rage = 1.2f;
+
+    // Movement
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float MoveSpeed = 700.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float DashVelocity = 2000.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float DashFOVChange = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float MoveSpeed_Rage = 1000.0f;
+
+    // Rage
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+    float MaxRage = 100.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+    UCurveFloat* RageDecreaseCurve = nullptr;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+    float RageDamageRate = 0.8f;
+
+    // Reflection
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+    float ReflectionTraceRadius = 10.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+    TEnumAsByte<EDrawDebugTrace::Type> AssistDebugType = EDrawDebugTrace::None;
+
+    // Dash Smash Targeting
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float ChargeDashTargetRange = 300.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float ChargeDashTargetWidth = 300.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float LightDashTargetRange = 150.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float LightDashTargetWidth = 150.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    TEnumAsByte<EDrawDebugTrace::Type> DashSmashTargettingDebug = EDrawDebugTrace::None;
+};

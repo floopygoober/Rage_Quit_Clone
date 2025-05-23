@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
+#include "GameplayTagAssetInterface.h"
 #include "NiagaraComponent.h"
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
