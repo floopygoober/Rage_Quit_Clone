@@ -7,17 +7,10 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class UTimelineComponent;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
-
-// UENUM(BlueprintType)
-// enum class EPlayerAttackStates : uint8
-// {
-// 	None = 0 UMETA(DisplayName = "None"),
-// 	Attacking = 1 UMETA(DisplayName = "Attacking"),
-// 	Charging = 2 UMETA(DisplayName = "Charging"),
-// };
 
 UCLASS()
 class UNREALPROJECTBASE_API APlayerCharacter : public ACharacter
@@ -27,6 +20,8 @@ class UNREALPROJECTBASE_API APlayerCharacter : public ACharacter
 public:
 	// Sets default values for this character's properties
 	APlayerCharacter();
+
+	
 
 protected:
 	// Called when the game starts or when spawned
@@ -39,6 +34,7 @@ protected:
 		int32 OtherBodyIndex,
 		bool bFromSweep, const
 		FHitResult& SweepResult);
+	// Bonk
 
 	UFUNCTION()
 	void OnOverlapEnd(UPrimitiveComponent* OverlappedComp,
@@ -55,9 +51,15 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UPlayerStats* PlayerStats;
+	UPROPERTY(BlueprintReadWrite)
+	float AttackSpeed = 1.0f;
 	
 	UFUNCTION(BlueprintCallable)
 	AActor* GetCurrentDashSmashTarget();
+	UFUNCTION(BlueprintCallable)
+	void DoDashSmash(FVector TargetedActorLocation);
+	UFUNCTION()
+	void DashSmashLerpToLocation();
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
@@ -68,5 +70,11 @@ public:
 
 private:
 	TObjectPtr<UCapsuleComponent> DashSmashTargetingCapsule;
-	TArray<TObjectPtr<AActor>> CurrentTargetableActors; 
+	TArray<TObjectPtr<AActor>> CurrentTargetableActors;
+
+	FTimerHandle DashTimerHandle;
+	FVector DashSmashStartPoint;
+	FVector DashSmashEndPoint;
+	float DashTimeRemaining;
+	float DashDuration;
 };

@@ -3,9 +3,11 @@
 
 #include "PlayerCharacter.h"
 
+#include "FrameTypes.h"
 #include "GameplayTagAssetInterface.h"
 #include "Components/CapsuleComponent.h"
 #include "Interfaces/TargettableForDashSmash.h"
+#include "Kismet/KismetMathLibrary.h"
 
 
 // Sets default values
@@ -80,4 +82,27 @@ AActor* APlayerCharacter::GetCurrentDashSmashTarget()
 	}
 
 	return TargetActor;
+}
+
+void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
+{
+	FVector2D FlatTargetActorToPlayerVector2D(TargetedActorLocation - GetActorLocation());
+	DashSmashStartPoint = GetActorLocation();
+	DashSmashEndPoint = TargetedActorLocation + FlatTargetActorToPlayerVector2D.Normalize() * PlayerStats->DashSmashShortenDist;
+
+	DashDuration = (DashSmashStartPoint - DashSmashEndPoint).Length() / PlayerStats->DashSmashSpeed;
+	DashTimeRemaining = DashDuration;
+	
+	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &APlayerCharacter::DashSmashLerpToLocation, 0.01f, true);
+}
+
+void APlayerCharacter::DashSmashLerpToLocation()
+{
+	if (DashTimeRemaining <= 0) GetWorldTimerManager().ClearTimer(DashTimerHandle);
+	else
+	{
+		DashTimeRemaining -= GetWorld()->DeltaTimeSeconds;
+		SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, (DashDuration - DashTimeRemaining) / DashDuration));
+	}
+
 }
