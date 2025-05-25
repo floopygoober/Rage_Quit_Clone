@@ -3,11 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Camera/CameraComponent.h"
 #include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
-class UTimelineComponent;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
@@ -24,6 +24,12 @@ public:
 	
 
 protected:
+#pragma region COMPONENTS
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UCameraComponent* Camera;
+
+#pragma endregion 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	
@@ -55,7 +61,7 @@ public:
 	float AttackSpeed = 1.0f;
 	
 	UFUNCTION(BlueprintCallable)
-	AActor* GetCurrentDashSmashTarget();
+	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
 	UFUNCTION(BlueprintCallable)
 	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION()

@@ -6,6 +6,7 @@
 #include "FrameTypes.h"
 #include "GameplayTagAssetInterface.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/HealthComponent.h"
 #include "Interfaces/TargettableForDashSmash.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -17,7 +18,7 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 }
 
-#pragma region Callbacks
+#pragma region CALLBACKS
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
@@ -27,6 +28,8 @@ void APlayerCharacter::BeginPlay()
 
 	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
 	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
+
+	Camera = Cast<UCameraComponent>(GetComponentByClass(UCameraComponent::StaticClass()));
 }
 
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
@@ -59,7 +62,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
  * WILL RETURN NULLPTR IF NO VALID ACTOR IS FOUND
  * @return 
  */
-AActor* APlayerCharacter::GetCurrentDashSmashTarget()
+AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
 {
 	TObjectPtr<AActor> TargetActor = nullptr;
 	float CurrentTargetDistanceSqr = 0.0f;
@@ -68,6 +71,12 @@ AActor* APlayerCharacter::GetCurrentDashSmashTarget()
 	{
 		if (PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
 		{
+			if (!IncludeShielded)
+			{
+				UHealthComponent* HealthComponent = Cast<UHealthComponent>(PotentialTargetableActor->GetComponentByClass(UHealthComponent::StaticClass()));
+				if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
+			}
+			
 			if (!TargetActor)
 			{
 				TargetActor = PotentialTargetableActor;
@@ -86,12 +95,35 @@ AActor* APlayerCharacter::GetCurrentDashSmashTarget()
 
 void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
 {
-	FVector2D FlatTargetActorToPlayerVector2D(TargetedActorLocation - GetActorLocation());
+	// basically, get the point the player should dash to, which should be a tunable amount of
+	// distance between the center of the target actor & the player
+	FVector FlatTargetActorToPlayer = GetActorLocation() - TargetedActorLocation;
+	FlatTargetActorToPlayer.Z = 0;
+	FVector FlatTargetActorToPlayerNorm = FlatTargetActorToPlayer.GetSafeNormal();
 	DashSmashStartPoint = GetActorLocation();
-	DashSmashEndPoint = TargetedActorLocation + FlatTargetActorToPlayerVector2D.Normalize() * PlayerStats->DashSmashShortenDist;
+	DashSmashEndPoint = TargetedActorLocation + FlatTargetActorToPlayerNorm * PlayerStats->DashSmashShortenDist;
 
+	// checks to see if the point the player would try to dash to would place the player
+	// below world static geometry, if it does, set the point the player would dash to
+	// to the players half height above the ground
+	FHitResult FloorDetectionHitResult;
+
+	bool HitFloor = GetWorld()->LineTraceSingleByChannel(
+		FloorDetectionHitResult,
+		DashSmashEndPoint,
+		DashSmashEndPoint + FVector::DownVector * GetSimpleCollisionHalfHeight(),
+		ECC_WorldStatic
+	);
+	
+	if (HitFloor)
+	{
+		DashSmashEndPoint = FloorDetectionHitResult.ImpactPoint + FVector::UpVector * GetSimpleCollisionHalfHeight();
+	}
+
+	// calculate dash duration & set timer countdown, set timer
 	DashDuration = (DashSmashStartPoint - DashSmashEndPoint).Length() / PlayerStats->DashSmashSpeed;
 	DashTimeRemaining = DashDuration;
+
 	
 	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &APlayerCharacter::DashSmashLerpToLocation, 0.01f, true);
 }
@@ -102,7 +134,12 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	else
 	{
 		DashTimeRemaining -= GetWorld()->DeltaTimeSeconds;
-		SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, (DashDuration - DashTimeRemaining) / DashDuration));
-	}
+		float LerpAlpha = (DashDuration - DashTimeRemaining) / DashDuration;
 
+		// true lerp player towards target
+		SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, LerpAlpha));
+		// lerp player camera towards target
+		const FQuat LookAtEnemyQuat = UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), DashSmashEndPoint).Quaternion();
+		Camera->SetWorldRotation(FQuat::Slerp(Camera->GetComponentRotation().Quaternion(), LookAtEnemyQuat, LerpAlpha));
+	}
 }
