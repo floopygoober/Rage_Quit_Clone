@@ -62,19 +62,22 @@ public:
 
     // Dash Smash Targeting
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
-    float ChargeDashTargetRange = 300.0f;
+    float DashTargetingUpperAngle = 10.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float DashTargetingLowerAngle = -90.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    float ChargeDashTargetHalfHeight = 500.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
-    float ChargeDashTargetWidth = 300.0f;
+    float ChargeDashTargetRadius = 200.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
-    float LightDashTargetRange = 150.0f;
+    float LightDashTargetHalfHeight = 200.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
-    float LightDashTargetWidth = 150.0f;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
-    TEnumAsByte<EDrawDebugTrace::Type> DashSmashTargettingDebug = EDrawDebugTrace::None;
+    float LightDashTargetRadius = 150.0f;
 
 	// DashSmash Travelling
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")

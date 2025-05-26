@@ -77,15 +77,16 @@ AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
 				if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
 			}
 			
-			if (!TargetActor)
+			FVector PlayerToTarget = PotentialTargetableActor->GetActorLocation() -  GetActorLocation();
+			if (!TargetActor || PlayerToTarget.SizeSquared() < CurrentTargetDistanceSqr)
 			{
-				TargetActor = PotentialTargetableActor;
-				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
-			}
-			else if (FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation()) < CurrentTargetDistanceSqr)
-			{
-				TargetActor = PotentialTargetableActor;
-				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
+				FVector PlayerToTargetNorm = PlayerToTarget.GetSafeNormal();
+				float TargetToXYPlaneAngleDeg = 90.0f - FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(PlayerToTargetNorm, FVector::UpVector)));
+				if (FMath::IsWithin(TargetToXYPlaneAngleDeg, PlayerStats->DashTargetingLowerAngle, PlayerStats->DashTargetingUpperAngle))
+				{
+					TargetActor = PotentialTargetableActor;
+					CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
+				}
 			}
 		}
 	}
