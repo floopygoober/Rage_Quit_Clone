@@ -16,6 +16,12 @@ APlayerCharacter::APlayerCharacter()
 {
 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	ConstructorHelpers::FObjectFinder<UCurveFloat> CurveFinder(TEXT("/Game/Game/Data/Player/CF_DashSmashHeight.CF_DashSmashHeight"));
+	if (CurveFinder.Succeeded())
+	{
+		DashCurve = CurveFinder.Object;
+	}
 }
 
 #pragma region CALLBACKS
@@ -139,6 +145,7 @@ void APlayerCharacter::DashSmashLerpToLocation()
 
 		// true lerp player towards target
 		SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, LerpAlpha));
+		AddActorWorldOffset(FVector::UpVector * DashCurve->GetFloatValue(LerpAlpha) * PlayerStats->DashSmashLeapHeight);
 		// lerp player camera towards target
 		const FQuat LookAtEnemyQuat = UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), DashSmashEndPoint).Quaternion();
 		Camera->SetWorldRotation(FQuat::Slerp(Camera->GetComponentRotation().Quaternion(), LookAtEnemyQuat, LerpAlpha));

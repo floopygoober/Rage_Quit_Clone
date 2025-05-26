@@ -83,4 +83,5 @@ private:
 	FVector DashSmashEndPoint;
 	float DashTimeRemaining;
 	float DashDuration;
+	UCurveFloat* DashCurve;
 };

@@ -84,4 +84,6 @@ public:
     float DashSmashSpeed = 1500.0f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float DashSmashShortenDist = 1.0f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
+    float DashSmashLeapHeight = 50.0f;
 };
