@@ -29,19 +29,29 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float LightAttackStepForce = 500.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float ChargeAttackStepForce = 2000.0f;
 
     // Movement
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float MoveSpeed = 700.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float RageMoveSpeedMult = 1.42f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float ChargingMoveSpeedMult = 0.5f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float DashVelocity = 2000.0f;
-
+	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float DashFOVChange = 0.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
-    float MoveSpeed_Rage = 1000.0f;
 
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
