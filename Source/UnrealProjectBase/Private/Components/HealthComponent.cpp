@@ -40,7 +40,7 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
 
-	if (Damage >= 10)
+	if (Damage >= 999)
 	{
 		Kill();
 		return;
