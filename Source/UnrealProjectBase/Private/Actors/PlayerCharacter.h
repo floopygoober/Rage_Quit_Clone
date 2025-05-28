@@ -28,6 +28,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UCameraComponent* Camera;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	
+	
 
 #pragma endregion 
 	// Called when the game starts or when spawned
