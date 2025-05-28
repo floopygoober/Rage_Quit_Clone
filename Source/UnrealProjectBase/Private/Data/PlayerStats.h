@@ -34,7 +34,13 @@ public:
     float LightAttackStepForce = 500.0f;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
-    float ChargeAttackStepForce = 2000.0f;
+    float RageLightAttackStepForce = 500.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float ChargeAttackStepForce = 1000.0f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float RageChargeAttackStepForce = 2000.0f;
 
     // Movement
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
@@ -94,6 +100,8 @@ public:
     float DashSmashSpeed = 1500.0f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float DashSmashShortenDist = 1.0f;
+
+	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float DashSmashLeapHeight = 50.0f;
 };
