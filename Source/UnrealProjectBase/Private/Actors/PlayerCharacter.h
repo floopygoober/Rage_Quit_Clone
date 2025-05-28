@@ -59,6 +59,8 @@ public:
 	UPlayerStats* PlayerStats;
 	UPROPERTY(BlueprintReadWrite)
 	float AttackSpeed = 1.0f;
+	UPROPERTY(BlueprintReadWrite)
+	bool IsEnraged;
 	
 	UFUNCTION(BlueprintCallable)
 	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
