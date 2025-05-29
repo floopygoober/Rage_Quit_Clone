@@ -4,6 +4,7 @@
 #include "PlayerCharacter.h"
 
 #include "BaseChaosImpact.h"
+#include "FMODBlueprintStatics.h"
 #include "NavigationSystemTypes.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/CapsuleComponent.h"
@@ -197,10 +198,24 @@ void APlayerCharacter::DoShockwave()
 		NewChaosImpact->DoAllActionsWithDelay(CurrentShockwaveIndex * ShockwaveParams->StartToFinishTime / ShockwaveParams->ShockwaveCount);
 	}
 
-	UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-		GetWorld(),
-		ShockwaveParams->ShockwaveVFX,
-		AdjustedSpawnLoc);
+	if (ShockwaveParams->ShockwaveVFX)
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+			GetWorld(),
+			ShockwaveParams->ShockwaveVFX,
+			AdjustedSpawnLoc);
+	}
+
+	if (ShockwaveParams->ShockwaveSoundEvent)
+	{
+		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			ShockwaveParams->ShockwaveSoundEvent,
+			GetActorTransform(),
+			true);
+
+		ExplosionSound.Instance->release();
+	}
 }
 
 void APlayerCharacter::QueueShockwave()

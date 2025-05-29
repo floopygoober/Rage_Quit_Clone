@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODEvent.h"
 #include "Engine/DataAsset.h"
 #include "ShockwaveAttack.generated.h"
 
@@ -35,4 +36,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UImpactData* ShockwaveImpactParams;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UFMODEvent* ShockwaveSoundEvent;
 };

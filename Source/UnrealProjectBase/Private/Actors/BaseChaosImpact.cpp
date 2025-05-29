@@ -2,6 +2,7 @@
 
 #include "BaseChaosImpact.h"
 
+#include "FMODBlueprintStatics.h"
 #include "Data/ImpactData.h"
 #include "Environment/Pushable.h"
 #include "Kismet/GameplayStatics.h"
@@ -289,6 +290,17 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 		GetActorLocation(),
 		GetActorRotation()
 		);
+
+	if (ImpactData->SoundEvent)
+	{
+		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			ImpactData->SoundEvent,
+			GetActorTransform(),
+			true);
+	
+		ExplosionSound.Instance->release();
+	}
 
 	if (ImpactData->bShowDebug)
 	{
