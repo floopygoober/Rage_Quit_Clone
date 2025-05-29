@@ -1,0 +1,38 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "ShockwaveAttack.generated.h"
+
+class UImpactData;
+class UNiagaraSystem;
+/**
+ * 
+ */
+UCLASS(BlueprintType)
+class UShockwaveAttack : public UDataAsset
+{
+	GENERATED_BODY()
+
+public:
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float InitialRadius = 300.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float FinalRadius = 1000.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	int ShockwaveCount = 3;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float StartToFinishTime = 0.5f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UNiagaraSystem* ShockwaveVFX;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UImpactData* ShockwaveImpactParams;
+};
