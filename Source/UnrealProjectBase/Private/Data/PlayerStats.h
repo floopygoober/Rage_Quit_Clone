@@ -49,6 +49,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
 	UShockwaveAttack* RageShockwaveAttackParams;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
+	FVector ShockwaveOffset = FVector(50.0f, 0.0f, -60.0f);
 	
     // Movement
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")

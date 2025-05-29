@@ -5,6 +5,7 @@
 
 #include "BaseChaosImpact.h"
 #include "NavigationSystemTypes.h"
+#include "NiagaraFunctionLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/HealthComponent.h"
 #include "Data/ShockwaveAttack.h"
@@ -177,13 +178,15 @@ void APlayerCharacter::DoShockwave()
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
+	FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(PlayerStats->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
+	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
 		FActorSpawnParameters SpawnParameters;
 		SpawnParameters.Instigator = this;
 		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 			ABaseChaosImpact::StaticClass(),
-			GetActorLocation(),
+			AdjustedSpawnLoc,
 			GetActorRotation(),
 			SpawnParameters);
 
@@ -193,6 +196,11 @@ void APlayerCharacter::DoShockwave()
 		NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams, ShockwaveScale);
 		NewChaosImpact->DoAllActionsWithDelay(CurrentShockwaveIndex * ShockwaveParams->StartToFinishTime / ShockwaveParams->ShockwaveCount);
 	}
+
+	UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+		GetWorld(),
+		ShockwaveParams->ShockwaveVFX,
+		AdjustedSpawnLoc);
 }
 
 void APlayerCharacter::QueueShockwave()
