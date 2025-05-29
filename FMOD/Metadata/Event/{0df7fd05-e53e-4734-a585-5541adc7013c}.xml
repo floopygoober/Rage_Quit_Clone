@@ -5,7 +5,7 @@
 			<value>EnemyGunshot</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{5f0e255a-8f4f-42ca-9226-c7d4dbd1b513}</destination>
@@ -117,6 +117,7 @@
 	<object class="MixerBusEffectChain" id="{78f28089-a710-40dc-8eac-ce376a2e1475}">
 		<relationship name="effects">
 			<destination>{179235fc-796f-4661-9370-b3dd1c04ad00}</destination>
+			<destination>{b4d0c979-abde-42a5-884d-37f3ee8d10e5}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{92a21555-0768-4354-ac47-632612da9eba}" />
@@ -133,5 +134,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{4a16487d-b02c-473b-88fa-dc5eada62727}" />
 	<object class="MixerBusFader" id="{179235fc-796f-4661-9370-b3dd1c04ad00}" />
+	<object class="SpatialiserEffect" id="{b4d0c979-abde-42a5-884d-37f3ee8d10e5}" />
 	<object class="MixerBusFader" id="{34f8f91a-c7ea-43ea-b7d9-10ac10b8589e}" />
 </objects>
