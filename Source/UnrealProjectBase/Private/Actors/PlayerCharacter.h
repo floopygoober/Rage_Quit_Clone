@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Camera/CameraComponent.h"
+#include "Components/Shover.h"
 #include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
@@ -28,8 +29,8 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UCameraComponent* Camera;
-	// UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UShover* Shover;
 	
 
 #pragma endregion 

@@ -22,6 +22,14 @@ APlayerCharacter::APlayerCharacter()
 	{
 		DashCurve = CurveFinder.Object;
 	}
+	
+	DashSmashTargetingCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("DashSmashTargetingCapsule"));
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
+
+	Camera->SetupAttachment(RootComponent);
+	DashSmashTargetingCapsule->SetupAttachment(Camera);
+	Shover->SetupAttachment(Camera);
 }
 
 #pragma region CALLBACKS
@@ -29,13 +37,12 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	DashSmashTargetingCapsule = Cast<UCapsuleComponent>(GetDefaultSubobjectByName(FName("DashSmashTargetingCapsule")));
-	if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player"));
-
+	if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player."));
+	if (!Camera) UE_LOG(LogTemp, Warning, TEXT("Didn't find camera on player."));
+	if (!Shover) UE_LOG(LogTemp, Warning, TEXT("Didn't find shover component on player."));
+	
 	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
 	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
-
-	Camera = Cast<UCameraComponent>(GetComponentByClass(UCameraComponent::StaticClass()));
 }
 
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,

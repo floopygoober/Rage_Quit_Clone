@@ -40,6 +40,9 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 
 	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
 
+	// FString Message = FString::Printf(TEXT("%s was damaged by: %s"), *GetOwner()->GetName(), *DamageCauser->GetName());
+	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, Message);
+	
 	if (Damage >= 999)
 	{
 		Kill();
