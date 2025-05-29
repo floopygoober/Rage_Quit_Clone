@@ -48,13 +48,13 @@ void APlayerCharacter::BeginPlay()
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	CurrentTargetableActors.Add(OtherActor);
+	// CurrentTargetableActors.Add(OtherActor);
 }
 
 void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
-	CurrentTargetableActors.Remove(OtherActor);
+	// CurrentTargetableActors.Remove(OtherActor);
 }
 
 // Called every frame
@@ -82,7 +82,7 @@ AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
 	
 	for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
 	{
-		if (PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
+		if (PotentialTargetableActor && PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
 		{
 			if (!IncludeShielded)
 			{
@@ -157,4 +157,8 @@ void APlayerCharacter::DashSmashLerpToLocation()
 		const FQuat LookAtEnemyQuat = UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), DashSmashEndPoint).Quaternion();
 		Camera->SetWorldRotation(FQuat::Slerp(Camera->GetComponentRotation().Quaternion(), LookAtEnemyQuat, LerpAlpha));
 	}
+}
+
+void APlayerCharacter::DoShockwave()
+{
 }

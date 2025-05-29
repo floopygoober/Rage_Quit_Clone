@@ -32,9 +32,43 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UShover* Shover;
 	
-
 #pragma endregion 
 	// Called when the game starts or when spawned
+
+#pragma region VARIABLES
+
+public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPlayerStats* PlayerStats;
+	UPROPERTY(BlueprintReadWrite)
+	float AttackSpeed = 1.0f;
+	UPROPERTY(BlueprintReadWrite)
+	bool IsEnraged;
+
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	FOnRageUsed OnRageUsed;
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	FOnRageFilled OnRageFilled;
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	FOnRageEmptied OnRageEmptied;
+
+protected:
+	
+private:
+	TObjectPtr<UCapsuleComponent> DashSmashTargetingCapsule;
+	TArray<TObjectPtr<AActor>> CurrentTargetableActors;
+
+	FTimerHandle DashTimerHandle;
+	FVector DashSmashStartPoint;
+	FVector DashSmashEndPoint;
+	float DashTimeRemaining;
+	float DashDuration;
+	UCurveFloat* DashCurve;
+	
+#pragma endregion
+
+#pragma region CALLBACKS
+
 	virtual void BeginPlay() override;
 	
 	UFUNCTION()
@@ -57,37 +91,18 @@ protected:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-public:
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	UPlayerStats* PlayerStats;
-	UPROPERTY(BlueprintReadWrite)
-	float AttackSpeed = 1.0f;
-	UPROPERTY(BlueprintReadWrite)
-	bool IsEnraged;
 	
+#pragma endregion
+
+#pragma region FUNCTIONS
 	UFUNCTION(BlueprintCallable)
 	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
 	UFUNCTION(BlueprintCallable)
 	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION()
 	void DashSmashLerpToLocation();
+	UFUNCTION(BlueprintCallable)
+	void DoShockwave();
 	
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
-	FOnRageUsed OnRageUsed;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
-	FOnRageFilled OnRageFilled;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
-	FOnRageEmptied OnRageEmptied;
-
-private:
-	TObjectPtr<UCapsuleComponent> DashSmashTargetingCapsule;
-	TArray<TObjectPtr<AActor>> CurrentTargetableActors;
-
-	FTimerHandle DashTimerHandle;
-	FVector DashSmashStartPoint;
-	FVector DashSmashEndPoint;
-	float DashTimeRemaining;
-	float DashDuration;
-	UCurveFloat* DashCurve;
+#pragma endregion
 };
