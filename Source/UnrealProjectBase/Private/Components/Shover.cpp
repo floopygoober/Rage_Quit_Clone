@@ -3,6 +3,8 @@
 
 #include "Shover.h"
 
+#include "BaseChaosImpact.h"
+
 
 // Sets default values for this component's properties
 UShover::UShover()
@@ -31,5 +33,16 @@ void UShover::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponen
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+void UShover::EnableShover()
+{
+	TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+		ABaseChaosImpact::StaticClass(),
+		GetComponentLocation(),
+		GetComponentRotation());
+
+	NewChaosImpact->Initialize(ImpactData);
+	NewChaosImpact->DoAllActions();
 }
 

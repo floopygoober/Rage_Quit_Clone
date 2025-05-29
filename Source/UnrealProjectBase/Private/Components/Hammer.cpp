@@ -56,18 +56,12 @@ void UHammer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponen
 void UHammer::OnPlayerRageUsed()
 {
 	if (RageSwingVFX) RageSwingVFX->SetAsset(SwingVFXSystem);
-	if (RageVFX)
-	{
-		RageVFX->Activate(true);
-	}
+	if (RageVFX)RageVFX->Activate(true);
 }
 
 void UHammer::OnPlayerRageEmptied()
 {
 	if (SwingVFX) SwingVFX->SetAsset(SwingVFXSystem);
-	if (RageVFX)
-	{
-		RageVFX->Deactivate();
-	}
+	if (RageVFX) RageVFX->Deactivate();
 }
 
