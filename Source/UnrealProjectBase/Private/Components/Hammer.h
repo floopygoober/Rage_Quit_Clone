@@ -28,6 +28,8 @@ public:
 	UNiagaraSystem* SwingVFXSystem;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite);
 	UNiagaraComponent* SwingVFX;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
+	UNiagaraComponent* RageSwingVFX;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UNiagaraSystem* RageVFXSystem;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite);
