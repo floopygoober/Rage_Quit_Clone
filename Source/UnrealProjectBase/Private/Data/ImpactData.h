@@ -48,6 +48,8 @@ public:
 	float Radius = 90.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugs")
 	UNiagaraSystem* ExplosionVfx;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugs")
+	UFMODEvent* SoundEvent;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
