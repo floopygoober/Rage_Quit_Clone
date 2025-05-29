@@ -101,6 +101,8 @@ private:
 	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION()
 	void DashSmashLerpToLocation();
+	UFUNCTION(BlueprintCallable)
+	void DoShockwave();
 	
 #pragma endregion
 };
