@@ -68,7 +68,6 @@ private:
 	float DashDuration;
 	UCurveFloat* DashCurve;
 	bool bDoShockwaveOnLand = false;
-	TObjectPtr<UShockwaveAttack> CurrentShockwaveParams;
 	
 #pragma endregion
 
@@ -109,9 +108,9 @@ protected:
 	UFUNCTION()
 	void DashSmashLerpToLocation();
 	UFUNCTION()
-	void DoShockwave(UShockwaveAttack* ShockwaveParams);
+	void DoShockwave();
 	UFUNCTION(BlueprintCallable)
-	void QueueShockwave(UShockwaveAttack* ShockwaveParams);
+	void QueueShockwave();
 	
 #pragma endregion
 };

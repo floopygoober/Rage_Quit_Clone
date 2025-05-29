@@ -37,11 +37,12 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
-void ABaseChaosImpact::Initialize(UImpactData* ImpactParams)
+void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, float NewScalingFactor)
 {
 	if (!GetInstigator()) UE_LOG(LogTemp, Warning, TEXT("ChaosImpact initialized but has no instigator"));
 	// dependency injections
 	ImpactData = ImpactParams;
+	ScalingFactor = NewScalingFactor;
 	// this is a bit of a hack to scale the box fields
 	// will be replaced when box field explosions will be built by
 	// replicating a smaller explosion multiple times rather than
@@ -75,6 +76,12 @@ void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
 	// could just merge into one with 0 delay default... doesn't feel right
 	FTimerHandle TimerHandle;
 
+	if (Delay <= 0.0f)
+	{
+		DoAllActions();
+		return;
+	}
+	
 	GetWorldTimerManager().SetTimer(TimerHandle,
 		this,
 		&ABaseChaosImpact::DoAllActions,
@@ -96,9 +103,10 @@ void ABaseChaosImpact::ImpactGetOverlappingActors()
 	{
 	case EExplosionTypes::Radial:
 		{
-			UKismetSystemLibrary::SphereOverlapActors(GetWorld(),
+			UKismetSystemLibrary::SphereOverlapActors(
+				GetWorld(),
 				GetActorLocation(),
-				ImpactData->Radius,
+				ImpactData->Radius * ScalingFactor,
 				CollisionProfilesToHit,
 				nullptr,
 				{},
@@ -108,9 +116,10 @@ void ABaseChaosImpact::ImpactGetOverlappingActors()
 		}
 	case EExplosionTypes::Box:
 		{
-			UKismetSystemLibrary::BoxOverlapActors(GetWorld(),
+			UKismetSystemLibrary::BoxOverlapActors(
+				GetWorld(),
 				GetActorLocation(),
-				ImpactData->BoxExtents,
+				ImpactData->BoxExtents * ScalingFactor,
 				CollisionProfilesToHit,
 				nullptr,
 				{},
@@ -200,7 +209,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				1.0f,
 				1.0f,
 				0.0f,
-				ImpactData->Radius,
+				ImpactData->Radius * ScalingFactor,
 				GetActorLocation(),
 				Field_FallOff_None);
 			
@@ -232,7 +241,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				UKismetMathLibrary::MakeTransform(
 					GetActorLocation(),
 					GetActorRotation(),
-					ImpactData->BoxExtents / 50.0f),
+					ImpactData->BoxExtents / 50.0f * ScalingFactor),
 				Field_FallOff_None);
 
 			FieldSystemComponent->ApplyPhysicsField(true,
@@ -289,7 +298,7 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 			{
 				UKismetSystemLibrary::DrawDebugSphere(GetWorld(),
 					GetActorLocation(),
-					ImpactData->Radius,
+					ImpactData->Radius * ScalingFactor,
 					12,
 					FColor::White,
 					5.0f);
@@ -299,7 +308,7 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 			{
 				UKismetSystemLibrary::DrawDebugBox(GetWorld(),
 					GetActorLocation(),
-					ImpactData->BoxExtents,
+					ImpactData->BoxExtents * ScalingFactor,
 					FColor::White,
 					GetActorRotation(),
 					5.0f);

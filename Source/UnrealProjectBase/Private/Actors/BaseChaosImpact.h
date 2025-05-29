@@ -51,13 +51,15 @@ private:
 
 	UFUNCTION()
 	void ImpactGetOverlappingActors();
+
+	float ScalingFactor = 1.0f;
 	
 public:
 	ABaseChaosImpact();
 	
 	// Sets default values for this actor's properties
 	UFUNCTION(BlueprintCallable)
-	void Initialize(UImpactData* ImpactParams);
+	void Initialize(UImpactData* ImpactParams, float NewScalingFactor = 1.0f);
 
 	UFUNCTION(BlueprintCallable)
 	void DoAllActions();
