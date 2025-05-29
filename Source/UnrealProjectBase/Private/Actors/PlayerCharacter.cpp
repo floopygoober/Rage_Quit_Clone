@@ -3,10 +3,13 @@
 
 #include "PlayerCharacter.h"
 
+#include "BaseChaosImpact.h"
 #include "FrameTypes.h"
 #include "GameplayTagAssetInterface.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/HealthComponent.h"
+#include "Data/ShockwaveAttack.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Interfaces/TargettableForDashSmash.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -40,9 +43,13 @@ void APlayerCharacter::BeginPlay()
 	if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player."));
 	if (!Camera) UE_LOG(LogTemp, Warning, TEXT("Didn't find camera on player."));
 	if (!Shover) UE_LOG(LogTemp, Warning, TEXT("Didn't find shover component on player."));
+
+	MovementComponent = Cast<UCharacterMovementComponent>(GetComponentByClass(UCharacterMovementComponent::StaticClass()));
 	
 	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
 	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
+
+	// OnLanded.AddDynamic(this, &APlayerCharacter::OnLanded);
 }
 
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
@@ -61,12 +68,19 @@ void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor*
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (bDoShockwaveOnLand && !MovementComponent->IsFalling()) DoShockwave(CurrentShockwaveParams); ;
 }
 
 // Called to bind functionality to input
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+}
+
+void APlayerCharacter::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
 }
 
 #pragma endregion
@@ -137,7 +151,6 @@ void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
 	// calculate dash duration & set timer countdown, set timer
 	DashDuration = (DashSmashStartPoint - DashSmashEndPoint).Length() / PlayerStats->DashSmashSpeed;
 	DashTimeRemaining = DashDuration;
-
 	
 	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &APlayerCharacter::DashSmashLerpToLocation, 0.01f, true);
 }
@@ -159,6 +172,28 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	}
 }
 
-void APlayerCharacter::DoShockwave()
+void APlayerCharacter::DoShockwave(UShockwaveAttack* ShockwaveParams)
 {
+	bDoShockwaveOnLand = false;
+	if (!ShockwaveParams) return;
+	
+	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
+	{
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.Instigator = this;
+		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+			ABaseChaosImpact::StaticClass(),
+			GetActorLocation(),
+			GetActorRotation(),
+			SpawnParameters);
+
+		NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams);
+		NewChaosImpact->DoAllActionsWithDelay(CurrentShockwaveIndex * ShockwaveParams->StartToFinishTime / ShockwaveParams->ShockwaveCount);
+	}
+}
+
+void APlayerCharacter::QueueShockwave(UShockwaveAttack* NewShockwaveParams)
+{
+	CurrentShockwaveParams = NewShockwaveParams;
+	bDoShockwaveOnLand = true; // check if player is grounded
 }

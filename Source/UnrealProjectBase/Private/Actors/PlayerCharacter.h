@@ -9,6 +9,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class UShockwaveAttack;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
@@ -31,6 +32,8 @@ protected:
 	UCameraComponent* Camera;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UShover* Shover;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UCharacterMovementComponent* MovementComponent;
 	
 #pragma endregion 
 	// Called when the game starts or when spawned
@@ -64,11 +67,14 @@ private:
 	float DashTimeRemaining;
 	float DashDuration;
 	UCurveFloat* DashCurve;
+	bool bDoShockwaveOnLand = false;
+	TObjectPtr<UShockwaveAttack> CurrentShockwaveParams;
 	
 #pragma endregion
 
 #pragma region CALLBACKS
 
+protected:
 	virtual void BeginPlay() override;
 	
 	UFUNCTION()
@@ -91,7 +97,8 @@ private:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-	
+
+	virtual void Landed(const FHitResult& Hit) override;
 #pragma endregion
 
 #pragma region FUNCTIONS
@@ -101,8 +108,10 @@ private:
 	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION()
 	void DashSmashLerpToLocation();
+	UFUNCTION()
+	void DoShockwave(UShockwaveAttack* ShockwaveParams);
 	UFUNCTION(BlueprintCallable)
-	void DoShockwave();
+	void QueueShockwave(UShockwaveAttack* ShockwaveParams);
 	
 #pragma endregion
 };
