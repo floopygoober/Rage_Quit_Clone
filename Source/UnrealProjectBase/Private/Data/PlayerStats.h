@@ -7,6 +7,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "PlayerStats.generated.h"
 
+class UShockwaveAttack;
 /**
  * 
  */
@@ -42,6 +43,13 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float RageChargeAttackStepForce = 2000.0f;
 
+	// Shockwave
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
+	UShockwaveAttack* RegularShockwaveAttackParams;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
+	UShockwaveAttack* RageShockwaveAttackParams;
+	
     // Movement
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float MoveSpeed = 700.0f;

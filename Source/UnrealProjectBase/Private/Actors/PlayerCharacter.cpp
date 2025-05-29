@@ -4,8 +4,7 @@
 #include "PlayerCharacter.h"
 
 #include "BaseChaosImpact.h"
-#include "FrameTypes.h"
-#include "GameplayTagAssetInterface.h"
+#include "NavigationSystemTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/HealthComponent.h"
 #include "Data/ShockwaveAttack.h"
@@ -69,7 +68,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (bDoShockwaveOnLand && !MovementComponent->IsFalling()) DoShockwave(CurrentShockwaveParams); ;
+	if (bDoShockwaveOnLand && !MovementComponent->IsFalling()) DoShockwave(); ;
 }
 
 // Called to bind functionality to input
@@ -172,9 +171,10 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	}
 }
 
-void APlayerCharacter::DoShockwave(UShockwaveAttack* ShockwaveParams)
+void APlayerCharacter::DoShockwave()
 {
 	bDoShockwaveOnLand = false;
+	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
@@ -187,13 +187,15 @@ void APlayerCharacter::DoShockwave(UShockwaveAttack* ShockwaveParams)
 			GetActorRotation(),
 			SpawnParameters);
 
-		NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams);
+		float ShockwaveScale = UKismetMathLibrary::Lerp(ShockwaveParams->InitialRadius, ShockwaveParams->FinalRadius,
+			CurrentShockwaveIndex / UKismetMathLibrary::FMax(1, ShockwaveParams->ShockwaveCount - 1));
+
+		NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams, ShockwaveScale);
 		NewChaosImpact->DoAllActionsWithDelay(CurrentShockwaveIndex * ShockwaveParams->StartToFinishTime / ShockwaveParams->ShockwaveCount);
 	}
 }
 
-void APlayerCharacter::QueueShockwave(UShockwaveAttack* NewShockwaveParams)
+void APlayerCharacter::QueueShockwave()
 {
-	CurrentShockwaveParams = NewShockwaveParams;
 	bDoShockwaveOnLand = true; // check if player is grounded
 }
