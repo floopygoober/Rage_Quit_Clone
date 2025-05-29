@@ -37,10 +37,14 @@ void UShover::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponen
 
 void UShover::EnableShover()
 {
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.Instigator = Cast<APawn>(GetOwner());
+	
 	TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 		ABaseChaosImpact::StaticClass(),
 		GetComponentLocation(),
-		GetComponentRotation());
+		GetComponentRotation(),
+		SpawnParameters);
 
 	NewChaosImpact->Initialize(ImpactData);
 	NewChaosImpact->DoAllActions();

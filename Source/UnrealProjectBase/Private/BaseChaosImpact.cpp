@@ -39,6 +39,7 @@ ABaseChaosImpact::ABaseChaosImpact()
 
 void ABaseChaosImpact::Initialize(UImpactData* ImpactParams)
 {
+	if (!GetInstigator()) UE_LOG(LogTemp, Warning, TEXT("ChaosImpact initialized but has no instigator"));
 	// dependency injections
 	ImpactData = ImpactParams;
 	// this is a bit of a hack to scale the box fields
@@ -141,7 +142,7 @@ void ABaseChaosImpact::DamageInRadius()
 
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
-		if (OverlappedActor)
+		if (GetInstigator() != OverlappedActor)
 		{
 			UGameplayStatics::ApplyDamage(OverlappedActor,
 				ImpactData->ExplosionDamage,
