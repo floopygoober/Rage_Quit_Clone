@@ -179,7 +179,7 @@ void APlayerCharacter::DoShockwave()
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
-	FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(PlayerStats->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
+	FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(ShockwaveParams->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
