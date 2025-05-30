@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{d1d93d80-1213-4aac-bf90-f35436bfe4b6}">
 		<property name="assetPath">
-			<value>footsteps walking.wav</value>
+			<value>SFX/Player/Movement/footsteps walking.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

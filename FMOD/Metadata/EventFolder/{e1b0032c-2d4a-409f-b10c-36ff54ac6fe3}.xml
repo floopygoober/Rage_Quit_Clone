@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EventFolder" id="{e1b0032c-2d4a-409f-b10c-36ff54ac6fe3}">
+		<property name="name">
+			<value>HmmerImpacts</value>
+		</property>
+		<relationship name="folder">
+			<destination>{895014fe-28ef-4a74-b0cf-d3dcf66aa78e}</destination>
+		</relationship>
+	</object>
+</objects>
