@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{30de9476-b714-4317-b842-414515074ad2}">
 		<property name="assetPath">
-			<value>PH_EnergyRifleCharge.ogg</value>
+			<value>SFX/Enemy/Attacks/PH_EnergyRifleCharge.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{f6afcc7c-a3f4-4527-819e-d9260710a193}">
 		<property name="assetPath">
-			<value>Rage mode.wav</value>
+			<value>Music/Gameplay/Rage mode (2).wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

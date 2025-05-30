@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{c7fb8574-1f7c-4d38-92a7-92a41f2d97b1}">
 		<property name="assetPath">
-			<value>Music 2.wav</value>
+			<value>Music/Gameplay/Music 3.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
