@@ -31,12 +31,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	float StartToFinishTime = 0.5f;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UNiagaraSystem* ShockwaveVFX;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UImpactData* ShockwaveImpactParams;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FVector ShockwaveOffset = FVector(50.0f, 0.0f, -60.0f);
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UImpactData* ShockwaveImpactParams;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
+	UNiagaraSystem* ShockwaveVFX;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
 	UFMODEvent* ShockwaveSoundEvent;
 };
