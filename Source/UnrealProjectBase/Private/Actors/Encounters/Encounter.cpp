@@ -48,3 +48,19 @@ void AEncounter::InitializeWaypoints()
 	}
 }
 
+AAIWaypoint* AEncounter::GetClosestValidWaypoint(FVector CheckPosition)
+{
+	float ClosestWaypointDistSqr = INFINITY;
+	AAIWaypoint* ClosestWaypoint = nullptr;
+
+	for (AAIWaypoint* Waypoint : Waypoints)
+	{
+		if (FVector::DistSquared(CheckPosition, Waypoint->GetActorLocation()) < ClosestWaypointDistSqr)
+		{
+			ClosestWaypoint = Waypoint;
+			ClosestWaypointDistSqr = FVector::DistSquared(CheckPosition, ClosestWaypoint->GetActorLocation());
+		}
+	}
+
+	return ClosestWaypoint;
+}

@@ -4,7 +4,7 @@
 #include "Components/Hammer.h"
 
 #include "NiagaraComponent.h"
-#include "Actors/PlayerCharacter.h"
+#include "Actors/Characters/PlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties

@@ -3,9 +3,8 @@
 
 #include "PlayerCharacter.h"
 
-#include "BaseChaosImpact.h"
+#include "Actors/BaseChaosImpact.h"
 #include "FMODBlueprintStatics.h"
-#include "NavigationSystemTypes.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/HealthComponent.h"

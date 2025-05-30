@@ -32,4 +32,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void InitializeWaypoints();
+
+	UFUNCTION(BlueprintCallable)
+	AAIWaypoint* GetClosestValidWaypoint(FVector CheckPosition);
 };
