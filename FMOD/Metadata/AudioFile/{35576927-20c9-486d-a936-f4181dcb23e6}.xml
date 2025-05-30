@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{35576927-20c9-486d-a936-f4181dcb23e6}">
 		<property name="assetPath">
-			<value>Hammer swing1.wav</value>
+			<value>SFX/Player/Hammer/Hammer swing1.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
