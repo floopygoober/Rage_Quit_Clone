@@ -30,15 +30,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bMakeAutomaticConnection = true;
 
-	UPROPERTY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<USphereComponent> PlacementSphere;
 	
-	UPROPERTY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<USphereComponent> ConnectionSphere;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bIsAvailable = true;
 	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void PostInitializeComponents() override;
 
 public:
 	// Called every frame

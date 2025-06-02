@@ -3,6 +3,8 @@
 
 #include "ShieldComponent.h"
 
+#include "FMODBlueprintStatics.h"
+#include "NiagaraFunctionLibrary.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMaterialLibrary.h"
@@ -61,6 +63,33 @@ void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
 {
 	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	SetVisibility(bIsShieldUp);
+
+	if (ShieldResetVFX && ShieldBreakVFX)
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+		GetWorld(),
+		bIsShieldUp ? ShieldResetVFX : ShieldBreakVFX,
+		GetComponentLocation());
+	}
+	else
+	{
+		UE_LOG(LogTemp, Log,TEXT("ShieldBreakVFX or ShieldResetVFX not set in: %s"), *GetOwner()->GetName());
+	}
+
+	if (ShieldResetSound && ShieldBreakSound)
+	{
+		FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			bIsShieldUp ? ShieldResetSound : ShieldBreakSound,
+			GetComponentTransform(),
+			true);
+
+		ShieldSound.Instance->release();
+	}
+	else
+	{
+		UE_LOG(LogTemp, Log,TEXT("ShieldBreakSound or ShieldResetSound not set in: %s"), *GetOwner()->GetName());
+	}
 }
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)

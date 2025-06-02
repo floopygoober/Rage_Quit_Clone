@@ -9,6 +9,8 @@
 #include "HealthComponent.h"
 #include "ShieldComponent.generated.h"
 
+class UNiagaraSystem;
+class UFMODEvent;
 /**
  * 
  */
@@ -28,6 +30,18 @@ public:
 	
 	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly)
 	float LaunchPlayerAngle = 30.0f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
+	UFMODEvent* ShieldBreakSound;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
+	UFMODEvent* ShieldResetSound;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
+	UNiagaraSystem* ShieldBreakVFX;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
+	UNiagaraSystem* ShieldResetVFX;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;

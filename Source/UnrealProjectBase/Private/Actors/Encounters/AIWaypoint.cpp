@@ -3,6 +3,7 @@
 
 #include "AIWaypoint.h"
 
+#include "Encounter.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -14,7 +15,10 @@ AAIWaypoint::AAIWaypoint()
 	PrimaryActorTick.bCanEverTick = true;
 
 	PlacementSphere = CreateDefaultSubobject<USphereComponent>("PlacementSphere");
+	PlacementSphere->SetupAttachment(RootComponent);
 	ConnectionSphere = CreateDefaultSubobject<USphereComponent>("ConnectionSphere");
+	ConnectionSphere->SetupAttachment(RootComponent);
+	ConnectionSphere->SetSphereRadius(300.0f);
 }
 
 // Called when the game starts or when spawned
@@ -23,12 +27,21 @@ void AAIWaypoint::BeginPlay()
 	Super::BeginPlay();
 }
 
+void AAIWaypoint::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+
+	if (EncounterManagerRef)
+	{
+		EncounterManagerRef->Waypoints.Add(this);
+	}
+}
+
 // Called every frame
 void AAIWaypoint::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
-
 
 // This will return nullptr if there are no connected waypoints
 AAIWaypoint* AAIWaypoint::GetBestWaypoint()
@@ -41,7 +54,7 @@ AAIWaypoint* AAIWaypoint::GetBestWaypoint()
 	for (AAIWaypoint* Waypoint : ConnectedWaypoints)
 	{
 		const float TempPlayerToPathDist = FMath::PointDistToSegmentSquared(PlayerLoc, GetActorLocation(), Waypoint->GetActorLocation());
-		if (TempPlayerToPathDist > PlayerToPathDist)
+		if (TempPlayerToPathDist > PlayerToPathDist && Waypoint->bIsAvailable)
 		{
 			BestWaypoint = Waypoint;
 			PlayerToPathDist = TempPlayerToPathDist;
