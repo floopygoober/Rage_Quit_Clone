@@ -14,7 +14,10 @@ AAIWaypoint::AAIWaypoint()
 	PrimaryActorTick.bCanEverTick = true;
 
 	PlacementSphere = CreateDefaultSubobject<USphereComponent>("PlacementSphere");
+	PlacementSphere->SetupAttachment(RootComponent);
 	ConnectionSphere = CreateDefaultSubobject<USphereComponent>("ConnectionSphere");
+	ConnectionSphere->SetupAttachment(RootComponent);
+	ConnectionSphere->SetSphereRadius(300.0f);
 }
 
 // Called when the game starts or when spawned
@@ -28,7 +31,6 @@ void AAIWaypoint::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
-
 
 // This will return nullptr if there are no connected waypoints
 AAIWaypoint* AAIWaypoint::GetBestWaypoint()
