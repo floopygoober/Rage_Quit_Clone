@@ -38,7 +38,7 @@ public:
 	float TimeBetweenAttacks = 1.0f;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
-	float StunTime = 1.0f;
+	float StunTime = 10.0f;
 
 	// --- Polling Rates ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Polling Rates")

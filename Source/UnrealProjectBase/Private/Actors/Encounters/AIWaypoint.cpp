@@ -43,7 +43,7 @@ AAIWaypoint* AAIWaypoint::GetBestWaypoint()
 	for (AAIWaypoint* Waypoint : ConnectedWaypoints)
 	{
 		const float TempPlayerToPathDist = FMath::PointDistToSegmentSquared(PlayerLoc, GetActorLocation(), Waypoint->GetActorLocation());
-		if (TempPlayerToPathDist > PlayerToPathDist)
+		if (TempPlayerToPathDist > PlayerToPathDist && Waypoint->bIsAvailable)
 		{
 			BestWaypoint = Waypoint;
 			PlayerToPathDist = TempPlayerToPathDist;

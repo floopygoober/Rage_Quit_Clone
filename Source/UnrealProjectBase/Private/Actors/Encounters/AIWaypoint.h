@@ -35,6 +35,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<USphereComponent> ConnectionSphere;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bIsAvailable = true;
 	
 protected:
 	// Called when the game starts or when spawned
