@@ -15,6 +15,6 @@ class UNREALPROJECTBASE_API UDA_ChargeBot : public UDA_BaseBot
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, Category = "Combat")
-	float ChargeSpeed;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float ChargeSpeed = 1000.0f;
 };
