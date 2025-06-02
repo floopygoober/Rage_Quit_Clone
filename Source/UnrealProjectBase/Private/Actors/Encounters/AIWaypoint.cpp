@@ -3,6 +3,7 @@
 
 #include "AIWaypoint.h"
 
+#include "Encounter.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -24,6 +25,16 @@ AAIWaypoint::AAIWaypoint()
 void AAIWaypoint::BeginPlay()
 {
 	Super::BeginPlay();
+}
+
+void AAIWaypoint::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+
+	if (EncounterManagerRef)
+	{
+		EncounterManagerRef->Waypoints.Add(this);
+	}
 }
 
 // Called every frame

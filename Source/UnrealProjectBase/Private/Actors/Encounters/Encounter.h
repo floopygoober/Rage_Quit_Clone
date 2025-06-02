@@ -17,7 +17,7 @@ public:
 	// Sets default values for this actor's properties
 	AEncounter();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Waypoints")
+	UPROPERTY(BlueprintReadOnly, Category = "Waypoints")
 	TSet<TObjectPtr<AAIWaypoint>> Waypoints;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Waypoints")
 	float WaypointAutoConnectDistance = 2500.0f;
