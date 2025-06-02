@@ -17,4 +17,10 @@ class UNREALPROJECTBASE_API UDA_ChargeBot : public UDA_BaseBot
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	float ChargeSpeed = 1000.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float KnockbackForce = 500.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float KnockbackAngleFromHorizontal = 15.0f;
 };

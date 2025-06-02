@@ -31,7 +31,7 @@ void AEncounter::InitializeWaypoints()
 {
 	for (TObjectPtr<AAIWaypoint> Waypoint : Waypoints)
 	{
-		if (Waypoint->bMakeAutomaticConnection)
+		if (Waypoint && Waypoint->bMakeAutomaticConnection)
 		{
 			for (TObjectPtr<AAIWaypoint> SecondWaypoint : Waypoints)
 			{
