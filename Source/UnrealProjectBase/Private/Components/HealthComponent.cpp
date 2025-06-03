@@ -38,7 +38,7 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 {
 	if (IsDead() || Damage <= 0.0f) return;
 
-	CurHealth = FMath::Clamp(CurHealth - Damage, 0.0f, MaxHealth);
+	CurHealth = FMath::Clamp(CurHealth - Damage * (1.0f - DamageReductionRate), 0.0f, MaxHealth);
 
 	// FString Message = FString::Printf(TEXT("%s was damaged by: %s"), *GetOwner()->GetName(), *DamageCauser->GetName());
 	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, Message);
