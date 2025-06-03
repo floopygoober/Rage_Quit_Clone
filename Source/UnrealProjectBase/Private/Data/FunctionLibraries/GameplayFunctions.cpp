@@ -2,3 +2,7 @@
 
 
 #include "GameplayFunctions.h"
+
+void UGameplayFunctions::DropPickupsRandom()
+{
+}
