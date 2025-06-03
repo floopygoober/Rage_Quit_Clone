@@ -26,19 +26,6 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vision")
 	float MaxAgroRange = 1500.0f;
-	
-	// --- Combat ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vision")
-	float AttackRange = 100.0f;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
-	float AttackDamage = 5.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
-	float TimeBetweenAttacks = 1.0f;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
-	float StunTime = 10.0f;
 
 	// --- Polling Rates ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Polling Rates")
@@ -54,28 +41,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement")
 	float MoveSpeed = 650.0f;
 
-	// --- Sounds ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
-	UFMODEvent* StunnedSound;
-	
+	// --- Sounds ---	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DeathSound;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
-	UFMODEvent* DamageSound;
-
-	// --- VFX ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VFX")
-	UNiagaraSystem* StunParticleSystem;
-
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> IdleAnimations;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
-	TArray<UAnimMontage*> AttackAnimations;
-
 	// --- Debug ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
-	TEnumAsByte<EDrawDebugTrace::Type> LineTraceVisibility = EDrawDebugTrace::None;
+	TEnumAsByte<EDrawDebugTrace::Type> VisibilityLineTrace = EDrawDebugTrace::None;
 };

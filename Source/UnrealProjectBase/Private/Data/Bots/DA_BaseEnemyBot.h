@@ -14,4 +14,39 @@ class UNREALPROJECTBASE_API UDA_BaseEnemyBot : public UDA_BaseBot
 {
 	GENERATED_BODY()
 
+public:
+	// --- Vision ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vision")
+	float AttackRange = 100.0f;
+	
+	// --- Combat ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
+	float AttackDamage = 5.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
+	float StunTime = 10.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
+	float TimeBetweenAttacks = 1.0f;
+
+	// --- Sounds ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
+	UFMODEvent* StunnedSound;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
+	UFMODEvent* DamageSound;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
+	UFMODEvent* AttackSound;
+
+	// --- Animations ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
+	TArray<UAnimMontage*> AttackAnimations;
+
+	// --- VFX ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VFX")
+	UNiagaraSystem* StunParticleSystem;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VFX")
+	UNiagaraSystem* ShieldBreakParticleSystem;
 };
