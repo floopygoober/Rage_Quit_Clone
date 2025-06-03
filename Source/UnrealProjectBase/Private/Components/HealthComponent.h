@@ -25,7 +25,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	float MaxHealth = 100;
 
-
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta=(ClampMin = "0.0", ClampMax = "1.0"))
+	float DamageReductionRate = 0.0f;
+	
 	// Called when the game starts
 	virtual void BeginPlay() override;
 

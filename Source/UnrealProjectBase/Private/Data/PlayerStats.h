@@ -75,7 +75,7 @@ public:
     UCurveFloat* RageDecreaseCurve = nullptr;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
-    float RageDamageRate = 0.8f;
+    float RageDamageReductionRate = 0.8f;
 
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
