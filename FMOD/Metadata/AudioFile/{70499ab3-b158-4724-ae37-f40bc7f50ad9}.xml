@@ -1,20 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{c7fb8574-1f7c-4d38-92a7-92a41f2d97b1}">
+	<object class="AudioFile" id="{70499ab3-b158-4724-ae37-f40bc7f50ad9}">
 		<property name="assetPath">
-			<value>Music/Gameplay/Music 3.wav</value>
-		</property>
-		<property name="isStreaming">
-			<value>true</value>
+			<value>Environment/Destroyables/RQ_Destroyable_Drywall_Breaking_02.wav</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>44.0999985</value>
+			<value>48</value>
 		</property>
 		<property name="channelCount">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<property name="length">
-			<value>60</value>
+			<value>3.7323750000000002</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
