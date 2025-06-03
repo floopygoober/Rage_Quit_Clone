@@ -3,24 +3,25 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DA_BaseBot.h"
+#include "DA_BaseEnemyBot.h"
 #include "DA_ChargeBot.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class UNREALPROJECTBASE_API UDA_ChargeBot : public UDA_BaseBot
+class UNREALPROJECTBASE_API UDA_ChargeBot : public UDA_BaseEnemyBot
 {
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	// --- ChargeBot ---
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
 	float ChargeSpeed = 1000.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
 	float KnockbackForce = 500.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
 	float KnockbackAngleFromHorizontal = 15.0f;
 };
