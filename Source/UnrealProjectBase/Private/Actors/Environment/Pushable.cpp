@@ -14,22 +14,12 @@ APushable::APushable()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// create components
-	if (Mesh = Cast<UStaticMeshComponent>(GetComponentByClass(UStaticMeshComponent::StaticClass())); !Mesh)
-	{
-		Mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
-	}
-	if (Swoosh = Cast<UFMODAudioComponent>(GetComponentByClass(UFMODAudioComponent::StaticClass())); !Swoosh)
-	{
-		Swoosh = CreateDefaultSubobject<UFMODAudioComponent>("Swoosh");
-	}
-	if (TravelTrail = Cast<UNiagaraComponent>( GetComponentByClass(UNiagaraComponent::StaticClass())); !TravelTrail)
-	{
-		TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("TravelTrail");
-	}
-	if (TravelTimeline = Cast<UTimelineComponent>( GetComponentByClass(UTimelineComponent::StaticClass())); !TravelTimeline)
-	{
-		TravelTimeline = CreateDefaultSubobject<UTimelineComponent>("TravelTimeline");
-	}
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
+	Swoosh = CreateDefaultSubobject<UFMODAudioComponent>("Swoosh");
+	TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("Travel Trail");
+	TravelTrail->SetAutoActivate(false);
+	TravelTimeline = CreateDefaultSubobject<UTimelineComponent>("Travel Timeline");
+	ExplosionSpawnPoint = CreateDefaultSubobject<USceneComponent>("Explosion Spawn Point");
 	
 	RootComponent = Mesh;
 
@@ -38,6 +28,7 @@ APushable::APushable()
 	RootComponent = Mesh;
 	TravelTrail->SetupAttachment(RootComponent);
 	Swoosh->SetupAttachment(RootComponent);
+	ExplosionSpawnPoint->SetupAttachment(RootComponent);
 }
 
 // Called when the game starts or when spawned
@@ -80,12 +71,16 @@ void APushable::SendIt(AActor* Sender,
 	Swoosh->Play();
 
 	// activate the travel trail particle effects
-	TArray<UNiagaraComponent*> TravelTrailComponents = {};
-	GetComponents<UNiagaraComponent>(TravelTrailComponents);
-	
-	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	if (RageSend)
 	{
-		TravelTrailComponent->Activate();
+		TArray<UNiagaraComponent*> TravelTrailComponents = {};
+		GetComponents<UNiagaraComponent>(TravelTrailComponents);
+		
+		for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+		{
+			TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
+			TravelTrailComponent->Activate();
+		}
 	}
 
 	// calculate the cardinal direction of the launch from the owners position
@@ -154,16 +149,6 @@ void APushable::OnHit(AActor* HitActor,
 				// also generally good to have eh.
 				if (!OtherActor) return;
 				Explode();
-				ActorsToAvoid.AddUnique(HitActor);
-
-				// if rage send and object is WorldStatic channel, destroy printer
-				if (!bIsRageSend)
-				{
-					Destroy();
-					return;
-				}
-				
-				if (bIsRageSend && Hit.Component->GetCollisionObjectType() == ECollisionChannel::ECC_WorldStatic) Destroy();
 			}
 		}
 	}
@@ -174,12 +159,15 @@ void APushable::Explode()
 	// spawn impact object
 	// set impact object location
 	// play sound
-	const TObjectPtr<ABaseChaosImpact> Impact = Cast<ABaseChaosImpact>(
-		GetWorld()->SpawnActor(ABaseChaosImpact::StaticClass()));
-	Impact->SetActorLocation(GetActorLocation());
+	const TObjectPtr<ABaseChaosImpact> Impact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+			ExplosionSpawnPoint->GetComponentLocation(),
+			FRotator::ZeroRotator);
+	
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
 	Impact->Initialize(HitImpactParams);
 	Impact->DoAllActions();
+
+	Destroy();
 }
 
 // Called every frame
