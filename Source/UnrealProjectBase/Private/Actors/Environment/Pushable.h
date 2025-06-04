@@ -36,6 +36,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
 	UTimelineComponent* TravelTimeline;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
+	USceneComponent* ExplosionSpawnPoint;
 
 // properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tunables")
