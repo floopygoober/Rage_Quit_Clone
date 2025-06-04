@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Actors/Environment/Pickup.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "GameplayFunctions.generated.h"
 
@@ -16,5 +17,5 @@ class UNREALPROJECTBASE_API UGameplayFunctions : public UBlueprintFunctionLibrar
 
 public:
 	UFUNCTION(BlueprintCallable)
-	void DropPickupsRandom();
+	void DropPickupsRandom(int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
 };

@@ -10,6 +10,13 @@ class UStaticMeshComponent;
 class USphereComponent;
 class URotatingMovementComponent;
 
+UENUM(BlueprintType)
+enum class EPickupTypes : uint8
+{
+	Health = 0 UMETA(DisplayName = "Health"),
+	Rage = 1 UMETA(DisplayName = "Rage")
+};
+
 UCLASS()
 class UNREALPROJECTBASE_API APickup : public AActor
 {
