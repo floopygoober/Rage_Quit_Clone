@@ -24,4 +24,11 @@ struct FCheckpointData
 	// a file path to speed up load times
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString SubLevelName;
+
+	// default constructor
+	FCheckpointData()
+		: Location(FVector::ZeroVector)
+		, Rotation(FRotator::ZeroRotator)
+		, SubLevelName(TEXT("NoNameSet"))
+	{}
 };
