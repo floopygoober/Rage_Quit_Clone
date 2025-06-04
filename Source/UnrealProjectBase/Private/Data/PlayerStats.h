@@ -30,18 +30,25 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
-	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+
+	// Dash Smash Travelling
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float LightAttackStepForce = 500.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float RageLightAttackStepForce = 500.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float ChargeAttackStepForce = 1000.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float RageChargeAttackStepForce = 2000.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
+	float RageChargeAddedZ = 100.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
+	float ChargeAddedZ = 100.0f;
 
 	// Shockwave
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
@@ -102,14 +109,4 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
     float LightDashTargetRadius = 150.0f;
-
-	// DashSmash Travelling
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
-    float DashSmashSpeed = 1500.0f;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
-    float DashSmashShortenDist = 1.0f;
-
-	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
-    float DashSmashLeapHeight = 50.0f;
 };
