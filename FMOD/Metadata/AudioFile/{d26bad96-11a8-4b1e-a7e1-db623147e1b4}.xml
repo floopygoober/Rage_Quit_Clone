@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{342ab6a1-4be4-4325-aa67-dc04bfbb29a5}">
+	<object class="AudioFile" id="{d26bad96-11a8-4b1e-a7e1-db623147e1b4}">
 		<property name="assetPath">
-			<value>SFX/Impacts/HammerImpacts/RQ_Hammer_Impact_Metal_05.wav</value>
+			<value>SFX/Impacts/HammerImpacts/RQ_Hammer_Impact_Metal_01 (1).wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -11,7 +11,7 @@
 			<value>1</value>
 		</property>
 		<property name="length">
-			<value>3.3790208333333331</value>
+			<value>4.2512291666666666</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
