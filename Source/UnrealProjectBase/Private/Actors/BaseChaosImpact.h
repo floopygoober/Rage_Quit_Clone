@@ -44,6 +44,8 @@ private:
 		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_WorldDynamic),
 		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_PhysicsBody),
 		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn),
+		// "Enemy" custom collision channel
+		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_GameTraceChannel4),
 	};
 
 	UFUNCTION()
