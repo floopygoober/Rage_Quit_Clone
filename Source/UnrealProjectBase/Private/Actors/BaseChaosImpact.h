@@ -46,9 +46,6 @@ private:
 		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn),
 	};
 
-	UPROPERTY(EditDefaultsOnly)
-	UImpactData* ImpactData;
-
 	UFUNCTION()
 	void ImpactGetOverlappingActors();
 
@@ -80,6 +77,9 @@ public:
 
 	TArray<AActor*> OverlappedActors;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UImpactData* ImpactData;
+	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
