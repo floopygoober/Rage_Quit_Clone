@@ -26,7 +26,6 @@ void UShover::BeginPlay()
 	
 }
 
-
 // Called every frame
 void UShover::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
