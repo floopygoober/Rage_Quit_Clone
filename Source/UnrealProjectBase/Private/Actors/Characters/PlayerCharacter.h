@@ -111,6 +111,10 @@ protected:
 	void DoShockwave();
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
+	UFUNCTION(BlueprintCallable)
+	void PauseAnims() const;
+	UFUNCTION(BlueprintCallable)
+	void UnpauseAnims() const;
 	
 #pragma endregion
 };
