@@ -44,10 +44,6 @@ void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, float NewScalingFac
 	// dependency injections
 	ImpactData = ImpactParams;
 	ScalingFactor = NewScalingFactor;
-	// this is a bit of a hack to scale the box fields
-	// will be replaced when box field explosions will be built by
-	// replicating a smaller explosion multiple times rather than
-	// one big, scaled explosion
 	ImpactGetOverlappingActors();
 }
 
