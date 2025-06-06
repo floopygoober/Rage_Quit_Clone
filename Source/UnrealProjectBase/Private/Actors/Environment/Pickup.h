@@ -19,15 +19,6 @@ public:
 	// Sets default values for this actor's properties
 	APickup();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
-	USceneComponent* Root;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
-	UStaticMeshComponent* Mesh;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
-	USphereComponent* PickupRadius;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
-	URotatingMovementComponent* RotatingMovement;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FVector2D MinMaxLaunchForce;
 	
@@ -38,4 +29,16 @@ protected:
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+
+	UFUNCTION()
+	void OnFirstOverlap(
+		UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult);
+
+	UFUNCTION(BlueprintCallable)
+	static void DropPickupsRandom(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
 };
