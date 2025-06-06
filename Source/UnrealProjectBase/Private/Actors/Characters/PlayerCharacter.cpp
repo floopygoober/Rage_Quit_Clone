@@ -33,6 +33,7 @@ APlayerCharacter::APlayerCharacter()
 	Camera->SetupAttachment(RootComponent);
 	DashSmashTargetingCapsule->SetupAttachment(Camera);
 	Shover->SetupAttachment(Camera);
+	Mesh->SetupAttachment(Camera);
 }
 
 #pragma region CALLBACKS
@@ -175,6 +176,9 @@ void APlayerCharacter::DashSmashLerpToLocation()
 void APlayerCharacter::DoShockwave()
 {
 	bDoShockwaveOnLand = false;
+	//unpause animation
+	UnpauseAnims();
+	
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
@@ -220,4 +224,15 @@ void APlayerCharacter::DoShockwave()
 void APlayerCharacter::QueueShockwave()
 {
 	bDoShockwaveOnLand = true; // check if player is grounded
+	PauseAnims();
+}
+
+void APlayerCharacter::PauseAnims() const
+{
+	Mesh->bPauseAnims = true;
+}
+
+void APlayerCharacter::UnpauseAnims() const
+{
+	Mesh->bPauseAnims = false;
 }
