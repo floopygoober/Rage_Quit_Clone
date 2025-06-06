@@ -33,7 +33,7 @@ APlayerCharacter::APlayerCharacter()
 	Camera->SetupAttachment(RootComponent);
 	DashSmashTargetingCapsule->SetupAttachment(Camera);
 	Shover->SetupAttachment(Camera);
-	Mesh->SetupAttachment(Camera);
+	GetMesh()->SetupAttachment(Camera);
 }
 
 #pragma region CALLBACKS
@@ -229,10 +229,10 @@ void APlayerCharacter::QueueShockwave()
 
 void APlayerCharacter::PauseAnims() const
 {
-	Mesh->bPauseAnims = true;
+	GetMesh()->bPauseAnims = true;
 }
 
 void APlayerCharacter::UnpauseAnims() const
 {
-	Mesh->bPauseAnims = false;
+	GetMesh()->bPauseAnims = false;
 }
