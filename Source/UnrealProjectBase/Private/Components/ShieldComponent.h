@@ -46,6 +46,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;
 
+	UPROPERTY(BlueprintAssignable)
+	FOnDeath OnShieldBreak;
+	
 	UFUNCTION(BlueprintCallable)
 	void SetShieldActive(const bool bIsShieldUp);
 

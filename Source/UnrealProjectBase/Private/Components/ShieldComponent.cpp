@@ -90,6 +90,11 @@ void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
 	{
 		UE_LOG(LogTemp, Log,TEXT("ShieldBreakSound or ShieldResetSound not set in: %s"), *GetOwner()->GetName());
 	}
+
+	if (!bIsShieldUp)
+	{
+		OnShieldBreak.Broadcast();
+	}
 }
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)

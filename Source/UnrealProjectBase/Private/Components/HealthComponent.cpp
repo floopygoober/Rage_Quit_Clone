@@ -2,6 +2,8 @@
 
 #include "HealthComponent.h"
 
+#include "Kismet/GameplayStatics.h"
+
 // Sets default values for this component's properties
 UHealthComponent::UHealthComponent()
 {
@@ -25,6 +27,29 @@ void UHealthComponent::BeginPlay()
 	}
 }
 
+
+void UHealthComponent::SetHealth(float NewHealth)
+{
+	if (NewHealth > CurHealth)
+	{
+		Heal(NewHealth - CurHealth);
+	}
+	else if (NewHealth < CurHealth)
+	{
+		if (AActor* Owner = GetOwner())
+		{
+			HandleTakeDamage(Owner,
+				CurHealth - NewHealth,
+				nullptr,
+				nullptr,
+				nullptr);
+		}
+	}
+	else
+	{
+		UE_LOG(LogTemp, Log, TEXT("Set health to current health... silly billy!"));
+	}
+}
 
 /**
  * 
@@ -53,7 +78,6 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	{
 		CurHealth = 1;
 		OneSaveActive = false;
-		OnShieldBreak.Broadcast();
 	}
 
 	OnHealthChange.Broadcast(CurHealth);
