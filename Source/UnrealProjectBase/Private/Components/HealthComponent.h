@@ -54,13 +54,14 @@ public:
 	bool IsDead() const { return CurHealth <= 0.0f; }
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
+	void SetHealth(float NewHealth);
+
+	UFUNCTION(BlueprintCallable, Category = "Health")
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
 												AController *InstigatedBy, AActor *DamageCauser);
 	
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
-	UPROPERTY(BlueprintAssignable, Category = "Health")
-	FOnDeath OnShieldBreak;
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChange OnHealthChange;
 

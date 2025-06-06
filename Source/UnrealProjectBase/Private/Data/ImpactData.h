@@ -23,7 +23,7 @@ enum class EExplosionActionFlags : uint8
 	Damage = 1 << 0,
 	Push = 1 << 1,
 	Explosion = 1 << 2,
-	Instakill = 1 << 3,
+	Stun = 1 << 3,
 };
 
 class UNiagaraSystem;

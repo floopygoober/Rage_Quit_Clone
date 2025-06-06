@@ -22,13 +22,13 @@ struct FCheckpointData
 	FRotator Rotation;
 	// todo add a tooltip that specifies this is specifically
 	// a file path to speed up load times
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FString SubLevelName;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(Tooltip="Specify Literal names of sublevels to load for this checkpoint"))
+	TArray<FString> SubLevelsToLoad;
 
 	// default constructor
 	FCheckpointData()
 		: Location(FVector::ZeroVector)
 		, Rotation(FRotator::ZeroRotator)
-		, SubLevelName(TEXT("NoNameSet"))
+		, SubLevelsToLoad()
 	{}
 };

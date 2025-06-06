@@ -9,6 +9,7 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Components/HealthComponent.h"
 
 
 // Called when the game starts or when spawned
@@ -61,6 +62,7 @@ void ABaseChaosImpact::DoAllActions()
 {
 	// sort of master explosion function, rather than calling all functions in sequentially in blueprint
 	if (!ImpactData) return;
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Stun)) StunInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) ChaosExplosion();
@@ -131,14 +133,13 @@ void ABaseChaosImpact::StunInRadius()
 {
 	if (OverlappedActors.IsEmpty()) return;
 	
-	for (AActor* OverlappedActor : OverlappedActors)
+	for (const AActor* OverlappedActor : OverlappedActors)
 	{
-		UGameplayStatics::ApplyDamage(OverlappedActor,
-			0,
-			nullptr,
-			this,
-			nullptr
-			);
+		if (GetInstigator() == OverlappedActor) break;
+		if (UHealthComponent* HitHealthComponent = OverlappedActor->GetComponentByClass<UHealthComponent>())
+		{
+			HitHealthComponent->SetHealth(1);
+		}
 	}
 }
 
