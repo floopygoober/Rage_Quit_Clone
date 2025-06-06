@@ -24,4 +24,7 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
 	float KnockbackAngleFromHorizontal = 15.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
+	float MaxChargeTime = 2.0f;
 };
