@@ -47,6 +47,12 @@ void AAIWaypoint::Tick(float DeltaTime)
 AAIWaypoint* AAIWaypoint::GetBestWaypoint()
 {
 	const APawn* Player = UGameplayStatics::GetPlayerPawn(GetWorld(), 0);
+	if (!Player)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Player is null in GetBestWaypoint()"));
+		return nullptr;
+	}
+	
 	const FVector PlayerLoc = Player->GetActorLocation();
 	float PlayerToPathDist = 0;
 	AAIWaypoint* BestWaypoint = nullptr;
