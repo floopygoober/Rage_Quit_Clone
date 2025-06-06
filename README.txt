@@ -63,6 +63,9 @@ M1: https://docs.google.com/document/d/1JVdL3n4tLxn8DvpffH42mrZnO3TG8TSBbv6qtJaC
 ## Level Design Factors
 https://docs.google.com/document/d/1ehc-OdcEjhZ-r4bKV2TPgCoMvgrhyriVntRf9aBeU7U/edit?usp=sharing
 
+## 2dLayout
+https://drive.google.com/file/d/1OYD335yfWFqh2Vw1Hncqp9WqU3hGf859/view?usp=sharing
+
 ### Gameplay Controls  
 Action               | Keyboard Control  | Gamepad Control
 ---                  |---                |---
