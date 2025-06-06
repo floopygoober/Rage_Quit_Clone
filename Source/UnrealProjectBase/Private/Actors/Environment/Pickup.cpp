@@ -49,7 +49,7 @@ void APickup::DropPickupsRandom(AActor* Dropper,
 	FActorSpawnParameters SpawnParameters;
 	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
-	
+
 	for (int i = 0; i < DropCount; i++)
 	{
 		APickup* NewPickup = World->SpawnActor<APickup>(
@@ -58,15 +58,16 @@ void APickup::DropPickupsRandom(AActor* Dropper,
 			FRotator::ZeroRotator,
 			SpawnParameters);
 	
-		FVector RandomizedVector = UKismetMathLibrary::RandomUnitVectorInConeInDegrees( FVector::UpVector, 80.0f);
 	
 		if (UStaticMeshComponent* Mesh = NewPickup->GetComponentByClass<UStaticMeshComponent>())
 		{
-			Mesh->SetCollisionResponseToChannel(ECollisionChannel::ECC_WorldDynamic, ECR_Ignore);
 			Mesh->SetSimulatePhysics(true);
 			Mesh->RecreatePhysicsState();
-	
-			Mesh->AddImpulse(RandomizedVector * UKismetMathLibrary::RandomFloatInRange(MinLaunchForce, MaxLaunchForce),
+			
+			FVector RandomConeVector = FMath::VRandCone(FVector::UpVector, 45.0f);
+			float Force = FMath::RandRange(MinLaunchForce, MaxLaunchForce);
+			
+			Mesh->AddImpulse(RandomConeVector * Force,
 				NAME_None,
 				true);
 	

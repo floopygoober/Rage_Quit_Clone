@@ -236,9 +236,10 @@ void ABaseChaosImpact::ChaosExplosion()
 				1.0f,
 				0.0f,
 				// FIXME: comment why there's the 50.0f in there?
-				UKismetMathLibrary::MakeTransform(
-					GetActorLocation(),
+				
+				FTransform(
 					GetActorRotation(),
+					GetActorLocation(),
 					ImpactData->BoxExtents / 50.0f * ScalingFactor),
 				Field_FallOff_None);
 
