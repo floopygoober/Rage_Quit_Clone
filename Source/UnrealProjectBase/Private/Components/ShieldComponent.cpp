@@ -64,11 +64,11 @@ void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
 	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	SetVisibility(bIsShieldUp);
 
-	if (ShieldResetVFX && ShieldBreakVFX)
+	if (ShieldBreakVFX && !bIsShieldUp)
 	{
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
 		GetWorld(),
-		bIsShieldUp ? ShieldResetVFX : ShieldBreakVFX,
+		ShieldBreakVFX,
 		GetComponentLocation());
 	}
 	else

@@ -39,7 +39,8 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UNiagaraSystem* ShieldBreakVFX;
-	
+
+	// Not currently implemented!
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UNiagaraSystem* ShieldResetVFX;
 	
