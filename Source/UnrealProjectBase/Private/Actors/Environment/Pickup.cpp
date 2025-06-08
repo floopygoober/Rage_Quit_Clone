@@ -2,6 +2,8 @@
 
 
 #include "Pickup.h"
+
+#include "Data/FunctionLibraries/GameplayFunctions.h"
 #include "Kismet/KismetMathLibrary.h"
 
 
@@ -75,3 +77,29 @@ void APickup::DropPickupsRandom(AActor* Dropper,
 		}
 	}
 }
+
+void APickup::DropPickupsDistributedAroundPoint(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup,
+	FVector SpawnLocation, float DistributionRadius)
+{
+	UWorld* World = Dropper->GetWorld();
+	if (!World) return;
+
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
+
+	TArray<FVector> SpawnPoints = UGameplayFunctions::GetPointsOnCircle(
+		SpawnLocation,
+		DistributionRadius,
+		DropCount);
+	
+	for (int i = 0; i < DropCount; i++)
+	{
+		APickup* NewPickup = World->SpawnActor<APickup>(
+			Pickup,
+			SpawnPoints[i],
+			FMath::VRand().Rotation(),
+			SpawnParameters);
+	}
+}
+
