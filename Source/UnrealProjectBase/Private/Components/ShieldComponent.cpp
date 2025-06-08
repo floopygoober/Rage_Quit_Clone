@@ -56,6 +56,7 @@ void UShieldComponent::BeginPlay()
 
 		// connect to health take damage delegate
 		Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
+		Health->OnDeath.AddDynamic(this, &UShieldComponent::ClearShield);
 	}
 }
 
@@ -95,6 +96,12 @@ void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
 	{
 		OnShieldBreak.Broadcast();
 	}
+}
+
+void UShieldComponent::ClearShield()
+{
+	SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SetVisibility(false);
 }
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
