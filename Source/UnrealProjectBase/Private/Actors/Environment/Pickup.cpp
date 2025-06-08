@@ -2,6 +2,8 @@
 
 
 #include "Pickup.h"
+
+#include "Data/FunctionLibraries/GameplayFunctions.h"
 #include "Kismet/KismetMathLibrary.h"
 
 
@@ -30,7 +32,7 @@ void APickup::OnFirstOverlap(UPrimitiveComponent* OverlappedComponent, AActor* O
 {
 	if (UStaticMeshComponent* Mesh = GetComponentByClass<UStaticMeshComponent>())
 	{
-		Mesh->SetSimulatePhysics(true);
+		Mesh->SetSimulatePhysics(false);
 		Mesh->RecreatePhysicsState();
 	}
 }
@@ -42,41 +44,62 @@ void APickup::DropPickupsRandom(AActor* Dropper,
                                 float MinLaunchForce,
                                 float MaxLaunchForce)
 {
-	// UWorld* World = Dropper->GetWorld();
-	//
-	// if (!World) return;
-	//
-	// FActorSpawnParameters SpawnParameters;
-	// SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	// SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
-	//
-	// for (int i = 0; i < DropCount; i++)
-	// {
-	// 	APickup* NewPickup = World->SpawnActor<APickup>(
-	// 		Pickup,
-	// 		SpawnLocation,
-	// 		FRotator::ZeroRotator,
-	// 		SpawnParameters);
-	//
-	// 	FVector RandomizedVector = UKismetMathLibrary::RandomUnitVectorInConeInDegrees( FVector::UpVector, 80.0f);
-	//
-	// 	if (UStaticMeshComponent* Mesh = NewPickup->GetComponentByClass<UStaticMeshComponent>())
-	// 	{
-	// 		Mesh->IgnoreActorWhenMoving(Dropper, true);
-	// 		Mesh->SetSimulatePhysics(true);
-	// 		
-	// 		if (UPrimitiveComponent* DropperMesh = Dropper->GetComponentByClass<UPrimitiveComponent>())
-	// 		{
-	// 			DropperMesh->IgnoreActorWhenMoving(NewPickup, true);
-	// 		}
-	// 		
-	// 		Mesh->RecreatePhysicsState();
-	//
-	// 		Mesh->AddImpulse(RandomizedVector * UKismetMathLibrary::RandomFloatInRange(MinLaunchForce, MaxLaunchForce),
-	// 			NAME_None,
-	// 			true);
-	//
-	// 		Mesh->OnComponentBeginOverlap.AddDynamic(NewPickup, &APickup::OnFirstOverlap);
-	// 	}
-	// }
+	UWorld* World = Dropper->GetWorld();
+	
+	if (!World) return;
+	
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
+
+	for (int i = 0; i < DropCount; i++)
+	{
+		APickup* NewPickup = World->SpawnActor<APickup>(
+			Pickup,
+			SpawnLocation,
+			FRotator::ZeroRotator,
+			SpawnParameters);
+	
+	
+		if (UStaticMeshComponent* Mesh = NewPickup->GetComponentByClass<UStaticMeshComponent>())
+		{
+			Mesh->SetSimulatePhysics(true);
+			Mesh->RecreatePhysicsState();
+			
+			FVector RandomConeVector = FMath::VRandCone(FVector::UpVector, 45.0f);
+			float Force = FMath::RandRange(MinLaunchForce, MaxLaunchForce);
+			
+			Mesh->AddImpulse(RandomConeVector * Force,
+				NAME_None,
+				true);
+	
+			Mesh->OnComponentBeginOverlap.AddDynamic(NewPickup, &APickup::OnFirstOverlap);
+		}
+	}
 }
+
+void APickup::DropPickupsDistributedAroundPoint(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup,
+	FVector SpawnLocation, float DistributionRadius)
+{
+	UWorld* World = Dropper->GetWorld();
+	if (!World) return;
+
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
+
+	TArray<FVector> SpawnPoints = UGameplayFunctions::GetPointsOnCircle(
+		SpawnLocation,
+		DistributionRadius,
+		DropCount);
+	
+	for (int i = 0; i < DropCount; i++)
+	{
+		APickup* NewPickup = World->SpawnActor<APickup>(
+			Pickup,
+			SpawnPoints[i],
+			FMath::VRand().Rotation(),
+			SpawnParameters);
+	}
+}
+

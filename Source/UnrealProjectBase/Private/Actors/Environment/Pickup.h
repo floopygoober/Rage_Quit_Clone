@@ -41,4 +41,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	static void DropPickupsRandom(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
+	
+	UFUNCTION(BlueprintCallable)
+	static void DropPickupsDistributedAroundPoint(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float DistributionRadius);
 };
