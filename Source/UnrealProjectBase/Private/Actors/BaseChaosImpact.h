@@ -41,11 +41,13 @@ private:
 
 	UPROPERTY(VisibleAnywhere)
 	TArray<TEnumAsByte<EObjectTypeQuery>> CollisionProfilesToHit = {
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_WorldDynamic),
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_PhysicsBody),
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn),
+		UEngineTypes::ConvertToObjectType(ECC_WorldDynamic),
+		UEngineTypes::ConvertToObjectType(ECC_PhysicsBody),
+		UEngineTypes::ConvertToObjectType(ECC_Pawn),
 		// "Enemy" custom collision channel
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_GameTraceChannel4),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4),
+		// "Coworker" custom collision channel
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel7),
 	};
 
 	UFUNCTION()
