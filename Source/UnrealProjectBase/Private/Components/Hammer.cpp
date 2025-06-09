@@ -40,9 +40,16 @@ void UHammer::BeginPlay()
 			PlayerCharacter->OnRageEmptied.AddDynamic(this, &UHammer::OnPlayerRageEmptied);
 		}
 	}
+	if (DoesSocketExist(FName("HammerHead")))
+	{
+		RageVFX->SetupAttachment(this, FName("HammerHead"));
+		SwingVFX->SetupAttachment(this, FName("HammerHead"));
+	}
+	else
+	{
+		UE_LOG(LogTemp, Error, TEXT("HammerHead socket does not exist on bpc_hammer skeletal mesh"));
+	}
 	
-	RageVFX->SetupAttachment(this, FName("HammerHead"));
-	SwingVFX->SetupAttachment(this, FName("HammerHead"));
 	RageVFX->SetAsset(RageVFXSystem);
 	SwingVFX->SetAsset(SwingVFXSystem);
 }
