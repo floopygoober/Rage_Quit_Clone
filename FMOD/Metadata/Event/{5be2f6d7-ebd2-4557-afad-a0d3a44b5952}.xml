@@ -5,7 +5,7 @@
 			<value>EnemyStunned</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{95fcf7b6-fde2-4cc9-9977-13925ca01afc}</destination>
@@ -113,6 +113,7 @@
 	<object class="MixerBusEffectChain" id="{c3910c71-4ca9-437b-a999-78241b346ae3}">
 		<relationship name="effects">
 			<destination>{d90fd3a2-e9f4-4dfb-897f-1f3d9817bff9}</destination>
+			<destination>{e2b8b06f-d871-4434-810a-89a7d2edc73c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{a125b00a-49ff-446d-a81f-fe646dfe9f84}" />
@@ -124,5 +125,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{26027ca4-d4f2-4526-bef8-4cd2c5a6ebbf}" />
 	<object class="MixerBusFader" id="{d90fd3a2-e9f4-4dfb-897f-1f3d9817bff9}" />
+	<object class="SpatialiserEffect" id="{e2b8b06f-d871-4434-810a-89a7d2edc73c}" />
 	<object class="MixerBusFader" id="{53ec9d4a-4be7-47e4-aaa5-6ebf46663641}" />
 </objects>
