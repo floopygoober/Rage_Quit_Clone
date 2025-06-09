@@ -48,6 +48,9 @@ private:
 		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4),
 		// "Coworker" custom collision channel
 		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel7),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel5),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel6),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel8),
 	};
 
 	UFUNCTION()
