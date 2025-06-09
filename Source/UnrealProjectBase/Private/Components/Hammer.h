@@ -8,7 +8,7 @@
 
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
-class UHammer : public UStaticMeshComponent
+class UHammer : public USkeletalMeshComponent
 {
 	GENERATED_BODY()
 
