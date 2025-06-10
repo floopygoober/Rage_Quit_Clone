@@ -68,21 +68,21 @@ https://drive.google.com/file/d/1OYD335yfWFqh2Vw1Hncqp9WqU3hGf859/view?usp=shari
 
 ### Gameplay Controls  
 Action               | Keyboard Control  | Gamepad Control
----                  |---                |---
-Move                 | WASD              | NA
-Aim                  | Mouse Look        | NA
+---                          |---                             |---
+Move                    | WASD                    | NA
+Aim                       | Mouse Look         | NA
 Light Attack         | Mouse L (click)   | NA
-Heavy Attack         | Mouse L (Hold)    | NA
-Dash                 | Shift             | NA
-Parry                | Mouse R (click)   | NA
-Pause                | P                 | NA
+Heavy Attack       | Mouse L (Hold)   | NA
+Dash                    | Shift                        | NA
+Parry                    | Mouse R (click)   | NA
+Pause                  | P                             | NA
 
 ### Debug Controls  
-Action               | Keyboard Control
----                  |---          
-Heal                 | 1              
-Instant Rage         | 2 
-Exit to Main Menu    | 3
+Action                              | Keyboard Control
+---                                     |---          
+Heal                                | 1              
+Instant Rage                  | 2 
+Exit to Main Menu        | 3
 Debug Tools Menu     | /       
 
 ### Debug Menu Options ###
@@ -111,13 +111,11 @@ throwable props and sliding props can currently destroy walls
 Bugs
 
 Melee Bots get stuck on props and rubble
-Players can get caught on props and flung through the map
-Rage not given to players on enemy kills
-Executive cabinet model has a invis hitbox Infront of it
-Hitting printers 2 times makes them instant kill (like its getting hit by 2 printers)
 Dashing while in noclip turns back on gravity and your still in noclip XD
-Nav Mesh updates every time the level is tweaked and it causes enemy movement problems, and causes robots to not have good nav meshes in build
-Ranged bots don't move
-Parry auto-aim could target unintended targets.
-Ui bars have grabbable handles
+Mysterious ranged enemy instakill Bug Repro rate 1/20 (still figuring out how this happens)
+enemies lose navagaion
+Enemies get stuck in conrners gating the players till they find it
+When players charge hit into of enemy heads they bouce till they touch the ground then they swing
+Rage Vinyet sometimes wont activate 1/10 repro rate
+Die in Rage mode keep rage music going
 ===================================================================
