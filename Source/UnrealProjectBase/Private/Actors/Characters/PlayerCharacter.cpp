@@ -49,6 +49,7 @@ void APlayerCharacter::BeginPlay()
 	
 	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
 	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
+	GetCapsuleComponent()->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
 
 	// OnLanded.AddDynamic(this, &APlayerCharacter::OnLanded);
 }
@@ -56,21 +57,33 @@ void APlayerCharacter::BeginPlay()
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	// CurrentTargetableActors.Add(OtherActor);
+	
 }
 
 void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
 	// CurrentTargetableActors.Remove(OtherActor);
+	
+}
+
+void APlayerCharacter::OnComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit)
+{
+	if (bDoShockwaveOnLand)
+	{
+		// check if collision is with ground or with front of player
+		if (!MovementComponent->IsFalling() || FVector::DotProduct(Hit.Normal, GetActorForwardVector()) < ForwardFacingImpactThreshold)
+		{
+			DoShockwave();
+		}
+	}
 }
 
 // Called every frame
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	if (bDoShockwaveOnLand && !MovementComponent->IsFalling()) DoShockwave(); ;
 }
 
 // Called to bind functionality to input

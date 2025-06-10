@@ -43,10 +43,13 @@ protected:
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UPlayerStats* PlayerStats;
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Attack")
 	float AttackSpeed = 1.0f;
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, Category = "Rage")
 	bool IsEnraged;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-1.0f, ClampMax=0))
+	float ForwardFacingImpactThreshold = -0.8f;
 
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
@@ -83,13 +86,15 @@ protected:
 		int32 OtherBodyIndex,
 		bool bFromSweep, const
 		FHitResult& SweepResult);
-	// Bonk
 
 	UFUNCTION()
 	void OnOverlapEnd(UPrimitiveComponent* OverlappedComp,
 		AActor* OtherActor,
 		UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex);
+
+	UFUNCTION()
+	void OnComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
 
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

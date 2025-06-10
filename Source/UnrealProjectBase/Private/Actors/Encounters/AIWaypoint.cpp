@@ -44,6 +44,7 @@ void AAIWaypoint::Tick(float DeltaTime)
 }
 
 // This will return nullptr if there are no connected waypoints
+// probably should be in the encounter, taking a starting input parameter
 AAIWaypoint* AAIWaypoint::GetBestWaypoint()
 {
 	const APawn* Player = UGameplayStatics::GetPlayerPawn(GetWorld(), 0);
