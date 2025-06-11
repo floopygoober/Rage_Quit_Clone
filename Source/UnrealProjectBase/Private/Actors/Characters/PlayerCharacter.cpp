@@ -22,17 +22,17 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 
 	ConstructorHelpers::FObjectFinder<UCurveFloat> CurveFinder(TEXT("/Game/Game/Data/Player/CF_DashSmashHeight.CF_DashSmashHeight"));
-	if (CurveFinder.Succeeded())
-	{
-		DashCurve = CurveFinder.Object;
-	}
+	// if (CurveFinder.Succeeded())
+	// {
+	// 	DashCurve = CurveFinder.Object;
+	// }
 	
-	DashSmashTargetingCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("DashSmashTargetingCapsule"));
+	// DashSmashTargetingCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("DashSmashTargetingCapsule"));
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
 
 	Camera->SetupAttachment(RootComponent);
-	DashSmashTargetingCapsule->SetupAttachment(Camera);
+	// DashSmashTargetingCapsule->SetupAttachment(Camera);
 	Shover->SetupAttachment(Camera);
 	GetMesh()->SetupAttachment(Camera);
 }
@@ -42,14 +42,14 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player."));
+	// if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player."));
 	if (!Camera) UE_LOG(LogTemp, Warning, TEXT("Didn't find camera on player."));
 	if (!Shover) UE_LOG(LogTemp, Warning, TEXT("Didn't find shover component on player."));
 
 	MovementComponent = Cast<UCharacterMovementComponent>(GetComponentByClass(UCharacterMovementComponent::StaticClass()));
 	
-	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
-	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
+	// DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
+	// DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
 	GetCapsuleComponent()->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
 
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
@@ -130,34 +130,36 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
  */
 AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
 {
-	TObjectPtr<AActor> TargetActor = nullptr;
-	float CurrentTargetDistanceSqr = 0.0f;
-	
-	for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
-	{
-		if (PotentialTargetableActor && PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
-		{
-			if (!IncludeShielded)
-			{
-				UHealthComponent* HealthComponent = Cast<UHealthComponent>(PotentialTargetableActor->GetComponentByClass(UHealthComponent::StaticClass()));
-				if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
-			}
-			
-			FVector PlayerToTarget = PotentialTargetableActor->GetActorLocation() -  GetActorLocation();
-			if (!TargetActor || PlayerToTarget.SizeSquared() < CurrentTargetDistanceSqr)
-			{
-				FVector PlayerToTargetNorm = PlayerToTarget.GetSafeNormal();
-				float TargetToXYPlaneAngleDeg = 90.0f - FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(PlayerToTargetNorm, FVector::UpVector)));
-				if (FMath::IsWithin(TargetToXYPlaneAngleDeg, PlayerStats->DashTargetingLowerAngle, PlayerStats->DashTargetingUpperAngle))
-				{
-					TargetActor = PotentialTargetableActor;
-					CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
-				}
-			}
-		}
-	}
+	// TObjectPtr<AActor> TargetActor = nullptr;
+	// float CurrentTargetDistanceSqr = 0.0f;
+	//
+	// for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
+	// {
+	// 	if (PotentialTargetableActor && PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
+	// 	{
+	// 		if (!IncludeShielded)
+	// 		{
+	// 			UHealthComponent* HealthComponent = Cast<UHealthComponent>(PotentialTargetableActor->GetComponentByClass(UHealthComponent::StaticClass()));
+	// 			if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
+	// 		}
+	// 		
+	// 		FVector PlayerToTarget = PotentialTargetableActor->GetActorLocation() -  GetActorLocation();
+	// 		if (!TargetActor || PlayerToTarget.SizeSquared() < CurrentTargetDistanceSqr)
+	// 		{
+	// 			FVector PlayerToTargetNorm = PlayerToTarget.GetSafeNormal();
+	// 			float TargetToXYPlaneAngleDeg = 90.0f - FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(PlayerToTargetNorm, FVector::UpVector)));
+	// 			if (FMath::IsWithin(TargetToXYPlaneAngleDeg, PlayerStats->DashTargetingLowerAngle, PlayerStats->DashTargetingUpperAngle))
+	// 			{
+	// 				TargetActor = PotentialTargetableActor;
+	// 				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
+	// 			}
+	// 		}
+	// 	}
+	// }
+	//
+	// return TargetActor;
 
-	return TargetActor;
+	return nullptr;
 }
 
 void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
@@ -216,6 +218,13 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	bDoShockwaveOnLand = false;
 	//unpause animation
 	UnpauseAnims();
+
+	// reset friction to default
+	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
+	// set collision response of capsule to block world dynamic
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	// invalidate shockwave attack timer used for shover
+	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
 	
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
@@ -274,4 +283,52 @@ void APlayerCharacter::PauseAnims() const
 void APlayerCharacter::UnpauseAnims() const
 {
 	GetMesh()->bPauseAnims = false;
+}
+
+void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
+{
+	GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
+
+	FVector LaunchVelocity;
+	
+	if (bLightOrHeavy)
+	{
+		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->LightAttackStepForce;
+		LaunchVelocity.Z = 0;
+		
+		LaunchCharacter(LaunchVelocity, false, false);
+		
+		FTimerHandle TimerHandle;
+		GetWorldTimerManager().SetTimer(
+			TimerHandle,
+			FTimerDelegate::CreateLambda([this]()
+			{
+				if (GetCharacterMovement()) GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
+			}),
+			0.2f,
+			false);
+	}
+	else
+	{
+		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->ChargeAttackStepForce;
+		LaunchVelocity.Z *= 0.6f;
+		LaunchVelocity.Z += PlayerStats->ChargeAddedZ;
+		LaunchVelocity.Z -= FMath::Clamp(GetCharacterMovement()->GetLastUpdateVelocity().Z, 0.0f, 200.0f);
+	
+		LaunchCharacter(LaunchVelocity, false, true);
+
+		if (IsEnraged)
+		{
+			GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
+
+			GetWorldTimerManager().SetTimer(
+				DashAttackTimerHandle,
+				FTimerDelegate::CreateLambda([this](){
+					Shover->EnableShover();
+				}),
+				0.1,
+				true,
+				true);	
+		}
+	}
 }

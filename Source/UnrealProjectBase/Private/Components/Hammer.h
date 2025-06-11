@@ -4,17 +4,18 @@
 
 #include "CoreMinimal.h"
 #include "NiagaraSystem.h"
+#include "Animation/SkeletalMeshActor.h"
 #include "Hammer.generated.h"
 
 
-UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
-class UHammer : public USkeletalMeshComponent
+UCLASS()
+class AHammer : public ASkeletalMeshActor
 {
 	GENERATED_BODY()
 
 public:	
 	// Sets default values for this component's properties
-	UHammer();
+	AHammer();
 
 protected:
 	// Called when the game starts
@@ -22,18 +23,23 @@ protected:
 
 public:	
 	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
+	virtual void Tick(float Delta) override;
 
+#pragma region CCOMPONENTS
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
+	UNiagaraComponent* SwingVFXComponent;
+
+#pragma endregion
+
+#pragma region UPROPERTIES
+	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UNiagaraSystem* SwingVFXSystem;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite);
-	UNiagaraComponent* SwingVFX;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite);
-	UNiagaraComponent* RageSwingVFX;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UNiagaraSystem* RageVFXSystem;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite);
-	UNiagaraComponent* RageVFX;
+
+#pragma endregion
+	
 	UFUNCTION(BlueprintCallable)
 	void OnPlayerRageUsed();
 	UFUNCTION(BlueprintCallable)
