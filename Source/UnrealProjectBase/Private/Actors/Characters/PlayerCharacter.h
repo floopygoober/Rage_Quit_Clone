@@ -139,6 +139,11 @@ protected:
 	void PauseAnims() const;
 	UFUNCTION(BlueprintCallable)
 	void UnpauseAnims() const;
+	UFUNCTION(BlueprintCallable)
+	void LaunchForLight();
+	UFUNCTION(BlueprintCallable)
+	void LaunchForHeavy();
+	
 	
 #pragma endregion
 };

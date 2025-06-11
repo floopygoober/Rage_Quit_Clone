@@ -216,6 +216,9 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	bDoShockwaveOnLand = false;
 	//unpause animation
 	UnpauseAnims();
+
+	// reset friction to default
+	// set collision response to block world dynamic
 	
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
@@ -274,4 +277,29 @@ void APlayerCharacter::PauseAnims() const
 void APlayerCharacter::UnpauseAnims() const
 {
 	GetMesh()->bPauseAnims = false;
+}
+
+void APlayerCharacter::LaunchForLight()
+{
+	GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
+	FVector LaunchVelocity = Camera->GetForwardVector();
+	LaunchVelocity.Z = 0;
+
+	LaunchVelocity *= IsEnraged ? PlayerStats->LightAttackStepForce : PlayerStats->RageLightAttackStepForce;
+	
+	LaunchCharacter(LaunchVelocity, false, false);
+
+	FTimerHandle TimerHandle;
+	GetWorldTimerManager().SetTimer(
+		TimerHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			if (GetCharacterMovement()) GetCharacterMovement()->BrakingFrictionFactor = 0.8f;
+		}),
+		0.2f,
+		false);
+}
+
+void APlayerCharacter::LaunchForHeavy()
+{
 }
