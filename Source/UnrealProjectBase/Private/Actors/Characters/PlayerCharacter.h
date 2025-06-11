@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODEvent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/Shover.h"
 #include "Data/PlayerStats.h"
@@ -45,13 +46,19 @@ public:
 	UPlayerStats* PlayerStats;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Attack")
 	float AttackSpeed = 1.0f;
-	UPROPERTY(BlueprintReadWrite, Category = "Rage")
-	bool IsEnraged;
-
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-0f, ClampMax=1.0f))
 	float ForwardFacingImpactThreshold = 0.8f;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
 	float DownwardImpactThreshold = 0;
+	UPROPERTY(BlueprintReadWrite, Category = "Rage")
+	bool IsEnraged;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Sounds")
+	UFMODEvent* HurtFMODEvent;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
+	TSubclassOf<UCameraShakeBase> AttackCameraShake;
+	
 
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
@@ -94,6 +101,14 @@ protected:
 		AActor* OtherActor,
 		UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex);
+	
+	UFUNCTION()
+	void OnTakeDamage(
+		AActor* DamagedActor,
+		float Damage,
+		const UDamageType* DamageType,
+		AController* InstigatedBy,
+		AActor* DamageCauser);
 
 	UFUNCTION()
 	void OnComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
@@ -105,6 +120,8 @@ protected:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	virtual void Landed(const FHitResult& Hit) override;
+
+	
 #pragma endregion
 
 #pragma region FUNCTIONS

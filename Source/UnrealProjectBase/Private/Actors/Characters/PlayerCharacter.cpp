@@ -11,6 +11,7 @@
 #include "Data/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interfaces/TargettableForDashSmash.h"
+#include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
 
@@ -50,6 +51,8 @@ void APlayerCharacter::BeginPlay()
 	DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
 	DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
 	GetCapsuleComponent()->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
+
+	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
 
 	// OnLanded.AddDynamic(this, &APlayerCharacter::OnLanded);
 }
@@ -101,6 +104,22 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 void APlayerCharacter::Landed(const FHitResult& Hit)
 {
 	Super::Landed(Hit);
+}
+
+void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
+	AActor* DamageCauser)
+{
+	// play sfx
+	FFMODEventInstance HurtEventInstance = UFMODBlueprintStatics::PlayEvent2D(
+		GetWorld(),
+		HurtFMODEvent,
+		true);
+	
+	HurtEventInstance.Instance->release();
+
+	// camera shake
+	APlayerCameraManager* CamManager = UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0);
+	CamManager->StartCameraShake(OnDamageCameraShake);
 }
 
 #pragma endregion
