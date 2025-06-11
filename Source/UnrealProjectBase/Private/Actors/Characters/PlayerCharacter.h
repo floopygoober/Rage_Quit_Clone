@@ -70,16 +70,8 @@ public:
 protected:
 	
 private:
-	TObjectPtr<UCapsuleComponent> DashSmashTargetingCapsule;
-	TArray<TObjectPtr<AActor>> CurrentTargetableActors;
-
-	FTimerHandle DashTimerHandle;
-	FVector DashSmashStartPoint;
-	FVector DashSmashEndPoint;
-	float DashTimeRemaining;
-	float DashDuration;
-	UCurveFloat* DashCurve;
 	bool bDoShockwaveOnLand = false;
+	FTimerHandle DashAttackTimerHandle;
 	
 #pragma endregion
 
@@ -140,10 +132,7 @@ protected:
 	UFUNCTION(BlueprintCallable)
 	void UnpauseAnims() const;
 	UFUNCTION(BlueprintCallable)
-	void LaunchForLight();
-	UFUNCTION(BlueprintCallable)
-	void LaunchForHeavy();
-	
+	void LaunchForAttack(bool bLightOrHeavy = true);	
 	
 #pragma endregion
 };
