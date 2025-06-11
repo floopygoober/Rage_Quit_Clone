@@ -73,9 +73,15 @@ void APlayerCharacter::OnComponentHit(UPrimitiveComponent* HitComponent, AActor*
 	if (bDoShockwaveOnLand)
 	{
 		// check if collision is with ground or with front of player
-		if (!MovementComponent->IsFalling() || FVector::DotProduct(Hit.Normal, GetActorForwardVector()) < ForwardFacingImpactThreshold)
+		FVector2D Forward2D(GetActorForwardVector());
+		Forward2D.Normalize();
+		FVector2D Normal2D(Hit.Normal);
+		Normal2D.Normalize();
+		if (!MovementComponent->IsFalling()
+			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
+			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
-			DoShockwave();
+			DoShockwave(Hit.Normal);
 		}
 	}
 }
@@ -186,7 +192,7 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	// }
 }
 
-void APlayerCharacter::DoShockwave()
+void APlayerCharacter::DoShockwave(FVector UpDirection)
 {
 	bDoShockwaveOnLand = false;
 	//unpause animation
@@ -219,7 +225,8 @@ void APlayerCharacter::DoShockwave()
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
 			GetWorld(),
 			ShockwaveParams->ShockwaveVFX,
-			AdjustedSpawnLoc);
+			AdjustedSpawnLoc,
+			UpDirection.ToOrientationRotator());
 	}
 
 	if (ShockwaveParams->ShockwaveSoundEvent)

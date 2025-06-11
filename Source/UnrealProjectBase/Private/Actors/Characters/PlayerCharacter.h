@@ -48,8 +48,10 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category = "Rage")
 	bool IsEnraged;
 
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-1.0f, ClampMax=0))
-	float ForwardFacingImpactThreshold = -0.8f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-0f, ClampMax=1.0f))
+	float ForwardFacingImpactThreshold = 0.8f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
+	float DownwardImpactThreshold = 0;
 
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
 	FOnRageUsed OnRageUsed;
@@ -113,7 +115,7 @@ protected:
 	UFUNCTION()
 	void DashSmashLerpToLocation();
 	UFUNCTION()
-	void DoShockwave();
+	void DoShockwave(FVector UpDirection);
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)
