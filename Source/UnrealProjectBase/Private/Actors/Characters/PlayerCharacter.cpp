@@ -15,6 +15,7 @@
 #include "Interfaces/TargettableForDashSmash.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Microsoft/AllowMicrosoftPlatformTypes.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -89,7 +90,7 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 
 	// camera shake
 	APlayerCameraManager* CamManager = UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0);
-	CamManager->StartCameraShake(OnDamageCameraShake);
+	CamManager->StartCameraShake(PlayerStats->OnDamageCameraShake);
 }
 
 #pragma endregion
@@ -154,6 +155,30 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 	: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
 	
 	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, IsEnraged);
+
+	// hit pause
+	PauseAnims();
+	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->TimeSlowFactor);
+	
+	FTimerHandle FreezeFrameTimerHandle;
+	GetWorldTimerManager().SetTimer(
+		FreezeFrameTimerHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			UnpauseAnims();
+		}),
+		PlayerStats->ReflectionFreezeFrameDuration,
+		false);
+
+	FTimerHandle SlowmoTimerHandle;
+	GetWorldTimerManager().SetTimer(
+		SlowmoTimerHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
+		}),
+		PlayerStats->TimeSlowLengthRealtime,
+		false);
 }
 
 /**
