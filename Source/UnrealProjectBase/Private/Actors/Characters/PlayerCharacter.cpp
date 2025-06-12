@@ -279,7 +279,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	// reset friction to default
 	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	// set collision response of capsule to block world dynamic
-	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
 	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
 	
