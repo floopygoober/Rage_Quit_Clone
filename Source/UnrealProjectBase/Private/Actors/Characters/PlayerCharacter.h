@@ -10,6 +10,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class USphereComponent;
 class UShockwaveAttack;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
@@ -35,6 +36,8 @@ protected:
 	UShover* Shover;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UCharacterMovementComponent* MovementComponent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	USphereComponent* ReflectionSphere;
 	
 #pragma endregion 
 	// Called when the game starts or when spawned
@@ -79,6 +82,8 @@ private:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaTime) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	
 	UFUNCTION()
 	void OnOverlapBegin(UPrimitiveComponent* OverlappedComp,
@@ -101,19 +106,15 @@ protected:
 		const UDamageType* DamageType,
 		AController* InstigatedBy,
 		AActor* DamageCauser);
-
+	
 	UFUNCTION()
-	void OnComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
+	void OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
+	UFUNCTION()
+	void OnReflectionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult & SweepResult);
 
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	virtual void Landed(const FHitResult& Hit) override;
 
-	
 #pragma endregion
 
 #pragma region FUNCTIONS

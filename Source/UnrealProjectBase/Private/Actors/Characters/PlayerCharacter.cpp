@@ -8,12 +8,13 @@
 #include "NiagaraFunctionLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/HealthComponent.h"
+#include "Components/SphereComponent.h"
 #include "Data/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Interfaces/Reflectable.h"
 #include "Interfaces/TargettableForDashSmash.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
-
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -22,80 +23,49 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 
 	ConstructorHelpers::FObjectFinder<UCurveFloat> CurveFinder(TEXT("/Game/Game/Data/Player/CF_DashSmashHeight.CF_DashSmashHeight"));
-	// if (CurveFinder.Succeeded())
-	// {
-	// 	DashCurve = CurveFinder.Object;
-	// }
 	
-	// DashSmashTargetingCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("DashSmashTargetingCapsule"));
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
 
 	Camera->SetupAttachment(RootComponent);
-	// DashSmashTargetingCapsule->SetupAttachment(Camera);
 	Shover->SetupAttachment(Camera);
 	GetMesh()->SetupAttachment(Camera);
+
+	// Set up reflection sphere
+	ReflectionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("Reflection Sphere"));
+	ReflectionSphere->SetupAttachment(Camera);
+	ReflectionSphere->SetSphereRadius(150.0f);
+	ReflectionSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	ReflectionSphere->CanCharacterStepUpOn = ECB_No;
+	// tag so projectiles know not to destroy themselves on overlap
+	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
+	// channel for PlayerDetection
+	ReflectionSphere->SetCollisionObjectType(ECollisionChannel::ECC_GameTraceChannel7);
 }
 
 #pragma region CALLBACKS
+
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// if (!DashSmashTargetingCapsule) UE_LOG(LogTemp, Warning, TEXT("Didn't find dash smash targeting capsule on player."));
 	if (!Camera) UE_LOG(LogTemp, Warning, TEXT("Didn't find camera on player."));
 	if (!Shover) UE_LOG(LogTemp, Warning, TEXT("Didn't find shover component on player."));
 
 	MovementComponent = Cast<UCharacterMovementComponent>(GetComponentByClass(UCharacterMovementComponent::StaticClass()));
 	
-	// DashSmashTargetingCapsule->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapBegin);
-	// DashSmashTargetingCapsule->OnComponentEndOverlap.AddDynamic(this, &APlayerCharacter::OnOverlapEnd);
-	GetCapsuleComponent()->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
+	GetCapsuleComponent()->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnCapsuleComponentHit);
+	ReflectionSphere->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnReflectionSphereBeginOverlap);
 
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
 
-	// OnLanded.AddDynamic(this, &APlayerCharacter::OnLanded);
 }
 
-void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
-{
-	
-}
-
-void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
-{
-	// CurrentTargetableActors.Remove(OtherActor);
-	
-}
-
-void APlayerCharacter::OnComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit)
-{
-	if (bDoShockwaveOnLand)
-	{
-		// check if collision is with ground or with front of player
-		FVector2D Forward2D(GetActorForwardVector());
-		Forward2D.Normalize();
-		FVector2D Normal2D(Hit.Normal);
-		Normal2D.Normalize();
-		if (!MovementComponent->IsFalling()
-			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
-			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
-		{
-			DoShockwave(Hit.Normal);
-		}
-	}
-}
-
-// Called every frame
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
 
-// Called to bind functionality to input
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -123,6 +93,68 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 }
 
 #pragma endregion
+
+
+void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	
+}
+
+void APlayerCharacter::OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	// CurrentTargetableActors.Remove(OtherActor);
+	
+}
+
+void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit)
+{
+	if (bDoShockwaveOnLand)
+	{
+		// check if collision is with ground or with front of player
+		FVector2D Forward2D(GetActorForwardVector());
+		Forward2D.Normalize();
+		FVector2D Normal2D(Hit.Normal);
+		Normal2D.Normalize();
+		if (!MovementComponent->IsFalling()
+			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
+			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
+		{
+			DoShockwave(Hit.Normal);
+		}
+	}
+}
+
+void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (!OtherActor->GetClass()->ImplementsInterface(UReflectable::StaticClass())) return;
+
+	// setup for sphere trace
+	bool DidHit = false;
+	FHitResult HitResult;
+	FCollisionShape TraceCollisionSphere = FCollisionShape::MakeSphere(PlayerStats->ReflectionTraceRadius);
+	FCollisionQueryParams QueryParams;
+	QueryParams.bTraceComplex = true;
+	QueryParams.AddIgnoredActor(this);
+	
+	DidHit = GetWorld()->SweepSingleByChannel(
+		HitResult,
+		Camera->GetComponentLocation(),
+		Camera->GetForwardVector() * 10000 + Camera->GetComponentLocation(),
+		FQuat::Identity,
+		ECollisionChannel::ECC_GameTraceChannel7,
+		TraceCollisionSphere
+		);
+
+	FRotator ReflectRotation = DidHit
+	? UKismetMathLibrary::FindLookAtRotation(OtherActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
+	: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
+	
+	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, IsEnraged);
+}
 
 /**
  * WILL RETURN NULLPTR IF NO VALID ACTOR IS FOUND
