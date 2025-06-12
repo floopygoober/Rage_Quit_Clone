@@ -21,15 +21,15 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
     float InteractableDistance = 300.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
-    float FreezeFrameDuration = 0.1f;
-
     // Attack
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed = 1.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
+    float FreezeFrameDuration = 0.1f;
 
 	// Dash Smash Travelling
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
@@ -58,15 +58,14 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float ChargingMoveSpeedMult = 0.5f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DashVelocity = 2000.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DashFOVChange = 0.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DefaultBreakingFrictionFactor = 0.8f;
-
 
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
@@ -81,6 +80,15 @@ public:
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     float ReflectionTraceRadius = 10.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+    float ReflectionFreezeFrameDuration = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+	float TimeSlowFactor = 0.7;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+	float TimeSlowLengthRealtime = 0.5f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     TEnumAsByte<EDrawDebugTrace::Type> AssistDebugType = EDrawDebugTrace::None;
@@ -92,15 +100,19 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
     float DashTargetingLowerAngle = -90.0f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting|Heavy")
     float ChargeDashTargetHalfHeight = 500.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting|Heavy")
     float ChargeDashTargetRadius = 200.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting|Light")
     float LightDashTargetHalfHeight = 200.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting|Light")
     float LightDashTargetRadius = 150.0f;
+
+	// Damage Feedback
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake = nullptr;
 };
