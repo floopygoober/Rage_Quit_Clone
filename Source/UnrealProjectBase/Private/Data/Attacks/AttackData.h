@@ -85,6 +85,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
 	UFMODEvent* Sound;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera Shake")
+	TSubclassOf<UCameraShakeBase> CameraShake;
+
 	// DEBUG
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	TEnumAsByte<EDrawDebugTrace::Type> DetectionDebugType;

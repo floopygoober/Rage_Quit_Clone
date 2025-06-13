@@ -118,5 +118,9 @@ public:
 
 	// Damage Feedback
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
-	TSubclassOf<UCameraShakeBase> OnDamageCameraShake = nullptr;
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_Low = nullptr;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_Medium = nullptr;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_Hight = nullptr;
 };
