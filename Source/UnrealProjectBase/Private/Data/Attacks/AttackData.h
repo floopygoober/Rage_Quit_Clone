@@ -70,15 +70,23 @@ public:
 	UImpactData* RageImpactParams;
 
 	// ----------------------
-	// Hookups
+	// Extras
 	// ----------------------
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hookups")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	float ImpactDecalSize = 100.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	UMaterialInterface* ImpactDecalMaterial;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
 	UNiagaraSystem* TrailVFX;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hookups")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
 	UFMODEvent* Sound;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hookups")
+	// DEBUG
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	TEnumAsByte<EDrawDebugTrace::Type> DetectionDebugType;
+	
 };

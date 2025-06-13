@@ -19,22 +19,22 @@ class UShockwaveAttack : public UDataAsset
 
 public:
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sizing")
 	float InitialRadius = 300.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sizing")
 	float FinalRadius = 1000.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sizing")
 	int ShockwaveCount = 3;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sizing")
 	float StartToFinishTime = 0.5f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sizing")
 	FVector ShockwaveOffset = FVector(50.0f, 0.0f, -60.0f);
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
 	UImpactData* ShockwaveImpactParams;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
@@ -42,4 +42,10 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Plugs")
 	UFMODEvent* ShockwaveSoundEvent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	float ImpactDecalSize = 300.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	UMaterialInterface* ImpactDecalMaterial;
 };
