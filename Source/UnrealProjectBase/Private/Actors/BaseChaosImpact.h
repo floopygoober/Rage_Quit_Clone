@@ -78,7 +78,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	TArray<AActor*> OverlappedActors;
+	TArray<AActor*> OverlappedActors = {};
 	TArray<AActor*> ActorsToIgnore = {};
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
