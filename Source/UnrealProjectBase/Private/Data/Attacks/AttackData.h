@@ -29,35 +29,35 @@ public:
 	// ----------------------
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	int32 DetectionCount;
+	int32 DetectionCount = 5;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	float DetectionStartAngle;
+	float DetectionStartAngle = 0.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	float DetectionEndAngle;
+	float DetectionEndAngle = 0.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	float DetectionTime;
+	float DetectionTime = 0.2f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	FVector DetectionStartOffset;
+	FVector DetectionStartOffsetFromCam = FVector::ZeroVector;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Positioning")
-	float DetectionAngleFront;
+	float DetectionAngleFromHorizon = 0.0f;
 
 	// ----------------------
 	// Size
 	// ----------------------
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Size")
-	float DetectionCapsuleRadius;
+	float DetectionCapsuleRadius = 1.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Size")
-	float DetectionCapsuleLength;
+	float DetectionCapsuleLength = 1.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Size")
-	float DetectionCapsuleEndOffset;
+	float DetectionCapsuleEndLength = 1.0f;
 
 	// ----------------------
 	// Impact Params
