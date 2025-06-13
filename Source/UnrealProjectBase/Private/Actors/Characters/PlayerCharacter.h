@@ -6,12 +6,14 @@
 #include "FMODEvent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/Shover.h"
+#include "Components/SphereComponent.h"
 #include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class UDecalComponent;
+class UCapsuleComponent;
 class USphereComponent;
-class UShockwaveAttack;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
