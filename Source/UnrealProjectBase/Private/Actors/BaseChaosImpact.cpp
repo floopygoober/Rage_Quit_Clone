@@ -285,11 +285,26 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 {
 	if (!ImpactData) return;
 
-	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
-		ImpactData->ExplosionVfx,
-		GetActorLocation(),
-		GetActorRotation()
-		);
+	if (ImpactData->ExplosionVfx)
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
+			ImpactData->ExplosionVfx,
+			GetActorLocation(),
+			GetActorRotation()
+			);
+	}
+	
+	if (ImpactData->WorldCameraShake)
+	{
+		UGameplayStatics::PlayWorldCameraShake(
+			GetWorld(),
+			ImpactData->WorldCameraShake,
+			GetActorLocation(),
+			0.0f,
+			ImpactData->CameraShakeOuterRadius,
+			ImpactData->CameraShakeFalloff
+			);
+	}
 
 	if (ImpactData->SoundEvent)
 	{
