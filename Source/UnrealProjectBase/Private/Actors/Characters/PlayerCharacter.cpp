@@ -386,6 +386,6 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 			}),
 			0.1,
 			true,
-			true);	
+			false);	
 	}
 }
