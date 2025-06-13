@@ -8,6 +8,7 @@
 #include "PlayerStats.generated.h"
 
 class UShockwaveAttack;
+class UFMODEvent;
 /**
  * 
  */
@@ -76,6 +77,9 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
     float RageDamageReductionRate = 0.8f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+	UFMODEvent* RageEmptiedEvent;
 
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")

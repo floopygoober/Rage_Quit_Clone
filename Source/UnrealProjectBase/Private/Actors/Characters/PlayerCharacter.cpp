@@ -377,18 +377,15 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	
 		LaunchCharacter(LaunchVelocity, false, true);
 
-		if (IsEnraged)
-		{
-			GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
+		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
 
-			GetWorldTimerManager().SetTimer(
-				DashAttackTimerHandle,
-				FTimerDelegate::CreateLambda([this](){
-					Shover->EnableShover();
-				}),
-				0.1,
-				true,
-				true);	
-		}
+		GetWorldTimerManager().SetTimer(
+			DashAttackTimerHandle,
+			FTimerDelegate::CreateLambda([this](){
+				Shover->EnableShover();
+			}),
+			0.1,
+			true,
+			true);	
 	}
 }
