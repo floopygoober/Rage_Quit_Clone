@@ -45,7 +45,7 @@ void UShover::EnableShover()
 		GetComponentRotation(),
 		SpawnParameters);
 
-	NewChaosImpact->Initialize(ImpactData);
+	NewChaosImpact->Initialize(ImpactData, {});
 	NewChaosImpact->DoAllActions();
 }
 

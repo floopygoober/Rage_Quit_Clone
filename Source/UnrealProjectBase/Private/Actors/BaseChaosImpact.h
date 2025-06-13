@@ -51,7 +51,7 @@ private:
 	};
 
 	UFUNCTION()
-	void ImpactGetOverlappingActors();
+	TArray<AActor*> ImpactGetOverlappingActors();
 
 	float ScalingFactor = 1.0f;
 	
@@ -60,8 +60,7 @@ public:
 	
 	// Sets default values for this actor's properties
 	UFUNCTION(BlueprintCallable)
-	void Initialize(UImpactData* ImpactParams, float NewScalingFactor = 1.0f);
-
+	TArray<AActor*> Initialize(UImpactData* ImpactParams, const TArray<AActor*>& RunningTrackedActors, const float NewScalingFactor = 1.0f);
 	UFUNCTION(BlueprintCallable)
 	void DoAllActions();
 	UFUNCTION(BlueprintCallable)
@@ -80,6 +79,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	TArray<AActor*> OverlappedActors;
+	TArray<AActor*> ActorsToIgnore = {};
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UImpactData* ImpactData;

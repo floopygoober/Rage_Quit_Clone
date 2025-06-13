@@ -164,7 +164,7 @@ void APushable::Explode()
 			FRotator::ZeroRotator);
 	
 	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
-	Impact->Initialize(HitImpactParams);
+	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
 
 	Destroy();
