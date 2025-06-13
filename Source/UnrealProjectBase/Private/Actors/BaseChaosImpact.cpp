@@ -39,13 +39,16 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
-void ABaseChaosImpact::Initialize(UImpactData* ImpactParams, float NewScalingFactor)
+// returns overlapped actors
+TArray<AActor*> ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const TArray<AActor*>& RunningTrackedActors, const float NewScalingFactor)
 {
 	if (!GetInstigator()) UE_LOG(LogTemp, Warning, TEXT("ChaosImpact initialized but has no instigator"));
 	// dependency injections
 	ImpactData = ImpactParams;
 	ScalingFactor = NewScalingFactor;
+	ActorsToIgnore = RunningTrackedActors;
 	ImpactGetOverlappingActors();
+	return OverlappedActors;
 }
 
 void ABaseChaosImpact::BeginPlay()
@@ -88,14 +91,14 @@ void ABaseChaosImpact::DoAllActionsWithDelay(float Delay)
 		false);
 }
 
-void ABaseChaosImpact::ImpactGetOverlappingActors()
+TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors()
 {
 	// get all obverlapping actors.
 	// collision profiles is available to edit, but for now no need has arisen
 	if (!ImpactData)
 	{
 		UE_LOG(LogTemp, Error, TEXT("ImpactData is NULL"));
-		return;
+		return {};
 	}
 
 	switch (ImpactData->ChaosExplosionType)
@@ -108,7 +111,7 @@ void ABaseChaosImpact::ImpactGetOverlappingActors()
 				ImpactData->Radius * ScalingFactor,
 				CollisionProfilesToHit,
 				nullptr,
-				{},
+				ActorsToIgnore,
 				OverlappedActors
 				);
 			break;
@@ -121,12 +124,14 @@ void ABaseChaosImpact::ImpactGetOverlappingActors()
 				ImpactData->BoxExtents * ScalingFactor,
 				CollisionProfilesToHit,
 				nullptr,
-				{},
+				ActorsToIgnore,
 				OverlappedActors
 				);
 			break;
 		}
 	}
+
+	return OverlappedActors;
 }
 
 void ABaseChaosImpact::StunInRadius()
@@ -135,10 +140,12 @@ void ABaseChaosImpact::StunInRadius()
 	
 	for (const AActor* OverlappedActor : OverlappedActors)
 	{
-		if (GetInstigator() == OverlappedActor) break;
-		if (UHealthComponent* HitHealthComponent = OverlappedActor->GetComponentByClass<UHealthComponent>())
+		if (GetInstigator() != OverlappedActor)
 		{
-			HitHealthComponent->SetHealth(1);
+			if (UHealthComponent* HitHealthComponent = OverlappedActor->GetComponentByClass<UHealthComponent>())
+			{
+				HitHealthComponent->SetHealth(1);
+			}
 		}
 	}
 }
@@ -277,11 +284,6 @@ void ABaseChaosImpact::ChaosExplosion()
 void ABaseChaosImpact::ChaosExplosionEffects() const
 {
 	if (!ImpactData) return;
-	
-	// UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(),
-	// 	ImpactData->HitFMODEvent,
-	// 	GetActorTransform(),
-	// 	true);
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
 		ImpactData->ExplosionVfx,

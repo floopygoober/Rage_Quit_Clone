@@ -282,6 +282,9 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
 	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
+
+	// track actors to ignore
+	TArray<AActor*> TrackedActorsToIgnore({this});
 	
 	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
@@ -301,7 +304,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 		float ShockwaveScale = UKismetMathLibrary::Lerp(ShockwaveParams->InitialRadius, ShockwaveParams->FinalRadius,
 			CurrentShockwaveIndex / UKismetMathLibrary::FMax(1, ShockwaveParams->ShockwaveCount - 1));
 
-		NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams, ShockwaveScale);
+		TrackedActorsToIgnore.Append(NewChaosImpact->Initialize(ShockwaveParams->ShockwaveImpactParams,  TrackedActorsToIgnore, ShockwaveScale));
 		NewChaosImpact->DoAllActionsWithDelay(CurrentShockwaveIndex * ShockwaveParams->StartToFinishTime / ShockwaveParams->ShockwaveCount);
 	}
 
@@ -374,18 +377,15 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	
 		LaunchCharacter(LaunchVelocity, false, true);
 
-		if (IsEnraged)
-		{
-			GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
+		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
 
-			GetWorldTimerManager().SetTimer(
-				DashAttackTimerHandle,
-				FTimerDelegate::CreateLambda([this](){
-					Shover->EnableShover();
-				}),
-				0.1,
-				true,
-				true);	
-		}
+		GetWorldTimerManager().SetTimer(
+			DashAttackTimerHandle,
+			FTimerDelegate::CreateLambda([this](){
+				Shover->EnableShover();
+			}),
+			0.1,
+			true,
+			false);	
 	}
 }
