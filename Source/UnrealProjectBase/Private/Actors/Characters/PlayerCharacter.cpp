@@ -89,7 +89,7 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 
 	// camera shake
 	APlayerCameraManager* CamManager = UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0);
-	CamManager->StartCameraShake(PlayerStats->OnDamageCameraShake);
+	CamManager->StartCameraShake(PlayerStats->OnDamageCameraShake_High);
 }
 
 #pragma endregion
