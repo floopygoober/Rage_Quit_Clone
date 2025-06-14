@@ -89,7 +89,7 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 
 	// camera shake
 	APlayerCameraManager* CamManager = UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0);
-	CamManager->StartCameraShake(PlayerStats->OnDamageCameraShake);
+	CamManager->StartCameraShake(PlayerStats->OnDamageCameraShake_Hight);
 }
 
 #pragma endregion
@@ -135,7 +135,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 				10.0f);
 
 			// rotate the decal randomly
-			ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 0.0f, 0.0f));
+			ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 5.0f, 5.0f));
 			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Hit impact normal: %s"), *Hit.Normal.ToString()));
 
 			// TODO: play impact sound of hitactor
@@ -290,7 +290,6 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	bDoShockwaveOnLand = false;
 	//unpause animation
 	UnpauseAnims();
-
 	// reset friction to default
 	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	// set collision response of capsule to block world dynamic
@@ -385,6 +384,8 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	}
 	else
 	{
+		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
+		
 		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->ChargeAttackStepForce;
 		LaunchVelocity.Z *= 0.6f;
 		LaunchVelocity.Z += PlayerStats->ChargeAddedZ;
@@ -392,7 +393,6 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	
 		LaunchCharacter(LaunchVelocity, false, true);
 
-		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Ignore);
 
 		GetWorldTimerManager().SetTimer(
 			DashAttackTimerHandle,

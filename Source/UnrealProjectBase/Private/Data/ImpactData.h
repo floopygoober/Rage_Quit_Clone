@@ -46,22 +46,30 @@ public:
 	float ForceAngleFromHorizontal = 45.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
 	float Radius = 90.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugs")
-	UNiagaraSystem* ExplosionVfx;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Plugs")
-	UFMODEvent* SoundEvent;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
-	bool bShowDebug = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	int ExplosionDamage = 1;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ChaosDamage = 75000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 250.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
+	bool bShowDebug = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	float PushDistance = 1000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	float PushDuration = 3.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
 	UImpactData* PushableImpactData;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Extras")
+	UNiagaraSystem* ExplosionVfx;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Extras")
+	UFMODEvent* SoundEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera Shake")
+	TSubclassOf<UCameraShakeBase> WorldCameraShake;
+	// if camera is within this radius, there will be shake
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera Shake")
+	float CameraShakeOuterRadius = 200.0f;
+	// 0 means no falloff, 1 means falloff
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(clampmin=0.0f, clampmax=1.0f), Category = "Camera Shake")
+	float CameraShakeFalloff = 0.0f;
 };
