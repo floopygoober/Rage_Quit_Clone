@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "FMODEvent.h"
 #include "Camera/CameraComponent.h"
+#include "Components/HealthComponent.h"
 #include "Components/Shover.h"
 #include "Components/SphereComponent.h"
 #include "Data/PlayerStats.h"
@@ -40,6 +41,8 @@ protected:
 	UCharacterMovementComponent* MovementComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USphereComponent* ReflectionSphere;
+	// UPROPERTY(EDitAnywhere, BlueprintReadWrite)
+	// UHealthComponent* HealthComponent;
 	
 #pragma endregion 
 	// Called when the game starts or when spawned

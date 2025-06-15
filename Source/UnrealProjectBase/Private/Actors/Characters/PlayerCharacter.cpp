@@ -58,7 +58,6 @@ void APlayerCharacter::BeginPlay()
 	ReflectionSphere->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnReflectionSphereBeginOverlap);
 
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
-
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
