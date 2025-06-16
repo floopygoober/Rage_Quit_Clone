@@ -173,6 +173,7 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 	// hit pause
 	PauseAnims();
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->TimeSlowFactor);
+	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->SuccessfulParryCameraShake);
 	
 	FTimerHandle FreezeFrameTimerHandle;
 	GetWorldTimerManager().SetTimer(

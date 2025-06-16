@@ -97,6 +97,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     TEnumAsByte<EDrawDebugTrace::Type> AssistDebugType = EDrawDebugTrace::None;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+	TSubclassOf<UCameraShakeBase> SuccessfulParryCameraShake = nullptr;
+
     // Dash Smash Targeting
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting")
     float DashTargetingUpperAngle = 10.0f;
