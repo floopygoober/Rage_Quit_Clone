@@ -7,6 +7,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "PlayerStats.generated.h"
 
+class UNiagaraSystem;
 class UShockwaveAttack;
 class UFMODEvent;
 /**
@@ -80,6 +81,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
 	UFMODEvent* RageEmptiedEvent;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+	UNiagaraSystem* RageVFX;
 
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")

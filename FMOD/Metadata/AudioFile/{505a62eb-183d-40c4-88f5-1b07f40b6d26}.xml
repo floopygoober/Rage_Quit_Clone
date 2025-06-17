@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{505a62eb-183d-40c4-88f5-1b07f40b6d26}">
 		<property name="assetPath">
-			<value>SFX/Enemy/Attacks/PH_EnergyBulletTravel.ogg</value>
+			<value>SFX/Enemy/RangedEnemy/Attacks/PH_EnergyBulletTravel.ogg</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
