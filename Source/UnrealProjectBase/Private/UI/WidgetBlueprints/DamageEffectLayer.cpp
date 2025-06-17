@@ -4,7 +4,7 @@
 #include "DamageEffectLayer.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
 
-FVector2D UDamageEffectLayer::GetScreenSpaceOfWorldEvent(AActor* Actor, const FVector& CauserLocation) const
+FVector UDamageEffectLayer::GetScreenSpaceOfWorldEvent(AActor* Actor, const FVector& CauserLocation) const
 {
 	const FVector2D PlayerForward(Actor->GetActorForwardVector());
 	FVector2D PlayerToCauser2D(CauserLocation - Actor->GetActorLocation());
@@ -18,5 +18,5 @@ FVector2D UDamageEffectLayer::GetScreenSpaceOfWorldEvent(AActor* Actor, const FV
 	// location scaled to viewport size of the location of the damage icon
 	const FVector2D RotatedDamageIconLocation = FVector2D(0.0f, -1.0f).GetRotated(AngleDeg) * UWidgetLayoutLibrary::GetViewportSize(GetWorld());
 
-	return RotatedDamageIconLocation;
+	return FVector(RotatedDamageIconLocation, AngleDeg);
 }
