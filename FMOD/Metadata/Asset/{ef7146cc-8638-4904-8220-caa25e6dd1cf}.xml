@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="EncodableAsset" id="{10b17715-17fc-481a-ac3e-e407ab452fb7}">
+	<object class="EncodableAsset" id="{ef7146cc-8638-4904-8220-caa25e6dd1cf}">
 		<property name="assetPath">
-			<value>SFX/Enemy/Attacks/</value>
+			<value>SFX/Enemy/CoworkerBot/Attacks/</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
