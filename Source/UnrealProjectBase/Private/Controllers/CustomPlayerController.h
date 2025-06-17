@@ -16,6 +16,9 @@ class UNREALPROJECTBASE_API ACustomPlayerController : public APlayerController
 	GENERATED_BODY()
 
 public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	UInputMappingContext* DefaultMappingContext = nullptr;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	UCurveFloat* TutorializationTimeSlowCurve;
 	
@@ -24,10 +27,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void TutorialPause(
-		UInputMappingContext* DesiredMappingContext,
-		UUserWidget* WidgetToDisplay,
-		AActor* DesiredLookAtActor = nullptr,
-		UCurveFloat* TimeSlowCurve = nullptr, UCurveFloat* CameraInterpCurve = nullptr);
+		UInputMappingContext* NewInputMappingContext,
+		TSubclassOf<UUserWidget> WidgetClassToDisplay,
+		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr, UCurveFloat* CameraInterpCurve = nullptr);
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void EndTutorialPause(UUserWidget* WidgetToRemove);
