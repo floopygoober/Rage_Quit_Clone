@@ -91,7 +91,7 @@ private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle DashAttackTimerHandle;
 	FTimerHandle HasRageTimerHandle;
-	
+
 #pragma endregion
 
 #pragma region CALLBACKS
