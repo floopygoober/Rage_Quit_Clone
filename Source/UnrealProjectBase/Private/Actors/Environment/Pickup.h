@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Actors/Characters/PlayerCharacter.h"
+#include "GameFramework/RotatingMovementComponent.h"
 #include "Pickup.generated.h"
 
 class USceneComponent;
@@ -20,8 +21,6 @@ public:
 #pragma region COMPONENTS
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USceneComponent* Root;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* PickupMesh;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USphereComponent* PickupRadius;
@@ -32,9 +31,6 @@ public:
 	
 	// Sets default values for this actor's properties
 	APickup();
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector2D MinMaxLaunchForce;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<UCameraShakeBase> PickupCameraShake;
@@ -52,23 +48,10 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void Pickup(APlayerCharacter* PickerUpper);
-	UFUNCTION(BlueprintCallable)
-	void Pickup_Implementation(APlayerCharacter* PickerUpper);
 	
-	UFUNCTION()
-	void OnFirstOverlap(
-		UPrimitiveComponent* OverlappedComponent,
-		AActor* OtherActor,
-		UPrimitiveComponent* OtherComp,
-		int32 OtherBodyIndex,
-		bool bFromSweep,
-		const FHitResult& SweepResult);
-
 	UFUNCTION(BlueprintCallable)
 	void OnMeshBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 	
-	UFUNCTION(BlueprintCallable)
-	static void DropPickupsRandom(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
 	
 	UFUNCTION(BlueprintCallable)
 	static void DropPickupsDistributedAroundPoint(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float DistributionRadius);
