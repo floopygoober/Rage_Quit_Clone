@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{cc083c5a-4bb5-462b-9514-03fafd3f47fd}">
 		<property name="assetPath">
-			<value>SFX/Player/Movement/Footsteps/PlayerFootsteps-006.ogg</value>
+			<value>PlayerFootsteps-006.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
