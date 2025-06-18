@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "EnhancedInputSubsystemInterface.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "CustomPlayerController.generated.h"
 
@@ -29,8 +30,36 @@ public:
 	void TutorialPause(
 		UInputMappingContext* NewInputMappingContext,
 		TSubclassOf<UUserWidget> WidgetClassToDisplay,
-		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr, UCurveFloat* CameraInterpCurve = nullptr);
+		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr, UCurveFloat* LookAtActorCurve = nullptr);
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void EndTutorialPause(UUserWidget* WidgetToRemove);
+
+protected:
+	void TickActor(float DeltaTime, enum ELevelTick TickType, FActorTickFunction& ThisTickFunction) override;
+
+	virtual void BeginPlay() override;
+private:
+	UFUNCTION()
+	void OnTimeSlowTimelineTick(float Value);
+	
+	UFUNCTION()
+	void OnLookAtActorTimelineTick(float Value);
+
+	FRotator GetPlayerCameraRotation();
+	
+	FTimeline TimeSlowTimeline;
+	FOnTimelineFloat TimeSlowCurveTickFunc;
+	FTimeline LookAtActorTimeline;
+	FOnTimelineFloat LookAtActorTimelineTickFunc;
+
+	FRotator InitialCameraRotator;
+	FVector InitialCameraLocation;
+	FRotator TargetCameraRotator;
+
+	bool bTickSlowTimeTimeline = false;
+	bool bTickLookAtActorTimeline = false;
+
+	TObjectPtr<UWorld> World;
+	TObjectPtr<AWorldSettings> WorldSettings;
 };
