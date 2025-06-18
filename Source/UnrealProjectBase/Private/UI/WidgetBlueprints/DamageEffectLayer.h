@@ -20,5 +20,5 @@ public:
 	APlayerCharacter* PlayerCharacter;
 
 	UFUNCTION(BlueprintCallable)
-	FVector2D GetScreenSpaceOfWorldEvent(AActor* Actor, const FVector& CauserLocation) const;
+	FVector GetScreenSpaceOfWorldEvent(AActor* Actor, const FVector& CauserLocation) const;
 };
