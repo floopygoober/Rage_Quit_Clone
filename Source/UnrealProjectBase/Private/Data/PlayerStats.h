@@ -78,9 +78,6 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
     float RageDamageReductionRate = 0.8f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
-	UFMODEvent* RageEmptiedEvent;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
 	UNiagaraSystem* RageVFX;
@@ -123,11 +120,28 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Targeting|Light")
     float LightDashTargetRadius = 150.0f;
 
-	// Damage Feedback
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	// Feedback
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_Low = nullptr;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_Medium = nullptr;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|On Damage")
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_High = nullptr;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
+	UFMODEvent* HurtFMODEvent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
+	UFMODEvent* RageEmptiedFMODEvent;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
+	UFMODEvent* RageFilledFMODEvent;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
+	UFMODEvent* RageUsedFMODEvent;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
+	TSubclassOf<UCameraShakeBase> RageFilledCameraShake;
 };

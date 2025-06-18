@@ -28,6 +28,8 @@ APickup::APickup()
 	RotatingMovement->UpdatedComponent = PickupMesh;
 	RotatingMovement->RotationRate = FRotator(0.0f, 180.0f, 0.0f);
 	RotatingMovement->bRotationInLocalSpace = false;
+
+	PickupMesh->OnComponentBeginOverlap.AddDynamic(this, &APickup::APickup::OnMeshCollision);
 }
 
 // Called when the game starts or when spawned
@@ -42,8 +44,13 @@ void APickup::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
+void APickup::Pickup_Implementation(APlayerCharacter* PickerUpper)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Red, "Pickup function must be overwritten on: " + GetActorNameOrLabel());
+}
+
 void APickup::OnFirstOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+                             UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	PickupMesh->SetSimulatePhysics(false);
 	PickupMesh->RecreatePhysicsState();
@@ -52,6 +59,10 @@ void APickup::OnFirstOverlap(UPrimitiveComponent* OverlappedComponent, AActor* O
 void APickup::OnMeshCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
+	if (bCanPickup)
+	{
+		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(OtherActor)) Pickup(PlayerCharacter);
+	}
 }
 
 void APickup::DropPickupsRandom(AActor* Dropper,
