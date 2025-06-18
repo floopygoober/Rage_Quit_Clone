@@ -4,17 +4,25 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "UW_HealthBar.generated.h"
+#include "Healthbar.generated.h"
 
 /**
- * The class is abstracted so we dont implement directly from the C++ class
- * allowing us to make more changes in the UMG editor in engine.
+ * 
  */
-UCLASS(Abstract)
-class UUW_HealthBar : public UUserWidget
+UCLASS()
+class UHealthbar : public UUserWidget
 {
 	GENERATED_BODY()
 
+protected:
+	//this needs to match the health components delegate signature to work
+	UFUNCTION()
+	void OnHealthChanged(float CurrentHealth, float MaxHealth);
+
+	//point to the health component in the player. 
+	UPROPERTY()
+	class UHealthComponent* HealthComponent;
+	
 public:
 	//	Update the slider with the current health / max health to return a 0-1 value
 	void SetHealth(float CurrentHealth, float MaxHealth);
@@ -26,4 +34,5 @@ public:
 	// A slot to Insert an image tied that will be displayed beside the health bar.
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	class UImage* HealthImage;
+	
 };
