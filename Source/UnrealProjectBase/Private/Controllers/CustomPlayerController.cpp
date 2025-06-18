@@ -123,7 +123,10 @@ void ACustomPlayerController::EndTutorialPause(UUserWidget* WidgetToRemove)
 	// reset time dilation
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
 	// remove widget
-	WidgetToRemove->RemoveFromParent();
+	if (WidgetToRemove)
+	{
+		WidgetToRemove->RemoveFromParent();
+	}
 
 	// clear input mappings, set default input mapping
 	UEnhancedInputLocalPlayerSubsystem* InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
