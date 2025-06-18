@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerController.h"
 #include "CustomPlayerController.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnTutorialCompleted);
 /**
  * 
  */
@@ -25,12 +26,17 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	UCurveFloat* TutorializationCameraInterpCurve;
+
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Tutorial")
+	FOnTutorialCompleted OnTutorialCompleted;
 	
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	UUserWidget* TutorialPause(
 		UInputMappingContext* NewInputMappingContext,
 		TSubclassOf<UUserWidget> WidgetClassToDisplay,
-		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr,
+		AActor* DesiredLookAtActor = nullptr,
+		AActor* DesiredMoveToActor = nullptr,
+		UCurveFloat* TimeSlowCurve = nullptr,
 		UCurveFloat* LookAtActorCurve = nullptr);
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
@@ -45,18 +51,21 @@ private:
 	void OnTimeSlowTimelineTick(float Value);
 	
 	UFUNCTION()
-	void OnLookAtActorTimelineTick(float Value);
+	void OnTransformPlayerTimelineTick(float Value);
 
 	FRotator GetPlayerCameraRotation();
 	
 	FTimeline TimeSlowTimeline;
 	FOnTimelineFloat TimeSlowCurveTickFunc;
-	FTimeline LookAtActorTimeline;
-	FOnTimelineFloat LookAtActorTimelineTickFunc;
+	FTimeline TransformPlayerTimeline;
+	FOnTimelineFloat TransformPlayerTimelineTickFunc;
 
 	FRotator InitialCameraRotator;
 	FVector InitialCameraLocation;
 	FRotator TargetCameraRotator;
+
+	FVector InitialPlayerLocation;
+	FVector TargetPlayerLocation;
 
 	bool bTickSlowTimeTimeline = false;
 	bool bTickLookAtActorTimeline = false;

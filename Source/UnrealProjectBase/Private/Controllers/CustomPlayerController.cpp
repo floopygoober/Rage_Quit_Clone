@@ -33,15 +33,16 @@ void ACustomPlayerController::TickActor(float DeltaTime, enum ELevelTick TickTyp
 	{
 		if (WorldSettings)
 		{
-			LookAtActorTimeline.TickTimeline(DeltaTime);
+			TransformPlayerTimeline.TickTimeline(DeltaTime);
 		}
 	}
 }
 
 UUserWidget* ACustomPlayerController::TutorialPause(UInputMappingContext* NewInputMappingContext,
                                                     TSubclassOf<UUserWidget> WidgetClassToDisplay,
-                                                    AActor* DesiredLookAtActor, UCurveFloat* TimeSlowCurve,
-                                                    UCurveFloat* LookAtActorCurve)
+                                                    AActor* DesiredLookAtActor,
+                                                    AActor* DesiredMoveToActor,
+                                                    UCurveFloat* TimeSlowCurve, UCurveFloat* LookAtActorCurve)
 {
 	// ensure newinputmappingcontext only contains 1 inputaction
 	if(!NewInputMappingContext || NewInputMappingContext->GetMappings().Num() != 1)
@@ -64,20 +65,24 @@ UUserWidget* ACustomPlayerController::TutorialPause(UInputMappingContext* NewInp
 	TimeSlowTimeline.PlayFromStart();
 
 	// get init camera rotation, setup look at actor curve & funcs
-	if (DesiredLookAtActor)
+	if (DesiredLookAtActor && DesiredMoveToActor)
 	{
 		// determine current and intended look angle
 		GetPlayerViewPoint(InitialCameraLocation, InitialCameraRotator);
 		FVector Direction = (DesiredLookAtActor->GetActorLocation() - InitialCameraLocation).GetSafeNormal();
 		TargetCameraRotator = Direction.Rotation();
+
+		// set current and intended player locations
+		InitialPlayerLocation = GetPawn()->GetActorLocation();
+		TargetPlayerLocation = DesiredMoveToActor->GetActorLocation();
 		
 		bTickLookAtActorTimeline = true;
-		LookAtActorTimeline = FTimeline();
-		LookAtActorTimelineTickFunc.BindUFunction(this, FName("OnLookAtActorTimelineTick"));
-		LookAtActorTimeline.AddInterpFloat(LookAtActorCurve, LookAtActorTimelineTickFunc);
-		LookAtActorTimeline.SetLooping(false);
-		LookAtActorTimeline.SetPlayRate(1.0f);
-		LookAtActorTimeline.PlayFromStart();
+		TransformPlayerTimeline = FTimeline();
+		TransformPlayerTimelineTickFunc.BindUFunction(this, FName("OnLookAtActorTimelineTick"));
+		TransformPlayerTimeline.AddInterpFloat(LookAtActorCurve, TransformPlayerTimelineTickFunc);
+		TransformPlayerTimeline.SetLooping(false);
+		TransformPlayerTimeline.SetPlayRate(1.0f);
+		TransformPlayerTimeline.PlayFromStart();
 	}
 	
 	// get subsystem, clear mappings
@@ -134,6 +139,8 @@ void ACustomPlayerController::EndTutorialPause(UUserWidget* WidgetToRemove)
 	{
 		InputSubsystem->AddMappingContext(DefaultMappingContext, 0);
 	}
+
+	OnTutorialCompleted.Broadcast();
 }
 
 void ACustomPlayerController::OnTimeSlowTimelineTick(float Value)
@@ -141,9 +148,10 @@ void ACustomPlayerController::OnTimeSlowTimelineTick(float Value)
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), Value);
 }
 
-void ACustomPlayerController::OnLookAtActorTimelineTick(float Value)
+void ACustomPlayerController::OnTransformPlayerTimelineTick(float Value)
 {
 	SetControlRotation(FMath::Lerp(InitialCameraRotator, TargetCameraRotator, Value));
+	GetPawn()->SetActorLocation(FMath::Lerp(InitialPlayerLocation, TargetPlayerLocation, Value));
 	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, FString::SanitizeFloat(Value));
 }
 
