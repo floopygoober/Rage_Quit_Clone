@@ -14,28 +14,35 @@ APickup::APickup()
 	Root = CreateDefaultSubobject<USceneComponent>("Root");
 	SetRootComponent(Root);
 
-	PickupRadius = CreateDefaultSubobject<USphereComponent>("PickupRadius");
+	PickupRadius = CreateDefaultSubobject<USphereComponent>("Pickup Radius");
 	PickupRadius->SetupAttachment(Root);
 	PickupRadius->SetCollisionProfileName(FName("Trigger"));
 	PickupRadius->SetSphereRadius(150.0f);
+	PickupRadius->CanCharacterStepUpOn = ECB_No;
 
 	PickupMesh = CreateDefaultSubobject<UStaticMeshComponent>("Pickup Mesh");
 	PickupMesh->SetupAttachment(Root);
-	PickupMesh->SetCollisionProfileName(FName("Trigger"));
-	PickupMesh->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
 
-	RotatingMovement = CreateDefaultSubobject<URotatingMovementComponent>("RotatingMovement");
+	RotatingMovement = CreateDefaultSubobject<URotatingMovementComponent>("Rotating Movement");
 	RotatingMovement->UpdatedComponent = PickupMesh;
 	RotatingMovement->RotationRate = FRotator(0.0f, 180.0f, 0.0f);
 	RotatingMovement->bRotationInLocalSpace = false;
-
-	PickupMesh->OnComponentBeginOverlap.AddDynamic(this, &APickup::APickup::OnMeshCollision);
 }
 
 // Called when the game starts or when spawned
 void APickup::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// setup collision responses in beginplay because the constructor doesn't like them?
+	PickupMesh->SetCollisionResponseToAllChannels(ECR_Ignore);
+	PickupMesh->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	// set collision response to player
+	PickupMesh->SetCollisionResponseToChannel(ECC_GameTraceChannel2, ECR_Overlap);
+	// set object type to pickup
+	PickupMesh->SetCollisionObjectType(ECollisionChannel::ECC_GameTraceChannel8);
+	PickupMesh->CanCharacterStepUpOn = ECB_No;
+	PickupMesh->OnComponentBeginOverlap.AddDynamic(this, &APickup::OnMeshCollision);
 }
 
 // Called every frame
