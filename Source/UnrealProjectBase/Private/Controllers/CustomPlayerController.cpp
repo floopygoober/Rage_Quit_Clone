@@ -7,7 +7,6 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "InputBehavior.h"
 #include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/TimelineComponent.h"
@@ -39,14 +38,16 @@ void ACustomPlayerController::TickActor(float DeltaTime, enum ELevelTick TickTyp
 	}
 }
 
-void ACustomPlayerController::TutorialPause(UInputMappingContext* NewInputMappingContext, TSubclassOf<UUserWidget> WidgetClassToDisplay,
-                                            AActor* DesiredLookAtActor, UCurveFloat* TimeSlowCurve, UCurveFloat* LookAtActorCurve)
+UUserWidget* ACustomPlayerController::TutorialPause(UInputMappingContext* NewInputMappingContext,
+                                                    TSubclassOf<UUserWidget> WidgetClassToDisplay,
+                                                    AActor* DesiredLookAtActor, UCurveFloat* TimeSlowCurve,
+                                                    UCurveFloat* LookAtActorCurve)
 {
 	// ensure newinputmappingcontext only contains 1 inputaction
 	if(!NewInputMappingContext || NewInputMappingContext->GetMappings().Num() != 1)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("NewInputMappingContext does not have exactly 1 input action"));
-		return;
+		return nullptr;
 	}
 	
 	// use default curves if none supplied
@@ -84,7 +85,7 @@ void ACustomPlayerController::TutorialPause(UInputMappingContext* NewInputMappin
 	if (!InputSubsystem)
 	{
 		UE_LOG(LogTemp, Error, TEXT("%s() No input subsystem"), __FUNCTION__);
-		return;
+		return nullptr;
 	}
 	InputSubsystem->ClearAllMappings();
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
@@ -106,6 +107,8 @@ void ACustomPlayerController::TutorialPause(UInputMappingContext* NewInputMappin
 					this->EndTutorialPause(WidgetToRemove);
 				});
 	}
+
+	return WidgetToRemove;
 }
 
 void ACustomPlayerController::EndTutorialPause(UUserWidget* WidgetToRemove)

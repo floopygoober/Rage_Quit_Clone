@@ -22,8 +22,6 @@ APlayerCharacter::APlayerCharacter()
 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	ConstructorHelpers::FObjectFinder<UCurveFloat> CurveFinder(TEXT("/Game/Game/Data/Player/CF_DashSmashHeight.CF_DashSmashHeight"));
-	
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
 
@@ -40,7 +38,7 @@ APlayerCharacter::APlayerCharacter()
 	// tag so projectiles know not to destroy themselves on overlap
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
-	ReflectionSphere->SetCollisionObjectType(ECollisionChannel::ECC_GameTraceChannel7);
+	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
 }
 
 #pragma region CALLBACKS

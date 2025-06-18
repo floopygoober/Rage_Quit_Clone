@@ -16,11 +16,27 @@ class UNREALPROJECTBASE_API APickup : public AActor
 	GENERATED_BODY()
 
 public:
+#pragma region COMPONENTS
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	USceneComponent* Root;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UStaticMeshComponent* PickupMesh;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	USphereComponent* PickupRadius;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	URotatingMovementComponent* RotatingMovement;
+	
+#pragma endregion
+	
 	// Sets default values for this actor's properties
 	APickup();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FVector2D MinMaxLaunchForce;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<UCameraShakeBase> CameraShake;
 	
 protected:
 	// Called when the game starts or when spawned
@@ -39,6 +55,9 @@ public:
 		bool bFromSweep,
 		const FHitResult& SweepResult);
 
+	UFUNCTION(BlueprintCallable)
+	void OnMeshCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	
 	UFUNCTION(BlueprintCallable)
 	static void DropPickupsRandom(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
 	

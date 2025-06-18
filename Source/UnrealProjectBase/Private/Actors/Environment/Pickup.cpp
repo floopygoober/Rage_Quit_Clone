@@ -3,22 +3,37 @@
 
 #include "Pickup.h"
 
+#include "Components/SphereComponent.h"
 #include "Data/FunctionLibraries/GameplayFunctions.h"
-#include "Kismet/KismetMathLibrary.h"
+#include "GameFramework/RotatingMovementComponent.h"
 
 
 // Sets default values
 APickup::APickup()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	Root = CreateDefaultSubobject<USceneComponent>("Root");
+	SetRootComponent(Root);
+
+	PickupRadius = CreateDefaultSubobject<USphereComponent>("PickupRadius");
+	PickupRadius->SetupAttachment(Root);
+	PickupRadius->SetCollisionProfileName(FName("Trigger"));
+	PickupRadius->SetSphereRadius(150.0f);
+
+	PickupMesh = CreateDefaultSubobject<UStaticMeshComponent>("Pickup Mesh");
+	PickupMesh->SetupAttachment(Root);
+	PickupMesh->SetCollisionProfileName(FName("Trigger"));
+	PickupMesh->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+
+	RotatingMovement = CreateDefaultSubobject<URotatingMovementComponent>("RotatingMovement");
+	RotatingMovement->UpdatedComponent = PickupMesh;
+	RotatingMovement->RotationRate = FRotator(0.0f, 180.0f, 0.0f);
+	RotatingMovement->bRotationInLocalSpace = false;
 }
 
 // Called when the game starts or when spawned
 void APickup::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 // Called every frame
@@ -30,11 +45,13 @@ void APickup::Tick(float DeltaTime)
 void APickup::OnFirstOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (UStaticMeshComponent* Mesh = GetComponentByClass<UStaticMeshComponent>())
-	{
-		Mesh->SetSimulatePhysics(false);
-		Mesh->RecreatePhysicsState();
-	}
+	PickupMesh->SetSimulatePhysics(false);
+	PickupMesh->RecreatePhysicsState();
+}
+
+void APickup::OnMeshCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
 }
 
 void APickup::DropPickupsRandom(AActor* Dropper,

@@ -98,7 +98,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
 	float TimeSlowLengthRealtime = 0.5f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
+     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     TEnumAsByte<EDrawDebugTrace::Type> AssistDebugType = EDrawDebugTrace::None;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")

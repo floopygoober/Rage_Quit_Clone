@@ -27,10 +27,11 @@ public:
 	UCurveFloat* TutorializationCameraInterpCurve;
 	
 	UFUNCTION(BlueprintCallable, Category = "Input")
-	void TutorialPause(
+	UUserWidget* TutorialPause(
 		UInputMappingContext* NewInputMappingContext,
 		TSubclassOf<UUserWidget> WidgetClassToDisplay,
-		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr, UCurveFloat* LookAtActorCurve = nullptr);
+		AActor* DesiredLookAtActor = nullptr, UCurveFloat* TimeSlowCurve = nullptr,
+		UCurveFloat* LookAtActorCurve = nullptr);
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void EndTutorialPause(UUserWidget* WidgetToRemove);
