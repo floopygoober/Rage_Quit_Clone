@@ -37,7 +37,7 @@ public:
 	FVector2D MinMaxLaunchForce;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSubclassOf<UCameraShakeBase> CameraShake;
+	TSubclassOf<UCameraShakeBase> PickupCameraShake;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bCanPickup = false;
@@ -65,7 +65,7 @@ public:
 		const FHitResult& SweepResult);
 
 	UFUNCTION(BlueprintCallable)
-	void OnMeshCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	void OnMeshBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 	
 	UFUNCTION(BlueprintCallable)
 	static void DropPickupsRandom(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation, float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);

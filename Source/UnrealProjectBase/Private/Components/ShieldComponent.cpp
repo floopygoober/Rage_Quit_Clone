@@ -65,36 +65,79 @@ void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
 	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	SetVisibility(bIsShieldUp);
 
-	if (ShieldBreakVFX && !bIsShieldUp)
-	{
-		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-		GetWorld(),
-		ShieldBreakVFX,
-		GetComponentLocation());
-	}
-	else
-	{
-		UE_LOG(LogTemp, Log,TEXT("ShieldBreakVFX or ShieldResetVFX not set in: %s"), *GetOwner()->GetName());
-	}
-
-	if (ShieldResetSound && ShieldBreakSound)
-	{
-		FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
-			GetWorld(),
-			bIsShieldUp ? ShieldResetSound : ShieldBreakSound,
-			GetComponentTransform(),
-			true);
-
-		ShieldSound.Instance->release();
-	}
-	else
-	{
-		UE_LOG(LogTemp, Log,TEXT("ShieldBreakSound or ShieldResetSound not set in: %s"), *GetOwner()->GetName());
-	}
-
 	if (!bIsShieldUp)
 	{
+		if (ShieldBreakVFX)
+		{
+			UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+			GetWorld(),
+			ShieldBreakVFX,
+			GetComponentLocation());
+		}
+		else
+		{
+			UE_LOG(LogTemp, Log,TEXT("ShieldBreakVFX not set in: %s"), *GetOwner()->GetName());
+		}
+		
+		if (ShieldBreakSound)
+		{
+			FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
+				GetWorld(),
+				ShieldBreakSound,
+				GetComponentTransform(),
+				true);
+
+			ShieldSound.Instance->release();
+		}
+		else
+		{
+			UE_LOG(LogTemp, Log,TEXT("ShieldBreakSound not set in: %s"), *GetOwner()->GetName());
+		}
+		if (ShieldBreakCameraShake)
+		{
+			UGameplayStatics::PlayWorldCameraShake(
+				GetWorld(),
+				ShieldBreakCameraShake,
+				GetComponentLocation(),
+				0,
+				1000,
+				0);
+		}
+		else
+		{
+			UE_LOG(LogTemp, Log,TEXT("ShieldBreakCameraShake not set in: %s"), *GetOwner()->GetName());
+		}
+		
 		OnShieldBreak.Broadcast();
+	}
+	else
+	{
+		if (ShieldResetVFX)
+		{
+			UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+			GetWorld(),
+			ShieldResetVFX,
+			GetComponentLocation());
+		}
+		else
+		{
+			UE_LOG(LogTemp, Log,TEXT("ShieldResetVFX not set in: %s"), *GetOwner()->GetName());
+		}
+		
+		if (ShieldResetSound)
+		{
+			FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
+				GetWorld(),
+				ShieldResetSound,
+				GetComponentTransform(),
+				true);
+
+			ShieldSound.Instance->release();
+		}
+		else
+		{
+			UE_LOG(LogTemp, Log,TEXT("ShieldResetSound not set in: %s"), *GetOwner()->GetName());
+		}
 	}
 }
 

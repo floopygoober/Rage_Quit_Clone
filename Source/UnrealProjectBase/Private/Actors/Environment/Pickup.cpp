@@ -4,6 +4,7 @@
 #include "Pickup.h"
 
 #include "Components/SphereComponent.h"
+#include "Controllers/CustomPlayerController.h"
 #include "Data/FunctionLibraries/GameplayFunctions.h"
 #include "GameFramework/RotatingMovementComponent.h"
 
@@ -42,7 +43,7 @@ void APickup::BeginPlay()
 	// set object type to pickup
 	PickupMesh->SetCollisionObjectType(ECollisionChannel::ECC_GameTraceChannel8);
 	PickupMesh->CanCharacterStepUpOn = ECB_No;
-	PickupMesh->OnComponentBeginOverlap.AddDynamic(this, &APickup::OnMeshCollision);
+	PickupMesh->OnComponentBeginOverlap.AddDynamic(this, &APickup::OnMeshBeginOverlap);
 }
 
 // Called every frame
@@ -63,12 +64,20 @@ void APickup::OnFirstOverlap(UPrimitiveComponent* OverlappedComponent, AActor* O
 	PickupMesh->RecreatePhysicsState();
 }
 
-void APickup::OnMeshCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+void APickup::OnMeshBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (bCanPickup)
 	{
-		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(OtherActor)) Pickup(PlayerCharacter);
+		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(OtherActor))
+		{
+			Pickup(PlayerCharacter);
+
+			if (ACustomPlayerController* PC = Cast<ACustomPlayerController>(PlayerCharacter->GetController()))
+			{
+				PC->PlayerCameraManager->StartCameraShake(PickupCameraShake);
+			}
+		}
 	}
 }
 

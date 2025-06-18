@@ -43,12 +43,15 @@ public:
 	// Not currently implemented!
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UNiagaraSystem* ShieldResetVFX;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
+	TSubclassOf<UCameraShakeBase> ShieldBreakCameraShake;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UHealthComponent* Health;
 
 	UPROPERTY(BlueprintAssignable)
-	FOnDeath OnShieldBreak;
+	FOnShieldBreak OnShieldBreak;
 	
 	UFUNCTION(BlueprintCallable)
 	void SetShieldActive(const bool bIsShieldUp);
