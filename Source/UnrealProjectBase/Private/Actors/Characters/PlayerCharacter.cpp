@@ -123,7 +123,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
-			DoShockwave(Hit.Normal);
+			DoShockwave(Hit.Normal, Hit.Location);
 
 			// spawn huge decal
 			UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
@@ -172,7 +172,7 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 	
 	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, bIsEnraged);
 
-	// hit pause
+	// hit pause & vfx
 	PauseAnims();
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->TimeSlowFactor);
 	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->SuccessfulParryCameraShake);
@@ -196,6 +196,7 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 		}),
 		PlayerStats->TimeSlowLengthRealtime,
 		false);
+
 }
 
 /**
@@ -287,7 +288,7 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	// }
 }
 
-void APlayerCharacter::DoShockwave(FVector UpDirection)
+void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation)
 {
 	bDoShockwaveOnLand = false;
 	//unpause animation
@@ -305,7 +306,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
-	FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(ShockwaveParams->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
+	// FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(ShockwaveParams->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
@@ -313,7 +314,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 		SpawnParameters.Instigator = this;
 		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 			ABaseChaosImpact::StaticClass(),
-			AdjustedSpawnLoc,
+			HitLocation,
 			GetActorRotation(),
 			SpawnParameters);
 
@@ -329,7 +330,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
 			GetWorld(),
 			ShockwaveParams->ShockwaveVFX,
-			AdjustedSpawnLoc,
+			HitLocation,
 			UpDirection.ToOrientationRotator());
 	}
 
