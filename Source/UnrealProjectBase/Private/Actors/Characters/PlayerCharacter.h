@@ -18,6 +18,8 @@ class USphereComponent;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRageIndicatorFadeIn);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRageIndicatorFadeOut);
 
 UCLASS()
 class UNREALPROJECTBASE_API APlayerCharacter : public ACharacter
@@ -41,8 +43,8 @@ protected:
 	UCharacterMovementComponent* MovementComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USphereComponent* ReflectionSphere;
-	// UPROPERTY(EDitAnywhere, BlueprintReadWrite)
-	// UHealthComponent* HealthComponent;
+	UPROPERTY(EDitAnywhere, BlueprintReadWrite)
+	UHealthComponent* HealthComponent;
 	
 #pragma endregion 
 	// Called when the game starts or when spawned
@@ -59,27 +61,36 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
 	float DownwardImpactThreshold = 0;
 	UPROPERTY(BlueprintReadWrite, Category = "Rage")
-	bool IsEnraged;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Sounds")
-	UFMODEvent* HurtFMODEvent;
+	bool bIsEnraged;
+	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
+	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> AttackCameraShake;
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
+	float CurrentRage = 0;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
+	float RageFullIndicatorFrequency = 5.0f;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
+	float RageFullIndicatorLength = 0.5f;
 
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FOnRageUsed OnRageUsed;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FOnRageFilled OnRageFilled;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Health")
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FOnRageEmptied OnRageEmptied;
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	FRageIndicatorFadeIn RageIndicatorFadeIn;
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	FRageIndicatorFadeOut RageIndicatorFadeOut;
 
-protected:
-	
 private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle DashAttackTimerHandle;
+	FTimerHandle HasRageTimerHandle;
 	
 #pragma endregion
 
@@ -138,7 +149,13 @@ protected:
 	UFUNCTION(BlueprintCallable)
 	void UnpauseAnims() const;
 	UFUNCTION(BlueprintCallable)
-	void LaunchForAttack(bool bLightOrHeavy = true);	
+	void LaunchForAttack(bool bLightOrHeavy = true);
+	UFUNCTION(BlueprintCallable)
+	void AddRage(float AddedRage);
+	UFUNCTION(BlueprintCallable)
+	void CheckRageFull();
+	UFUNCTION()
+	void EnableRageJitter();
 	
 #pragma endregion
 };

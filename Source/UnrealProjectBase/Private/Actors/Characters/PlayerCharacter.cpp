@@ -23,18 +23,22 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
-	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
-
 	Camera->SetupAttachment(RootComponent);
-	Shover->SetupAttachment(Camera);
 	GetMesh()->SetupAttachment(Camera);
-
+	
+	Shover = CreateDefaultSubobject<UShover>(TEXT("Shover"));
+	Shover->SetupAttachment(Camera);
+	
 	// Set up reflection sphere
 	ReflectionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("Reflection Sphere"));
 	ReflectionSphere->SetupAttachment(Camera);
 	ReflectionSphere->SetSphereRadius(150.0f);
 	ReflectionSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	ReflectionSphere->CanCharacterStepUpOn = ECB_No;
+	
+	// setup health component
+	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
+	
 	// tag so projectiles know not to destroy themselves on overlap
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
@@ -79,7 +83,7 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 	// play sfx
 	FFMODEventInstance HurtEventInstance = UFMODBlueprintStatics::PlayEvent2D(
 		GetWorld(),
-		HurtFMODEvent,
+		PlayerStats->HurtFMODEvent,
 		true);
 	
 	HurtEventInstance.Instance->release();
@@ -122,7 +126,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			DoShockwave(Hit.Normal);
 
 			// spawn huge decal
-			UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
+			UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 			UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 				GetWorld(),
 				ShockwaveParams->ImpactDecalMaterial,
@@ -166,7 +170,7 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 	? UKismetMathLibrary::FindLookAtRotation(OtherActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
 	: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
 	
-	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, IsEnraged);
+	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, bIsEnraged);
 
 	// hit pause
 	PauseAnims();
@@ -298,7 +302,7 @@ void APlayerCharacter::DoShockwave(FVector UpDirection)
 	// track actors to ignore
 	TArray<AActor*> TrackedActorsToIgnore({this});
 	
-	UShockwaveAttack* ShockwaveParams = IsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
+	UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
 	
 	FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(ShockwaveParams->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
@@ -402,3 +406,56 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 			false);	
 	}
 }
+
+#pragma region Rage
+
+void APlayerCharacter::AddRage(float AddedRage)
+{
+	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage) || bIsEnraged) return;
+
+	CurrentRage += AddedRage;
+	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
+
+	CheckRageFull();
+}
+
+void APlayerCharacter::CheckRageFull()
+{
+	if (!FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+
+	OnRageFilled.Broadcast();
+
+	FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
+		GetWorld(),
+		PlayerStats->RageUsedFMODEvent,
+		true);
+
+	UsedRage.Instance->release();
+
+	GetWorldTimerManager().SetTimer(
+		HasRageTimerHandle,
+		this, &APlayerCharacter::EnableRageJitter,
+		RageFullIndicatorFrequency,
+		true);
+}
+
+void APlayerCharacter::EnableRageJitter()
+{
+	// FIXME: am lazy, this is listened to only by self blueprint
+	RageIndicatorFadeIn.Broadcast();
+
+	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
+
+	FTimerHandle JitterTimerHandle;
+	GetWorldTimerManager().SetTimer(
+		JitterTimerHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			// FIXME: am lazy, this is listened to only by self blueprint
+			RageIndicatorFadeOut.Broadcast();
+		}),
+		RageFullIndicatorLength,
+		false);
+}
+
+#pragma endregion

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Actors/Characters/PlayerCharacter.h"
 #include "Pickup.generated.h"
 
 class USceneComponent;
@@ -37,6 +38,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<UCameraShakeBase> CameraShake;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bCanPickup = false;
 	
 protected:
 	// Called when the game starts or when spawned
@@ -46,6 +50,11 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void Pickup(APlayerCharacter* PickerUpper);
+	UFUNCTION(BlueprintCallable)
+	void Pickup_Implementation(APlayerCharacter* PickerUpper);
+	
 	UFUNCTION()
 	void OnFirstOverlap(
 		UPrimitiveComponent* OverlappedComponent,
