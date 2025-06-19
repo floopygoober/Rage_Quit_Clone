@@ -42,7 +42,7 @@ protected:
 	UCharacterMovementComponent* MovementComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UReflectionSphere* ReflectionSphere;
-	UPROPERTY(EDitAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UHealthComponent* HealthComponent;
 	
 #pragma endregion 

@@ -2,7 +2,6 @@
 
 
 #include "UI/WidgetBlueprints/RageBar.h"
-
 #include "Actors/Characters/PlayerCharacter.h"
 #include "Components/ProgressBar.h"
 
