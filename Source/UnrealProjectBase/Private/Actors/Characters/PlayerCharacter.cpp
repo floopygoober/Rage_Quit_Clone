@@ -9,6 +9,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/DecalComponent.h"
+#include "Components/Hammer.h"
 #include "Data/Attacks/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interfaces/Reflectable.h"
@@ -354,7 +355,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	}
 }
 
-#pragma region Rage
+#pragma region RAGE
 
 void APlayerCharacter::AddRage(float AddedRage)
 {
@@ -372,13 +373,6 @@ void APlayerCharacter::CheckRageFull()
 
 	OnRageFilled.Broadcast();
 
-	FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
-		GetWorld(),
-		PlayerStats->RageUsedFMODEvent,
-		true);
-
-	UsedRage.Instance->release();
-
 	GetWorldTimerManager().SetTimer(
 		HasRageTimerHandle,
 		this, &APlayerCharacter::EnableRageJitter,
@@ -393,7 +387,6 @@ void APlayerCharacter::EnableRageJitter()
 
 	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
 
-	FTimerHandle JitterTimerHandle;
 	GetWorldTimerManager().SetTimer(
 		JitterTimerHandle,
 		FTimerDelegate::CreateLambda([this]()
@@ -403,6 +396,28 @@ void APlayerCharacter::EnableRageJitter()
 		}),
 		RageFullIndicatorLength,
 		false);
+}
+
+void APlayerCharacter::TryUseRage()
+{
+	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage))
+	{
+		bIsEnraged = true;
+		AttackSpeed = PlayerStats->AttackSpeed_Rage;
+		GetCharacterMovement()->MaxWalkSpeed *= PlayerStats->RageMoveSpeedMult;
+		HealthComponent->SetDamageReductionRate(PlayerStats->RageDamageReductionRate);
+		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
+		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
+			GetWorld(),
+			PlayerStats->RageUsedFMODEvent,
+			true);
+		UsedRage.Instance->release();
+		
+		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
+		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
+		
+		OnRageUsed.Broadcast();
+	}
 }
 
 #pragma endregion

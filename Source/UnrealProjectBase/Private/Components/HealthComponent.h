@@ -47,9 +47,18 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void ResetHealth();
 
+#pragma region SETTERS_GETTERS
+public:
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetHealth() const { return CurHealth; }
+	
+	UFUNCTION(BlueprintPure, Category = "Health")
+	float GetDamageReductionRate() const { return DamageReductionRate; }
+	
+	UFUNCTION(BlueprintCallable, Category = "Health")
+	void SetDamageReductionRate(const float Value) { DamageReductionRate = Value; }
 
+#pragma endregion
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return CurHealth <= 0.0f; }
 

@@ -20,6 +20,11 @@ AHammer::AHammer()
 	SwingVFXComponent->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	SwingVFXComponent->SetAutoActivate(false);
 
+	RageVFXComponent = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageVFX"));
+	RageVFXComponent->SetupAttachment(RootComponent);
+	RageVFXComponent->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageVFXComponent->SetAutoActivate(false);
+
 	GetSkeletalMeshComponent()->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
@@ -51,11 +56,11 @@ void AHammer::Tick(float DeltaTime)
 
 void AHammer::OnPlayerRageUsed()
 {
-	SwingVFXComponent->Activate(true);
+	RageVFXComponent->Activate(true);
 }
 
 void AHammer::OnPlayerRageEmptied()
 {
-	SwingVFXComponent->Deactivate();
+	RageVFXComponent->Deactivate();
 }
 

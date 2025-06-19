@@ -11,6 +11,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class AHammer;
 class UDecalComponent;
 class UCapsuleComponent;
 class USphereComponent;
@@ -29,23 +30,6 @@ public:
 	// Sets default values for this character's properties
 	APlayerCharacter();
 
-	
-
-protected:
-#pragma region COMPONENTS
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UCameraComponent* Camera;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UShover* Shover;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UCharacterMovementComponent* MovementComponent;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UReflectionSphere* ReflectionSphere;
-	UPROPERTY(EDitAnywhere, BlueprintReadWrite)
-	UHealthComponent* HealthComponent;
-	
-#pragma endregion 
 	// Called when the game starts or when spawned
 
 #pragma region GETTERS_SETTERS
@@ -57,31 +41,25 @@ public:
 
 #pragma region VARIABLES
 
-public:
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	UPlayerStats* PlayerStats;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Attack")
-	float AttackSpeed = 1.0f;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-0f, ClampMax=1.0f))
-	float ForwardFacingImpactThreshold = 0.8f;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
-	float DownwardImpactThreshold = 0;
-	UPROPERTY(BlueprintReadWrite, Category = "Rage")
-	bool bIsEnraged;
-	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
-	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
-	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
-	TSubclassOf<UCameraShakeBase> AttackCameraShake;
-	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
-	float CurrentRage = 0;
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
-	float RageFullIndicatorFrequency = 5.0f;
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
-	float RageFullIndicatorLength = 0.5f;
+#pragma region COMPONENTS
+protected:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UCameraComponent* Camera;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UShover* Shover;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UCharacterMovementComponent* MovementComponent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UReflectionSphere* ReflectionSphere;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UHealthComponent* HealthComponent;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	AHammer* Hammer;
+#pragma endregion 
+
+#pragma region DELEGATES
+public:
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FOnRageUsed OnRageUsed;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
@@ -92,11 +70,40 @@ public:
 	FRageIndicatorFadeIn RageIndicatorFadeIn;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
-
+#pragma endregion
+	
+public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPlayerStats* PlayerStats;
+	UPROPERTY(BlueprintReadWrite, Category= "Attack")
+	float AttackSpeed = 1.0f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=-0f, ClampMax=1.0f))
+	float ForwardFacingImpactThreshold = 0.8f;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
+	float DownwardImpactThreshold = 0;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
+	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
+	TSubclassOf<UCameraShakeBase> AttackCameraShake;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
+	float CurrentRage = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
+	float CurrentRageTime = 0;
+	UPROPERTY(BlueprintReadWrite, Category = "Rage")
+	bool bIsEnraged;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
+	float RageFullIndicatorFrequency = 5.0f;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
+	float RageFullIndicatorLength = 0.5f;
+	
 private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle DashAttackTimerHandle;
 	FTimerHandle HasRageTimerHandle;
+	FTimerHandle JitterTimerHandle;
 
 #pragma endregion
 
@@ -134,20 +141,23 @@ protected:
 	UFUNCTION()
 	void OnReflectionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult & SweepResult);
 
-
 	virtual void Landed(const FHitResult& Hit) override;
 
 #pragma endregion
 
 #pragma region FUNCTIONS
-	UFUNCTION(BlueprintCallable)
-	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
-	UFUNCTION(BlueprintCallable)
-	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION()
 	void DashSmashLerpToLocation();
 	UFUNCTION()
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation);
+	UFUNCTION()
+	void EnableRageJitter();
+	
+public:
+	UFUNCTION(BlueprintCallable)
+	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
+	UFUNCTION(BlueprintCallable)
+	void DoDashSmash(FVector TargetedActorLocation);
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)
@@ -156,8 +166,8 @@ protected:
 	void AddRage(float AddedRage);
 	UFUNCTION(BlueprintCallable)
 	void CheckRageFull();
-	UFUNCTION()
-	void EnableRageJitter();
+	UFUNCTION(BlueprintCallable)
+	void TryUseRage();
 	
 #pragma endregion
 };
