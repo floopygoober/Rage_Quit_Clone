@@ -1,0 +1,60 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "PlayerHUD.generated.h"
+
+/**
+ * the player HUD class will bring together all the other components for the hud
+ * with the master hud class being done here in C++ I can pass one player reference in
+ * on HUD initialization and then on to the attacked widget components, which will significantly
+ * cut out the "Get player character / cast" calls that ive been using in blueprints so far. 
+ */
+UCLASS(Abstract)
+class UPlayerHUD : public UUserWidget
+{
+	GENERATED_BODY()
+
+private:
+	// health bar widget of type Healthbar
+	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	class UHealthBar* Healthbar;
+
+	/*
+	 * TODO: ADD CORRESPONDING WIDGET COMPONENT CLASSES FOR MAIN HUD CLASS TO PASS PLAYER* INTO
+	 * 
+	 */
+	
+	// ````````````````these classes don't exist yet but will shortly``````````````````` \\
+
+	// the rage bar will also have the banner warning sign for when rage is ready telling you to press R
+	// UPROPERTY(EditAnywhere, meta = (BindWidget))
+	// class URageBar* RageBar;
+
+	// Crosshair widget will have the circular radial slider tied to charge% and within it the crosshair
+	// with kill indicator
+	// UPROPERTY(EditAnywhere, meta = (BindWidget))
+	// class UCrosshair* Crosshair;
+
+	// the 3 ability icons who are children of type UAbilityCooldownWidget
+	// UPROPERTY(EditAnywhere, meta = (BindWidget))
+	// class UAbilityCooldownWidget* DashWidget;
+	//
+	// UPROPERTY(EditAnywhere, meta = (BindWidget))
+	// class UAbilityCooldownWidget* HeavyAttackWidget;
+	//
+	// UPROPERTY(EditAnywhere, meta = (BindWidget))
+	// class UAbilityCooldownWidget* ParryWidget;
+
+
+	// we also need to store a ptr to the firstperson character (the owner of this hud)
+	// so that we can access the player character's components
+	// this lets uss pass refs into the widget vars so they can set their cooldowns.
+	// 
+	// APlayerCharacter* PlayerCharacter;
+
+	// im now realizing this will take more than the time I have available today so im going to
+	// do the you're fired screenflash for now then come back to making each component. 
+};

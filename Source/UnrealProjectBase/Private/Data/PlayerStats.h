@@ -74,8 +74,8 @@ public:
     float MaxRage = 100.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
-    UCurveFloat* RageDecreaseCurve = nullptr;
-
+	float RageTime = 20.0f;
+	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
     float RageDamageReductionRate = 0.8f;
 	
