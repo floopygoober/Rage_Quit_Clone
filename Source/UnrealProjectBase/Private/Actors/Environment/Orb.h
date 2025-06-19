@@ -26,8 +26,8 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	UFUNCTION(BlueprintCallable)
-	static void DropOrbs(AActor* Dropper, int DropCount, TSubclassOf<APickup> Pickup, FVector SpawnLocation,
-	                     float MinLaunchForce = 50.0f, float MaxLaunchForce = 150.0f);
+	static void DropOrbs(AActor* Dropper, int DropCount, TSubclassOf<AOrb> Orb, FVector SpawnLocation,
+	                     float MinLaunchVel = 700.0f, float MaxLaunchVel = 1000.0f, float LaunchConeHalfAngleRad = 1.0f);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float TotalTravelTime = 1.5f;
@@ -35,7 +35,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float RotationalVelocity = 100.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float LaunchLife = 1.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float Deceleration = 4.0f;
+	
 private:
 	float CurrentLerpRate = 0.0f;
 	APlayerCharacter* Player = nullptr;
+	FVector LaunchVector;
 };

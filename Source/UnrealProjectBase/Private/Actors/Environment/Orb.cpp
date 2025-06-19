@@ -25,14 +25,21 @@ void AOrb::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	if (!Player) return;
 
-	if (GetGameTimeSinceCreation() <= 1.0f) return;
-	
+	GEngine->AddOnScreenDebugMessage(2, 5.0f, FColor::White, GetActorLocation().ToString());
+
+	if (GetGameTimeSinceCreation() <= LaunchLife)
+	{
+		AddActorWorldOffset(LaunchVector * DeltaTime);
+		LaunchVector *= 1 - Deceleration * DeltaTime;
+		return;
+	}
+
+	PickupMesh->SetEnableGravity(false);
 	CurrentLerpRate += DeltaTime / TotalTravelTime;
 
 	const FVector Location = GetActorLocation();
 	const FVector PlayerLocation = Player->GetActorLocation();
-
-
+	
 	SetActorLocation(FMath::Lerp(Location, PlayerLocation, CurrentLerpRate));
 	
 	if (FVector::DistSquared(Location, PlayerLocation) <= 1000) 
@@ -40,13 +47,14 @@ void AOrb::Tick(float DeltaTime)
 }
 
 void AOrb::DropOrbs(AActor* Dropper,
-	int DropCount,
-	TSubclassOf<APickup> Pickup,
-	FVector SpawnLocation,
-	float MinLaunchForce,
-	float MaxLaunchForce)
+                    int DropCount,
+                    TSubclassOf<AOrb> Orb,
+                    FVector SpawnLocation,
+                    float MinLaunchVel,
+                    float MaxLaunchVel,
+                    float LaunchConeHalfAngleRad)
 {
-	if (!Dropper || !Pickup) return;
+	if (!Dropper || !Orb) return;
 	
 	UWorld* World = Dropper->GetWorld();
 	
@@ -59,19 +67,16 @@ void AOrb::DropOrbs(AActor* Dropper,
 	for (int i = 0; i < DropCount; i++)
 	{
 		AOrb* NewOrb = World->SpawnActor<AOrb>(
-			Pickup,
+			Orb,
 			SpawnLocation,
 			FRotator::ZeroRotator,
 			SpawnParameters);
 
-		// add force to orb
-		FVector RandomConeVector = FMath::VRandCone(FVector::UpVector, 0.8f);
-		const float Force = FMath::RandRange(MinLaunchForce, MaxLaunchForce);
-		UStaticMeshComponent* NewOrbMesh = NewOrb->PickupMesh;
-		NewOrbMesh->AddImpulse(RandomConeVector * Force,
-			NAME_None,
-			true);
-
+		// set initial launch vector
+		FVector RandomConeVector = FMath::VRandCone(FVector::UpVector, LaunchConeHalfAngleRad);
+		const float InitLaunchVelocity = FMath::RandRange(MinLaunchVel, MaxLaunchVel);
+		NewOrb->LaunchVector = RandomConeVector * InitLaunchVelocity;
+		
 		// add random torque to orb
 		const FVector RandomVector = FMath::VRand() * NewOrb->RotationalVelocity;
 		NewOrb->RotatingMovement->RotationRate = RandomVector.Rotation();
