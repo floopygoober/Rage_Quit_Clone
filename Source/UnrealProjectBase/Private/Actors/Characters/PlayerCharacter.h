@@ -37,7 +37,7 @@ public:
 public:
 	UFUNCTION(BlueprintCallable)
 	UCameraComponent* GetCameraComponent();
-#pragma endregion 
+#pragma endregion
 
 #pragma region VARIABLES
 
@@ -56,7 +56,7 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
-#pragma endregion 
+#pragma endregion
 
 #pragma region DELEGATES
 public:
@@ -71,7 +71,7 @@ public:
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
 #pragma endregion
-	
+
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UPlayerStats* PlayerStats;
@@ -81,13 +81,13 @@ public:
 	float ForwardFacingImpactThreshold = 0.8f;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
 	float DownwardImpactThreshold = 0;
-	
+
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
-	
+
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> AttackCameraShake;
-	
+
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
 	float CurrentRage = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
@@ -98,7 +98,7 @@ public:
 	float RageFullIndicatorFrequency = 5.0f;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
 	float RageFullIndicatorLength = 0.5f;
-	
+
 private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle DashAttackTimerHandle;
@@ -113,7 +113,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-	
+
 	UFUNCTION()
 	void OnOverlapBegin(UPrimitiveComponent* OverlappedComp,
 		AActor* OtherActor,
@@ -127,7 +127,7 @@ protected:
 		AActor* OtherActor,
 		UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex);
-	
+
 	UFUNCTION()
 	void OnTakeDamage(
 		AActor* DamagedActor,
@@ -135,7 +135,7 @@ protected:
 		const UDamageType* DamageType,
 		AController* InstigatedBy,
 		AActor* DamageCauser);
-	
+
 	UFUNCTION()
 	void OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
 	UFUNCTION()
@@ -152,7 +152,7 @@ protected:
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation);
 	UFUNCTION()
 	void EnableRageJitter();
-	
+
 public:
 	UFUNCTION(BlueprintCallable)
 	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
@@ -168,6 +168,6 @@ public:
 	void CheckRageFull();
 	UFUNCTION(BlueprintCallable)
 	void TryUseRage();
-	
+
 #pragma endregion
 };
