@@ -39,16 +39,6 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	UUniformVector* UniformVector;
 
-	UPROPERTY(VisibleAnywhere)
-	TArray<TEnumAsByte<EObjectTypeQuery>> CollisionProfilesToHit = {
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_WorldDynamic),
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_PhysicsBody),
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn),
-		// "Enemy" custom collision channel
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_GameTraceChannel4),
-		// "Coworker" custom collision channel
-		UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_GameTraceChannel9),
-	};
 
 	UFUNCTION()
 	TArray<AActor*> ImpactGetOverlappingActors();
@@ -57,6 +47,16 @@ private:
 	
 public:
 	ABaseChaosImpact();
+	
+	inline static TArray<TEnumAsByte<EObjectTypeQuery>> CollisionProfilesToHit = {
+		UEngineTypes::ConvertToObjectType(ECC_WorldDynamic),
+		UEngineTypes::ConvertToObjectType(ECC_PhysicsBody),
+		UEngineTypes::ConvertToObjectType(ECC_Pawn),
+		// "Enemy" custom collision channel
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4),
+		// "Coworker" custom collision channel
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel9),
+	};
 	
 	// Sets default values for this actor's properties
 	UFUNCTION(BlueprintCallable)
@@ -83,7 +83,7 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UImpactData* ImpactData;
-	
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

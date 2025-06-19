@@ -101,7 +101,6 @@ public:
 
 private:
 	bool bDoShockwaveOnLand = false;
-	FTimerHandle DashAttackTimerHandle;
 	FTimerHandle HasRageTimerHandle;
 	FTimerHandle JitterTimerHandle;
 

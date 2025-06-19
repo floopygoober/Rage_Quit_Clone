@@ -7,6 +7,8 @@
 #include "Field/FieldSystemComponent.h"
 #include "Shover.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnShoverFirstHit);
+
 class UImpactData;
 class UBoxComponent;
 
@@ -32,5 +34,16 @@ public:
 	                           FActorComponentTickFunction* ThisTickFunction) override;
 
 	UFUNCTION(BlueprintCallable)
-	void EnableShover();
+	void StartShover();
+	UFUNCTION()
+	void DoShover();
+	UFUNCTION(BlueprintCallable)
+	void EndShover();
+
+	UPROPERTY(BlueprintAssignable)
+	FOnShoverFirstHit OnShoverFirstHit;
+
+private:
+	TArray<AActor*> TrackedHitActors;
+	FTimerHandle ShoverTimerHandle;
 };
