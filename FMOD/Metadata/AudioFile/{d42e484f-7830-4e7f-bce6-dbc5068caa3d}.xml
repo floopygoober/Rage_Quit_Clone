@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{d42e484f-7830-4e7f-bce6-dbc5068caa3d}">
 		<property name="assetPath">
-			<value>SFX/Impacts/HammerImpacts/RQ_Hammer_Impact_Metal_04 (1).wav</value>
+			<value>SFX/Impacts/HammerImpacts/Metal/RQ_Hammer_Impact_Metal_04 (1).wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>

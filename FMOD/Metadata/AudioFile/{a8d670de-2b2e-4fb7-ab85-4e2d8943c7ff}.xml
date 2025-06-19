@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{a8d670de-2b2e-4fb7-ab85-4e2d8943c7ff}">
 		<property name="assetPath">
-			<value>SFX/Impacts/HammerImpacts/RQ_Hammer_Impact_Drywall_01.wav</value>
+			<value>SFX/Impacts/HammerImpacts/Drywall/RQ_Hammer_Impact_Drywall_01.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
