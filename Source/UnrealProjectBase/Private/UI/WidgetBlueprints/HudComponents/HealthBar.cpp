@@ -1,7 +1,7 @@
  // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/WidgetBlueprints/HealthBar.h"
+#include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 #include "Actors/Characters/PlayerCharacter.h"
 #include "Components/ProgressBar.h"
 
@@ -22,7 +22,7 @@
 
 void UHealthBar::OnHealthChanged(float NewHealth)
 {
- 	if (HealthBar && HealthComp)
+ 	if (HealthBar && HealthComp && MaxPlayerHealth != 0)
  	{
  		HealthBar->SetPercent(NewHealth / MaxPlayerHealth);
  	}
