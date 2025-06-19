@@ -72,4 +72,6 @@ private:
 
 	TObjectPtr<UWorld> World;
 	TObjectPtr<AWorldSettings> WorldSettings;
+
+	UEnhancedInputComponent* EnhancedInputComponent;
 };

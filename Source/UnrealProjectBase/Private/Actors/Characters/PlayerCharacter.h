@@ -3,11 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "FMODEvent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/HealthComponent.h"
+#include "Components/ReflectionSphere.h"
 #include "Components/Shover.h"
-#include "Components/SphereComponent.h"
 #include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
@@ -42,12 +41,19 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UCharacterMovementComponent* MovementComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USphereComponent* ReflectionSphere;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UReflectionSphere* ReflectionSphere;
+	UPROPERTY(EDitAnywhere, BlueprintReadWrite)
 	UHealthComponent* HealthComponent;
 	
 #pragma endregion 
 	// Called when the game starts or when spawned
+
+#pragma region GETTERS_SETTERS
+
+public:
+	UFUNCTION(BlueprintCallable)
+	UCameraComponent* GetCameraComponent();
+#pragma endregion 
 
 #pragma region VARIABLES
 
@@ -86,10 +92,6 @@ public:
 	FRageIndicatorFadeIn RageIndicatorFadeIn;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
-
-	//public getter for the health component so it can be used in the health bar hud component.
-	UFUNCTION()
-	UHealthComponent* GetHealthComponent() const { return HealthComponent; }
 
 private:
 	bool bDoShockwaveOnLand = false;
@@ -148,10 +150,6 @@ protected:
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation);
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
-	UFUNCTION(BlueprintCallable)
-	void PauseAnims() const;
-	UFUNCTION(BlueprintCallable)
-	void UnpauseAnims() const;
 	UFUNCTION(BlueprintCallable)
 	void LaunchForAttack(bool bLightOrHeavy = true);
 	UFUNCTION(BlueprintCallable)
