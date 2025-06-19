@@ -130,20 +130,19 @@ void ACustomPlayerController::EndTutorialPause(UUserWidget* WidgetToRemove)
 
 	// clear input mappings, set default input mapping
 	UEnhancedInputLocalPlayerSubsystem* InputSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-	if (!InputSubsystem)
+	if (InputSubsystem)
+	{
+		InputSubsystem->ClearAllMappings();
+		if (DefaultMappingContext)
+	        {
+		        InputSubsystem->AddMappingContext(DefaultMappingContext, 0);
+			OnTutorialCompleted.Broadcast();
+	        }
+	}
+	else
 	{
 		UE_LOG(LogTemp, Error, TEXT("%s() No input subsystem"), __FUNCTION__);
-		return;
 	}
-	InputSubsystem->ClearAllMappings();
-
-	// set default mapping context
-	if (DefaultMappingContext)
-	{
-		InputSubsystem->AddMappingContext(DefaultMappingContext, 0);
-	}
-
-	OnTutorialCompleted.Broadcast();
 }
 
 void ACustomPlayerController::OnTimeSlowTimelineTick(float Value)
