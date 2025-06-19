@@ -25,8 +25,6 @@ void AOrb::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	if (!Player) return;
 
-	GEngine->AddOnScreenDebugMessage(2, 5.0f, FColor::White, GetActorLocation().ToString());
-
 	if (GetGameTimeSinceCreation() <= LaunchLife)
 	{
 		AddActorWorldOffset(LaunchVector * DeltaTime);
