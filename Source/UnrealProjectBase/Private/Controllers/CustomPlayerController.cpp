@@ -17,6 +17,7 @@ void ACustomPlayerController::BeginPlay()
 	Super::BeginPlay();
 	World = GetWorld();
 	WorldSettings = World->GetWorldSettings();
+	EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
 }
 
 void ACustomPlayerController::TickActor(float DeltaTime, enum ELevelTick TickType, FActorTickFunction& ThisTickFunction)
@@ -93,7 +94,6 @@ UUserWidget* ACustomPlayerController::TutorialPause(UInputMappingContext* NewInp
 		return nullptr;
 	}
 	InputSubsystem->ClearAllMappings();
-	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
 
 	// create tutorial widget and add to viewport
 	UUserWidget* WidgetToRemove = CreateWidget<UUserWidget>(this, WidgetClassToDisplay);
@@ -133,11 +133,12 @@ void ACustomPlayerController::EndTutorialPause(UUserWidget* WidgetToRemove)
 	if (InputSubsystem)
 	{
 		InputSubsystem->ClearAllMappings();
+		EnhancedInputComponent->ClearActionBindings();
 		if (DefaultMappingContext)
-	        {
-		        InputSubsystem->AddMappingContext(DefaultMappingContext, 0);
+        {
+	        InputSubsystem->AddMappingContext(DefaultMappingContext, 0);
 			OnTutorialCompleted.Broadcast();
-	        }
+        }
 	}
 	else
 	{
