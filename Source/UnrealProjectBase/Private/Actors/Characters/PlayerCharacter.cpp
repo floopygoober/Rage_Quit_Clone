@@ -255,7 +255,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	// set collision response of capsule to block world dynamic
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
-	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
+	Shover->EndShover();
 
 	// track actors to ignore
 	TArray<AActor*> TrackedActorsToIgnore({this});
@@ -343,15 +343,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 	
 		LaunchCharacter(LaunchVelocity, false, true);
 
-
-		GetWorldTimerManager().SetTimer(
-			DashAttackTimerHandle,
-			FTimerDelegate::CreateLambda([this](){
-				Shover->EnableShover();
-			}),
-			0.1,
-			true,
-			false);	
+		Shover->StartShover();
 	}
 }
 
@@ -441,7 +433,7 @@ void APlayerCharacter::EndRage()
 
 void APlayerCharacter::KillPlayer()
 {
-	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
+	Shover->EndShover();
 }
 
 #pragma endregion

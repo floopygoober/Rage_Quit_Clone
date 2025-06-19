@@ -4,6 +4,7 @@
 #include "Shover.h"
 
 #include "Actors/BaseChaosImpact.h"
+#include "Kismet/GameplayStatics.h"
 
 
 // Sets default values for this component's properties
@@ -34,21 +35,66 @@ void UShover::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponen
 	// ...
 }
 
-void UShover::EnableShover()
+void UShover::StartShover()
+{
+	if (const AActor* Owner = GetOwner())
+	{
+		FTimerManagerTimerParameters TimerParameters(true, true, 0.0f);
+		
+		Owner->GetWorldTimerManager().SetTimer(
+			ShoverTimerHandle,
+			FTimerDelegate::CreateLambda([this](){
+				DoShover();
+			}),
+			0.05f,
+			TimerParameters);
+	}
+}
+
+void UShover::DoShover()
 {
 	AActor* Owner = GetOwner();
 	if (!Owner) return;
 	
-	FActorSpawnParameters SpawnParameters;
-	SpawnParameters.Instigator = Cast<APawn>(Owner);
-	
-	TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
-		ABaseChaosImpact::StaticClass(),
+	TArray<AActor*> HitActors;
+	bool DidHit = UKismetSystemLibrary::SphereOverlapActors(
+		GetWorld(),
 		GetComponentLocation(),
-		GetComponentRotation(),
-		SpawnParameters);
+		ImpactData->Radius,
+		ABaseChaosImpact::CollisionProfilesToHit,
+		nullptr,
+		{},
+		HitActors);
+	
+	if (DidHit)
+	{
+		for (int i = 0; i < HitActors.Num(); ++i)
+		{
+			if (!TrackedHitActors.Contains(HitActors[i]))
+			{
+				OnShoverFirstHit.Broadcast();
+				TrackedHitActors.Add(HitActors[i]);
+			}
+		}
+		
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.Instigator = Cast<APawn>(Owner);
 
-	NewChaosImpact->Initialize(ImpactData, {});
-	NewChaosImpact->DoAllActions();
+		
+		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+			ABaseChaosImpact::StaticClass(),
+			GetComponentLocation(),
+			GetComponentRotation(),
+			SpawnParameters);
+
+		NewChaosImpact->Initialize(ImpactData, {});
+		NewChaosImpact->DoAllActions();
+	}
 }
+
+void UShover::EndShover()
+{
+	if (AActor* Owner = GetOwner()) Owner->GetWorldTimerManager().ClearTimer(ShoverTimerHandle);
+}
+
 
