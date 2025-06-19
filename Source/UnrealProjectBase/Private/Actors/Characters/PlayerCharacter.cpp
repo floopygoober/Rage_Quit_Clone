@@ -427,7 +427,7 @@ void APlayerCharacter::EndRage()
 	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
 	HealthComponent->SetDamageReductionRate(0.0f);
 
-	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
 
 	FFMODEventInstance RageEmptied = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
