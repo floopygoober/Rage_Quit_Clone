@@ -27,7 +27,7 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta=(ClampMin = "0.0", ClampMax = "1.0"))
 	float DamageReductionRate = 0.0f;
-	
+
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
@@ -37,22 +37,31 @@ protected:
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction *ThisTickFunction) override;
-	
+
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void Heal(float HealAmount);
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void Kill();
-	
+
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void ResetHealth();
 
+#pragma region SETTERS_GETTERS
+public:
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetHealth() const { return CurHealth; }
-	
+
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetMaxHealth() const { return MaxHealth; }
 
+	UFUNCTION(BlueprintPure, Category = "Health")
+	float GetDamageReductionRate() const { return DamageReductionRate; }
+
+	UFUNCTION(BlueprintCallable, Category = "Health")
+	void SetDamageReductionRate(const float Value) { DamageReductionRate = Value; }
+
+#pragma endregion
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return CurHealth <= 0.0f; }
 
@@ -62,7 +71,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,
 												AController *InstigatedBy, AActor *DamageCauser);
-	
+
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
 	UPROPERTY(BlueprintAssignable, Category = "Health")

@@ -6,7 +6,6 @@
 #include "Components/SphereComponent.h"
 #include "ReflectionSphere.generated.h"
 
-
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class UNREALPROJECTBASE_API UReflectionSphere : public USphereComponent
 {

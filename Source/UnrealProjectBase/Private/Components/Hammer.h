@@ -28,6 +28,8 @@ public:
 #pragma region CCOMPONENTS
 	UPROPERTY(EditAnywhere, BlueprintReadWrite);
 	UNiagaraComponent* SwingVFXComponent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite);
+	UNiagaraComponent* RageVFXComponent;
 
 #pragma endregion
 
