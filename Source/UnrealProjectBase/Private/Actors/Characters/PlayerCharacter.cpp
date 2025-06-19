@@ -30,7 +30,7 @@ APlayerCharacter::APlayerCharacter()
 	Shover->SetupAttachment(Camera);
 	
 	// Set up reflection sphere
-	ReflectionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("Reflection Sphere"));
+	ReflectionSphere = CreateDefaultSubobject<UReflectionSphere>(TEXT("Reflection Sphere"));
 	ReflectionSphere->SetupAttachment(Camera);
 	ReflectionSphere->SetSphereRadius(150.0f);
 	ReflectionSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -43,6 +43,11 @@ APlayerCharacter::APlayerCharacter()
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
+}
+
+UCameraComponent* APlayerCharacter::GetCameraComponent()
+{
+	return Camera;
 }
 
 #pragma region CALLBACKS
@@ -147,56 +152,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (!OtherActor->GetClass()->ImplementsInterface(UReflectable::StaticClass())) return;
-
-	// setup for sphere trace
-	bool DidHit = false;
-	FHitResult HitResult;
-	FCollisionShape TraceCollisionSphere = FCollisionShape::MakeSphere(PlayerStats->ReflectionTraceRadius);
-	FCollisionQueryParams QueryParams;
-	QueryParams.bTraceComplex = true;
-	QueryParams.AddIgnoredActor(this);
-	
-	DidHit = GetWorld()->SweepSingleByChannel(
-		HitResult,
-		Camera->GetComponentLocation(),
-		Camera->GetForwardVector() * 10000 + Camera->GetComponentLocation(),
-		FQuat::Identity,
-		ECollisionChannel::ECC_GameTraceChannel7,
-		TraceCollisionSphere
-		);
-
-	FRotator ReflectRotation = DidHit
-	? UKismetMathLibrary::FindLookAtRotation(OtherActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
-	: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
-	
-	IReflectable::Execute_Reflect(OtherActor, ReflectRotation, bIsEnraged);
-
-	// hit pause & vfx
-	PauseAnims();
-	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->TimeSlowFactor);
-	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->SuccessfulParryCameraShake);
-	
-	FTimerHandle FreezeFrameTimerHandle;
-	GetWorldTimerManager().SetTimer(
-		FreezeFrameTimerHandle,
-		FTimerDelegate::CreateLambda([this]()
-		{
-			UnpauseAnims();
-		}),
-		PlayerStats->ReflectionFreezeFrameDuration,
-		false);
-
-	FTimerHandle SlowmoTimerHandle;
-	GetWorldTimerManager().SetTimer(
-		SlowmoTimerHandle,
-		FTimerDelegate::CreateLambda([this]()
-		{
-			UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
-		}),
-		PlayerStats->TimeSlowLengthRealtime,
-		false);
-
+	ReflectionSphere->TryReflectActor(OtherActor);
 }
 
 /**
@@ -292,7 +248,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 {
 	bDoShockwaveOnLand = false;
 	//unpause animation
-	UnpauseAnims();
+	GetMesh()->bPauseAnims = false;
 	// reset friction to default
 	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	// set collision response of capsule to block world dynamic
@@ -349,17 +305,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 void APlayerCharacter::QueueShockwave()
 {
 	bDoShockwaveOnLand = true; // check if player is grounded
-	PauseAnims();
-}
-
-void APlayerCharacter::PauseAnims() const
-{
 	GetMesh()->bPauseAnims = true;
-}
-
-void APlayerCharacter::UnpauseAnims() const
-{
-	GetMesh()->bPauseAnims = false;
 }
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
