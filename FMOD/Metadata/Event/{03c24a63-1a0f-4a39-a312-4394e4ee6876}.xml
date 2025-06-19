@@ -96,6 +96,9 @@
 		<property name="length">
 			<value>1.0096875000000001</value>
 		</property>
+		<property name="maxVoices">
+			<value>3</value>
+		</property>
 		<relationship name="sounds">
 			<destination>{e61eebe7-eee2-4752-a669-67d7040c4f5d}</destination>
 			<destination>{1e32e570-1aab-48e1-ba96-d0f6be5079ab}</destination>
