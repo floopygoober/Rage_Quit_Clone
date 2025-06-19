@@ -347,7 +347,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		GetWorldTimerManager().SetTimer(
 			DashAttackTimerHandle,
 			FTimerDelegate::CreateLambda([this](){
-				if (Shover && Shover->GetOwner()) Shover->EnableShover();
+				Shover->EnableShover();
 			}),
 			0.1,
 			true,
@@ -437,6 +437,11 @@ void APlayerCharacter::EndRage()
 
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
+}
+
+void APlayerCharacter::KillPlayer()
+{
+	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
 }
 
 #pragma endregion
