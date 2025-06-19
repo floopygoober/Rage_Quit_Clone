@@ -34,5 +34,6 @@ protected:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Cooldown")
 	void ShowAbilityCooldown();
 	virtual void ShowAbilityCooldown_Implementation(){};
+	//sometimes i need the {} to compile and earlier i didnt and i have no idea why
 #pragma endregion
 };
