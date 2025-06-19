@@ -347,7 +347,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		GetWorldTimerManager().SetTimer(
 			DashAttackTimerHandle,
 			FTimerDelegate::CreateLambda([this](){
-				Shover->EnableShover();
+				if (Shover && Shover->GetOwner()) Shover->EnableShover();
 			}),
 			0.1,
 			true,
@@ -418,6 +418,25 @@ void APlayerCharacter::TryUseRage()
 		
 		OnRageUsed.Broadcast();
 	}
+}
+
+void APlayerCharacter::EndRage()
+{
+	bIsEnraged = false;
+	AttackSpeed = PlayerStats->AttackSpeed;
+	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
+	HealthComponent->SetDamageReductionRate(0.0f);
+
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
+
+	FFMODEventInstance RageEmptied = UFMODBlueprintStatics::PlayEvent2D(
+			GetWorld(),
+			PlayerStats->RageEmptiedFMODEvent,
+			true);
+	RageEmptied.Instance->release();
+
+	RageIndicatorFadeOut.Broadcast();
+	OnRageEmptied.Broadcast();
 }
 
 #pragma endregion

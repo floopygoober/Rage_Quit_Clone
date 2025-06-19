@@ -168,6 +168,8 @@ public:
 	void CheckRageFull();
 	UFUNCTION(BlueprintCallable)
 	void TryUseRage();
+	UFUNCTION(BlueprintCallable)
+	void EndRage();
 
 #pragma endregion
 };
