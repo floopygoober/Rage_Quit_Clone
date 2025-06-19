@@ -141,7 +141,7 @@ protected:
 	UFUNCTION()
 	void DashSmashLerpToLocation();
 	UFUNCTION()
-	void DoShockwave(FVector UpDirection);
+	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation);
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)
