@@ -43,7 +43,7 @@ protected:
 	UCharacterMovementComponent* MovementComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USphereComponent* ReflectionSphere;
-	UPROPERTY(EDitAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UHealthComponent* HealthComponent;
 	
 #pragma endregion 
@@ -86,6 +86,10 @@ public:
 	FRageIndicatorFadeIn RageIndicatorFadeIn;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
+
+	//public getter for the health component so it can be used in the health bar hud component.
+	UFUNCTION()
+	UHealthComponent* GetHealthComponent() const { return HealthComponent; }
 
 private:
 	bool bDoShockwaveOnLand = false;

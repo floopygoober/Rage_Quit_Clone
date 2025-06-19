@@ -4,35 +4,39 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "Healthbar.generated.h"
+#include "Components/ProgressBar.h"
+#include "Components/Image.h"
+#include "Components/HealthComponent.h"
+#include "HealthBar.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class UHealthbar : public UUserWidget
+class UHealthBar : public UUserWidget
 {
 	GENERATED_BODY()
 
-protected:
+public:
+
 	//this needs to match the health components delegate signature to work
 	UFUNCTION()
-	void OnHealthChanged(float CurrentHealth, float MaxHealth);
+	void OnHealthChanged(float NewHealth);
 
-	//point to the health component in the player. 
 	UPROPERTY()
-	class UHealthComponent* HealthComponent;
-	
-public:
-	//	Update the slider with the current health / max health to return a 0-1 value
-	void SetHealth(float CurrentHealth, float MaxHealth);
+	UHealthComponent* HealthComp;	
 
 	// using BindWidget means that we will have to bind a progress bar with the same name for the blueprint to compile. 
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	class UProgressBar* HealthBar;
+	UProgressBar* HealthBar;
 
 	// A slot to Insert an image tied that will be displayed beside the health bar.
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	class UImage* HealthImage;
-	
+	UImage* HealthImage;
+
+	UPROPERTY()
+	float MaxPlayerHealth;
+
+	// Gets the health component from the player correct ussage in the player.cpp after creating the hud
+	void InitWithHealthComp(UHealthComponent* InHealthComponent);
 };

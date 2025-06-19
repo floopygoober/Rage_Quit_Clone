@@ -49,6 +49,9 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetHealth() const { return CurHealth; }
+	
+	UFUNCTION(BlueprintPure, Category = "Health")
+	float GetMaxHealth() const { return MaxHealth; }
 
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return CurHealth <= 0.0f; }

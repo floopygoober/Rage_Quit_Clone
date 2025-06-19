@@ -20,7 +20,7 @@ class UPlayerHUD : public UUserWidget
 private:
 	// health bar widget of type Healthbar
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	class UHealthbar* Healthbar;
+	class UHealthBar* Healthbar;
 
 	/*
 	 * TODO: ADD CORRESPONDING WIDGET COMPONENT CLASSES FOR MAIN HUD CLASS TO PASS PLAYER* INTO
