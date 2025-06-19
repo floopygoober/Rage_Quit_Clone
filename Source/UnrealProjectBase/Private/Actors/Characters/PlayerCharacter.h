@@ -168,6 +168,10 @@ public:
 	void CheckRageFull();
 	UFUNCTION(BlueprintCallable)
 	void TryUseRage();
+	UFUNCTION(BlueprintCallable)
+	void EndRage();
+	UFUNCTION(BlueprintCallable)
+	void KillPlayer();
 
 #pragma endregion
 };

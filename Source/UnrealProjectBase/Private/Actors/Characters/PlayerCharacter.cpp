@@ -420,4 +420,28 @@ void APlayerCharacter::TryUseRage()
 	}
 }
 
+void APlayerCharacter::EndRage()
+{
+	bIsEnraged = false;
+	AttackSpeed = PlayerStats->AttackSpeed;
+	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
+	HealthComponent->SetDamageReductionRate(0.0f);
+
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
+
+	FFMODEventInstance RageEmptied = UFMODBlueprintStatics::PlayEvent2D(
+			GetWorld(),
+			PlayerStats->RageEmptiedFMODEvent,
+			true);
+	RageEmptied.Instance->release();
+
+	RageIndicatorFadeOut.Broadcast();
+	OnRageEmptied.Broadcast();
+}
+
+void APlayerCharacter::KillPlayer()
+{
+	GetWorldTimerManager().ClearTimer(DashAttackTimerHandle);
+}
+
 #pragma endregion
