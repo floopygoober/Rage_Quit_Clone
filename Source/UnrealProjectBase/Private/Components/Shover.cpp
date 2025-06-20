@@ -17,6 +17,15 @@ UShover::UShover()
 	// ...
 }
 
+void UShover::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	Super::EndPlay(EndPlayReason);
+
+	if (UWorld* World = GetWorld())
+	{
+		GetOwner()->GetWorldTimerManager().ClearTimer(ShoverTimerHandle);
+	}
+}
 
 // Called when the game starts
 void UShover::BeginPlay()

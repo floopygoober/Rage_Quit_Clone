@@ -20,6 +20,7 @@ class UNREALPROJECTBASE_API UShover : public USceneComponent
 public:
 	// Sets default values for this component's properties
 	UShover();
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UImpactData> ImpactData;
