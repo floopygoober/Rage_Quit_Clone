@@ -425,6 +425,7 @@ void APlayerCharacter::TryUseRage()
 		AttackSpeed = PlayerStats->AttackSpeed_Rage;
 		GetCharacterMovement()->MaxWalkSpeed *= PlayerStats->RageMoveSpeedMult;
 		HealthComponent->SetDamageReductionRate(PlayerStats->RageDamageReductionRate);
+		
 		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
 		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
@@ -434,6 +435,18 @@ void APlayerCharacter::TryUseRage()
 		
 		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
+
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.Instigator = Cast<APawn>(Owner);
+		
+		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+			ABaseChaosImpact::StaticClass(),
+			GetActorLocation(),
+			GetActorRotation(),
+			SpawnParameters);
+
+		NewChaosImpact->Initialize(PlayerStats->OnRageExplosion, {});
+		NewChaosImpact->DoAllActions();
 		
 		OnRageUsed.Broadcast();
 	}
