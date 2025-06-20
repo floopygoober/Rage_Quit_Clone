@@ -9,7 +9,7 @@
 /**
  * 
  */
-UCLASS()
+UCLASS(Abstract)
 class UChargeIcon : public UAbilityIconBase
 {
 	GENERATED_BODY()

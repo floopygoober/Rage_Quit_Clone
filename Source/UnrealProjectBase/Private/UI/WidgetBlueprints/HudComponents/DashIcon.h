@@ -14,6 +14,5 @@ class UDashIcon : public UAbilityIconBase
 {
 	GENERATED_BODY()
 
-
 	virtual void ShowAbilityCooldown_Implementation() override;	
 };
