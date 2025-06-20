@@ -45,6 +45,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	float TimeStopOnFirstHit = 0.05;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
+	float VelocitySlowOnFirstHit = 0.05;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	TSubclassOf<UCameraShakeBase> FirstHitCameraShake;

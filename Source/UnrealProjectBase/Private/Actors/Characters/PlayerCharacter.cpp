@@ -158,7 +158,10 @@ void APlayerCharacter::OnFirstShoverHit()
 	// camera shake
 	const ACustomPlayerController* PC = Cast<ACustomPlayerController>(GetController());
 	PC->PlayerCameraManager->StartCameraShake(PlayerStats->FirstHitCameraShake);
-				
+
+	// slow down player
+	GetCharacterMovement()->Velocity = GetCharacterMovement()->Velocity * (1 - PlayerStats->VelocitySlowOnFirstHit);
+	
 	// cache player velocity, set gravity to zero
 	FVector CachedPlayerVelocity = GetVelocity();
 	GetCharacterMovement()->Velocity = FVector::ZeroVector;
