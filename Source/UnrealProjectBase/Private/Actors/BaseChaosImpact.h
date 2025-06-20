@@ -48,15 +48,8 @@ private:
 public:
 	ABaseChaosImpact();
 	
-	inline static TArray<TEnumAsByte<EObjectTypeQuery>> CollisionProfilesToHit = {
-		UEngineTypes::ConvertToObjectType(ECC_WorldDynamic),
-		UEngineTypes::ConvertToObjectType(ECC_PhysicsBody),
-		UEngineTypes::ConvertToObjectType(ECC_Pawn),
-		// "Enemy" custom collision channel
-		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4),
-		// "Coworker" custom collision channel
-		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel9),
-	};
+	UFUNCTION(BlueprintPure, Category = "Collision")
+	static const TArray<TEnumAsByte<EObjectTypeQuery>>& GetObjectTypesToHit();
 	
 	// Sets default values for this actor's properties
 	UFUNCTION(BlueprintCallable)
