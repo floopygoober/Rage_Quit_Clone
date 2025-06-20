@@ -72,8 +72,8 @@ void UShover::DoShover()
 		{
 			if (!TrackedHitActors.Contains(HitActors[i]))
 			{
-				OnShoverFirstHit.Broadcast();
 				TrackedHitActors.Add(HitActors[i]);
+				OnShoverFirstHit.Broadcast();
 			}
 		}
 		
@@ -95,6 +95,7 @@ void UShover::DoShover()
 void UShover::EndShover()
 {
 	if (AActor* Owner = GetOwner()) Owner->GetWorldTimerManager().ClearTimer(ShoverTimerHandle);
+	TrackedHitActors.Empty();
 }
 
 
