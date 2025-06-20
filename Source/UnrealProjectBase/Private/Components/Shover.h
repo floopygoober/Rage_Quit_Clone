@@ -39,7 +39,7 @@ public:
 	void DoShover();
 	UFUNCTION(BlueprintCallable)
 	void EndShover();
-
+	
 	UPROPERTY(BlueprintAssignable)
 	FOnShoverFirstHit OnShoverFirstHit;
 
