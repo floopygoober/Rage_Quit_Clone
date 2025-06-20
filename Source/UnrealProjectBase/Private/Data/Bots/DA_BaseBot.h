@@ -7,6 +7,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "DA_BaseBot.generated.h"
 
+class AOrb;
 class UNiagaraSystem;
 class UFMODEvent;
 
@@ -48,6 +49,13 @@ public:
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> IdleAnimations;
+
+	// --- Orb Drop Count ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drops")
+	int MaxOrbDropCount = 5.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drops")
+	TSubclassOf<AOrb> OrbToDrop;
 
 	// --- Debug ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
