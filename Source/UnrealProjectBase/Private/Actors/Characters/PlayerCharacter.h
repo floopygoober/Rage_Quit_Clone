@@ -35,8 +35,10 @@ public:
 #pragma region GETTERS_SETTERS
 
 public:
-	UFUNCTION(BlueprintCallable)
-	UCameraComponent* GetCameraComponent();
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	UCameraComponent* GetCameraComponent() const { return Camera; }
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	AHammer* GetHammer() const { return Hammer; };
 #pragma endregion
 
 #pragma region VARIABLES
@@ -53,7 +55,6 @@ protected:
 	UReflectionSphere* ReflectionSphere;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UHealthComponent* HealthComponent;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
 #pragma endregion
@@ -139,7 +140,9 @@ protected:
 	void OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent, FVector NormalImpulse, const FHitResult& Hit);
 	UFUNCTION()
 	void OnReflectionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult & SweepResult);
-
+	UFUNCTION()
+	void OnFirstShoverHit();
+	
 	virtual void Landed(const FHitResult& Hit) override;
 
 #pragma endregion

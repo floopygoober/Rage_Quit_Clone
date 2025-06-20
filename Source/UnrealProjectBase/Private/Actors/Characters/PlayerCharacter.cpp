@@ -10,9 +10,9 @@
 #include "Components/SphereComponent.h"
 #include "Components/DecalComponent.h"
 #include "Components/Hammer.h"
+#include "Controllers/CustomPlayerController.h"
 #include "Data/Attacks/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Interfaces/Reflectable.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
@@ -39,16 +39,10 @@ APlayerCharacter::APlayerCharacter()
 	
 	// setup health component
 	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
-	
 	// tag so projectiles know not to destroy themselves on overlap
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
-}
-
-UCameraComponent* APlayerCharacter::GetCameraComponent()
-{
-	return Camera;
 }
 
 #pragma region CALLBACKS
@@ -66,6 +60,8 @@ void APlayerCharacter::BeginPlay()
 	ReflectionSphere->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnReflectionSphereBeginOverlap);
 
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
+
+	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -154,6 +150,29 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	ReflectionSphere->TryReflectActor(OtherActor);
+}
+
+void APlayerCharacter::OnFirstShoverHit()
+{
+	
+	// camera shake
+	const ACustomPlayerController* PC = Cast<ACustomPlayerController>(GetController());
+	PC->PlayerCameraManager->StartCameraShake(PlayerStats->FirstHitCameraShake);
+				
+	// slow time dilation
+	float FreezeTimeConst = 0.001f;
+	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), FreezeTimeConst);
+								
+	FTimerHandle TimeStopTimerHandle;
+	GetOwner()->GetWorldTimerManager().SetTimer(
+		TimeStopTimerHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			// return to regular time dilation
+			UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.0f);
+		}),
+		PlayerStats->TimeStopOnFirstHit * FreezeTimeConst,
+		false);
 }
 
 /**
