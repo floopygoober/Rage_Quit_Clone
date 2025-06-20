@@ -56,7 +56,11 @@
 			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{2fc02c4f-660d-440f-b346-928f8b306cfe}" />
+	<object class="EventAutomatableProperties" id="{2fc02c4f-660d-440f-b346-928f8b306cfe}">
+		<property name="maxVoices">
+			<value>3</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{15c04054-f180-4352-840a-e7d2f4c9fd83}" />
 	<object class="GroupTrack" id="{a9efb7e1-c7ff-4833-b149-7698d6f91a36}">
 		<relationship name="modules">
@@ -91,9 +95,6 @@
 	<object class="MultiSound" id="{4748c1be-971b-4178-86e0-f4e2df2ea804}">
 		<property name="length">
 			<value>0.60599999999999998</value>
-		</property>
-		<property name="maxVoices">
-			<value>3</value>
 		</property>
 		<relationship name="sounds">
 			<destination>{29c27b57-3700-4772-8438-7619a3706d80}</destination>
