@@ -39,6 +39,19 @@ ABaseChaosImpact::ABaseChaosImpact()
 		Field_Position_CenterOfMass);
 }
 
+const TArray<TEnumAsByte<EObjectTypeQuery>>& ABaseChaosImpact::GetObjectTypesToHit()
+{
+	static const TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = {
+		UEngineTypes::ConvertToObjectType(ECC_WorldDynamic),
+		UEngineTypes::ConvertToObjectType(ECC_PhysicsBody),
+		UEngineTypes::ConvertToObjectType(ECC_Pawn),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4), // Enemy
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel9)  // Coworker
+	};
+
+	return ObjectTypes;
+}
+
 // returns overlapped actors
 TArray<AActor*> ABaseChaosImpact::Initialize(UImpactData* ImpactParams, const TArray<AActor*>& RunningTrackedActors, const float NewScalingFactor)
 {
@@ -109,7 +122,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors()
 				GetWorld(),
 				GetActorLocation(),
 				ImpactData->Radius * ScalingFactor,
-				CollisionProfilesToHit,
+				GetObjectTypesToHit(),
 				nullptr,
 				ActorsToIgnore,
 				OverlappedActors
@@ -122,7 +135,7 @@ TArray<AActor*> ABaseChaosImpact::ImpactGetOverlappingActors()
 				GetWorld(),
 				GetActorLocation(),
 				ImpactData->BoxExtents * ScalingFactor,
-				CollisionProfilesToHit,
+				GetObjectTypesToHit(),
 				nullptr,
 				ActorsToIgnore,
 				OverlappedActors

@@ -61,7 +61,7 @@ void UShover::DoShover()
 		GetWorld(),
 		GetComponentLocation(),
 		ImpactData->Radius,
-		ABaseChaosImpact::CollisionProfilesToHit,
+		ABaseChaosImpact::GetObjectTypesToHit(),
 		nullptr,
 		{},
 		HitActors);
