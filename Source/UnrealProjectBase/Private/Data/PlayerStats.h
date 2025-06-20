@@ -91,6 +91,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
 	UNiagaraSystem* RageVFX;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+	TObjectPtr<UImpactData> OnRageExplosion;
+	
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     float ReflectionTraceRadius = 10.0f;
