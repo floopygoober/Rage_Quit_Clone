@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/ProgressBar.h"
 #include "Blueprint/UserWidget.h"
 #include "RageBar.generated.h"
 
@@ -20,10 +21,10 @@ private:
 	UPROPERTY()
 	class APlayerCharacter* PlayerCharacter;
 
-	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	class UProgressBar* RageBar;
+	UPROPERTY(EditDefaultsOnly, meta = (BindWidget))
+	UProgressBar* RageBar;
 
-	UPROPERTY(EditAnywhere, meta = (BindWidget))
+	UPROPERTY(EditInstanceOnly, Category = "Supporting Image")
 	class UImage* RageImage;
 
 	// this gets called from the hud class when the widget is created.

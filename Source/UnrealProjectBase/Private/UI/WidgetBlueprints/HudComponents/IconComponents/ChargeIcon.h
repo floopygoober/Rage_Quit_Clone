@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "UI/WidgetBlueprints/HudComponents/AbilityIconBase.h"
+#include "UI/WidgetBlueprints/HudComponents/IconComponents/AbilityIconBase.h"
 #include "ChargeIcon.generated.h"
 
 /**
