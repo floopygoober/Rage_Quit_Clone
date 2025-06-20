@@ -14,8 +14,5 @@ class UParryIcon : public UAbilityIconBase
 {
 	GENERATED_BODY()
 
-	UPROPERTY(eDITaNYWHERE, BlueprintReadWrite, Category = "Cooldown")
-	UAnimMontage* ParryMontage;
-	
 	virtual void ShowAbilityCooldown_Implementation() override;
 };
