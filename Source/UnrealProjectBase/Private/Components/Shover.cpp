@@ -79,7 +79,6 @@ void UShover::DoShover()
 		
 		FActorSpawnParameters SpawnParameters;
 		SpawnParameters.Instigator = Cast<APawn>(Owner);
-
 		
 		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 			ABaseChaosImpact::StaticClass(),

@@ -159,19 +159,24 @@ void APlayerCharacter::OnFirstShoverHit()
 	const ACustomPlayerController* PC = Cast<ACustomPlayerController>(GetController());
 	PC->PlayerCameraManager->StartCameraShake(PlayerStats->FirstHitCameraShake);
 				
-	// slow time dilation
-	float FreezeTimeConst = 0.001f;
-	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), FreezeTimeConst);
+	// cache player velocity, set gravity to zero
+	FVector CachedPlayerVelocity = GetVelocity();
+	GetCharacterMovement()->Velocity = FVector::ZeroVector;
+	GetCapsuleComponent()->SetEnableGravity(false);
 								
 	FTimerHandle TimeStopTimerHandle;
 	GetOwner()->GetWorldTimerManager().SetTimer(
 		TimeStopTimerHandle,
-		FTimerDelegate::CreateLambda([this]()
+		FTimerDelegate::CreateLambda([this, CachedPlayerVelocity]()
 		{
-			// return to regular time dilation
-			UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.0f);
+			if (this)
+			{
+				// reset velocity
+				GetCharacterMovement()->Velocity = CachedPlayerVelocity;
+				GetCapsuleComponent()->SetEnableGravity(true);
+			}
 		}),
-		PlayerStats->TimeStopOnFirstHit * FreezeTimeConst,
+		PlayerStats->TimeStopOnFirstHit,
 		false);
 }
 
