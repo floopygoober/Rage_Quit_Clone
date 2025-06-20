@@ -21,10 +21,7 @@ protected:
 	// going to be blueprint implementation until the rest of player info is in components. no C++ vars to access atm
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	UProgressBar* AbilityImg;
-
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
-	UImage* KeyImg;
-
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Cooldown")
 	float CooldownProgress;
 #pragma endregion
