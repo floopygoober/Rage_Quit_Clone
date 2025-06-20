@@ -35,8 +35,10 @@ public:
 #pragma region GETTERS_SETTERS
 
 public:
-	UFUNCTION(BlueprintCallable)
-	UCameraComponent* GetCameraComponent();
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	UCameraComponent* GetCameraComponent() const { return Camera; }
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	AHammer* GetHammer() const { return Hammer; };
 #pragma endregion
 
 #pragma region VARIABLES
@@ -53,7 +55,6 @@ protected:
 	UReflectionSphere* ReflectionSphere;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UHealthComponent* HealthComponent;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
 #pragma endregion

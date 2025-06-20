@@ -12,7 +12,6 @@
 #include "Components/Hammer.h"
 #include "Data/Attacks/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Interfaces/Reflectable.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
@@ -44,11 +43,6 @@ APlayerCharacter::APlayerCharacter()
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
-}
-
-UCameraComponent* APlayerCharacter::GetCameraComponent()
-{
-	return Camera;
 }
 
 #pragma region CALLBACKS
