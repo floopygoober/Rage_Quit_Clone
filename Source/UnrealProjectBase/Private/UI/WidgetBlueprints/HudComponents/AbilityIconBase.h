@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Image.h"
+#include "Components/ProgressBar.h"
 #include "AbilityIconBase.generated.h"
 
 /**
@@ -19,7 +20,7 @@ protected:
 #pragma region Properties
 	// going to be blueprint implementation until the rest of player info is in components. no C++ vars to access atm
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
-	UImage* AbilityImg;
+	UProgressBar* AbilityImg;
 
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	UImage* KeyImg;
