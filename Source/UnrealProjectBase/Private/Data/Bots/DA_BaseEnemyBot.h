@@ -31,9 +31,6 @@ public:
 
 	// --- Sounds ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
-	UFMODEvent* StunnedSound;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DamageSound;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")

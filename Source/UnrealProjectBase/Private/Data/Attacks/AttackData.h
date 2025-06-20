@@ -73,10 +73,16 @@ public:
 	// Extras
 	// ----------------------
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras | Decal")
 	float ImpactDecalSize = 100.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras | Decal")
+	float DecalLifetime = 10.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras | Decal")
+	float DecalFadeTime = 3.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras | Decal")
 	UMaterialInterface* ImpactDecalMaterial;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
