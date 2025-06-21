@@ -53,6 +53,7 @@ void UShover::StartShover()
 		Owner->GetWorldTimerManager().SetTimer(
 			ShoverTimerHandle,
 			FTimerDelegate::CreateLambda([this](){
+				if (!GetOwner()) return;
 				DoShover();
 			}),
 			0.05f,
@@ -62,14 +63,11 @@ void UShover::StartShover()
 
 void UShover::DoShover()
 {
-	AActor* Owner = GetOwner();
-	if (!Owner) return;
-	
 	TArray<AActor*> HitActors;
 	bool DidHit = UKismetSystemLibrary::SphereOverlapActors(
 		GetWorld(),
 		GetComponentLocation(),
-		ImpactData->Radius,
+		ImpactData->Radius + DetectionRadiusAdjustment,
 		ABaseChaosImpact::GetObjectTypesToHit(),
 		nullptr,
 		{},
@@ -87,7 +85,7 @@ void UShover::DoShover()
 		}
 		
 		FActorSpawnParameters SpawnParameters;
-		SpawnParameters.Instigator = Cast<APawn>(Owner);
+		SpawnParameters.Instigator = Cast<APawn>(GetOwner());
 		
 		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 			ABaseChaosImpact::StaticClass(),

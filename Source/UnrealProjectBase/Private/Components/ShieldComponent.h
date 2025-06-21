@@ -11,6 +11,9 @@
 
 class UNiagaraSystem;
 class UFMODEvent;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnShieldEvent);
+
 /**
  * 
  */
@@ -35,6 +38,9 @@ public:
 	UFMODEvent* ShieldBreakSound;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
+	UFMODEvent* ShieldDownSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UFMODEvent* ShieldResetSound;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
@@ -51,7 +57,9 @@ public:
 	UHealthComponent* Health;
 
 	UPROPERTY(BlueprintAssignable)
-	FOnShieldBreak OnShieldBreak;
+	FOnShieldEvent OnShieldBreak;
+	UPROPERTY(BlueprintAssignable)
+	FOnShieldEvent OnShieldReset;
 	
 	UFUNCTION(BlueprintCallable)
 	void SetShieldActive(const bool bIsShieldUp);
