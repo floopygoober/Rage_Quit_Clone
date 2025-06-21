@@ -127,21 +127,6 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 		{
 			DoShockwave(Hit.Normal, Hit.Location);
 
-			// spawn huge decal
-			UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
-			UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
-				GetWorld(),
-				ShockwaveParams->ImpactDecalMaterial,
-				FVector(ShockwaveParams->ImpactDecalSize),
-				Hit.ImpactPoint,
-				Hit.Normal.ToOrientationRotator(),
-				10.0f);
-
-			// rotate the decal randomly
-			ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 5.0f, 5.0f));
-			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Hit impact normal: %s"), *Hit.Normal.ToString()));
-
-			// TODO: play impact sound of hitactor
 		}
 	}
 }
@@ -328,6 +313,21 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 
 		ExplosionSound.Instance->release();
 	}
+
+	// spawn huge decal
+	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
+		GetWorld(),
+		ShockwaveParams->ImpactDecalMaterial,
+		FVector(ShockwaveParams->ImpactDecalSize),
+		HitLocation,
+		UpDirection.ToOrientationRotator(),
+		10.0f);
+
+	// rotate the decal randomly
+	ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 5.0f, 5.0f));
+	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Hit impact normal: %s"), *Hit.Normal.ToString()));
+
+	// TODO: play impact sound of hitactor
 }
 
 void APlayerCharacter::QueueShockwave()
@@ -425,6 +425,7 @@ void APlayerCharacter::TryUseRage()
 		AttackSpeed = PlayerStats->AttackSpeed_Rage;
 		GetCharacterMovement()->MaxWalkSpeed *= PlayerStats->RageMoveSpeedMult;
 		HealthComponent->SetDamageReductionRate(PlayerStats->RageDamageReductionRate);
+		
 		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
 		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
@@ -434,6 +435,18 @@ void APlayerCharacter::TryUseRage()
 		
 		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
+
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.Instigator = Cast<APawn>(Owner);
+		
+		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+			ABaseChaosImpact::StaticClass(),
+			GetActorLocation(),
+			GetActorRotation(),
+			SpawnParameters);
+
+		NewChaosImpact->Initialize(PlayerStats->OnRageExplosion, {});
+		NewChaosImpact->DoAllActions();
 		
 		OnRageUsed.Broadcast();
 	}
