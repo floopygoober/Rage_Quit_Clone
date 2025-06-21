@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{0e9966cc-f4ff-4e99-8031-176f8cfb3d91}">
 		<property name="name">
-			<value>EnemyStun</value>
+			<value>EnemyShieldDown</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
