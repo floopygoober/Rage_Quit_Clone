@@ -24,6 +24,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UImpactData> ImpactData;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DetectionRadiusAdjustment;
 
 protected:
 	// Called when the game starts

@@ -67,7 +67,7 @@ void UShover::DoShover()
 	bool DidHit = UKismetSystemLibrary::SphereOverlapActors(
 		GetWorld(),
 		GetComponentLocation(),
-		ImpactData->Radius,
+		ImpactData->Radius + DetectionRadiusAdjustment,
 		ABaseChaosImpact::GetObjectTypesToHit(),
 		nullptr,
 		{},
