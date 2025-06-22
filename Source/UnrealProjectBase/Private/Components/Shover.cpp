@@ -49,12 +49,13 @@ void UShover::StartShover()
 	if (const AActor* Owner = GetOwner())
 	{
 		FTimerManagerTimerParameters TimerParameters(true, true, 0.0f);
-		
+
+		TWeakObjectPtr WeakThis = this;
 		Owner->GetWorldTimerManager().SetTimer(
 			ShoverTimerHandle,
-			FTimerDelegate::CreateLambda([this](){
-				if (!GetOwner()) return;
-				DoShover();
+			FTimerDelegate::CreateLambda([WeakThis](){
+				if (!WeakThis.IsValid() || !WeakThis->GetOwner()) return;
+				WeakThis->DoShover();
 			}),
 			0.05f,
 			TimerParameters);

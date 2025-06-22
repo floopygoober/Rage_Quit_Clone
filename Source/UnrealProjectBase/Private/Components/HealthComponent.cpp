@@ -63,11 +63,10 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 {
 	if (IsDead() || Damage <= 0.0f) return;
 
+	OnDamage.Broadcast(Damage);
+	
 	CurHealth = FMath::Clamp(CurHealth - Damage * (1.0f - DamageReductionRate), 0.0f, MaxHealth);
 
-	// FString Message = FString::Printf(TEXT("%s was damaged by: %s"), *GetOwner()->GetName(), *DamageCauser->GetName());
-	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, Message);
-	
 	if (Damage >= 999)
 	{
 		Kill();
@@ -78,6 +77,7 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	{
 		CurHealth = 1;
 		OneSaveActive = false;
+		OnReachOneSave.Broadcast();
 	}
 
 	OnHealthChange.Broadcast(CurHealth);
@@ -101,6 +101,8 @@ void UHealthComponent::Heal(float HealAmount)
 	if (IsDead() || HealAmount <= 0.0f) return;
 
 	CurHealth = FMath::Clamp(CurHealth + HealAmount, 0.0f, MaxHealth);
+	
+	OnHeal.Broadcast(HealAmount);
 	OnHealthChange.Broadcast(CurHealth);
 }
 
@@ -117,4 +119,5 @@ void UHealthComponent::ResetHealth()
 	Heal(MaxHealth);
 	if (OneSave) OneSaveActive = true;
 	OnHealthChange.Broadcast(CurHealth);
+	OnHealthReset.Broadcast();
 }

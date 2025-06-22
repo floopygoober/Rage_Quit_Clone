@@ -4,6 +4,7 @@
 #include "ShieldComponent.h"
 
 #include "FMODBlueprintStatics.h"
+#include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
@@ -25,6 +26,7 @@ UShieldComponent::UShieldComponent()
 
 	//link onhit to launchplayer
 	OnComponentHit.AddUniqueDynamic(this, &UShieldComponent::LaunchPlayer);
+
 }
 
 void UShieldComponent::BeginPlay()
@@ -47,6 +49,19 @@ void UShieldComponent::BeginPlay()
 		Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
 		Health->SetOneSave(true);
 
+		// if (UNiagaraComponent* ExistingShieldDownVFXComponent = Owner->FindComponentByClass<UNiagaraComponent>(); !ExistingShieldDownVFXComponent)
+		// {
+		// 	// Dynamically add UHealthComponent at runtime
+		// 	if (UNiagaraComponent* NewShieldDownVFXComponent = NewObject<UNiagaraComponent>(Owner))
+		// 	{
+		// 		NewShieldDownVFXComponent->RegisterComponent();
+		// 		Owner->AddInstanceComponent(NewShieldDownVFXComponent); // Optional: for editor/serialization visibility
+		// 	}
+		// }
+		//
+		// ShieldDownVFXComponent = Cast<UNiagaraComponent>(GetOwner()->GetComponentByClass(UNiagaraComponent::StaticClass()));
+		// ShieldDownVFXComponent->SetAutoActivate(false);
+		
 		// Create dynamic material instance, set
 		if (!ShieldMaterialDynamicInstance)
 		{
@@ -55,106 +70,132 @@ void UShieldComponent::BeginPlay()
 		SetMaterial(0, ShieldMaterialDynamicInstance);
 
 		// connect to health take damage delegate
-		Health->OnHealthChange.AddDynamic(this, &UShieldComponent::UpdateShieldValue);
-		Health->OnDeath.AddDynamic(this, &UShieldComponent::ClearShield);
+		Health->OnHealthChange.AddUniqueDynamic(this, &UShieldComponent::UpdateShieldValue);
+		Health->OnReachOneSave.AddUniqueDynamic(this, &UShieldComponent::BreakShield);
+		Health->OnHealthReset.AddUniqueDynamic(this, &UShieldComponent::ResetShield);
+		Health->OnDeath.AddUniqueDynamic(this, &UShieldComponent::ClearShield);
 	}
-}
-
-void UShieldComponent::SetShieldActive(const bool bIsShieldUp)
-{
-	SetCollisionEnabled(bIsShieldUp ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
-	SetVisibility(bIsShieldUp);
-
-	if (!bIsShieldUp)
-	{
-		if (ShieldBreakVFX)
-		{
-			UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-			GetWorld(),
-			ShieldBreakVFX,
-			GetComponentLocation());
-		}
-		else
-		{
-			UE_LOG(LogTemp, Log,TEXT("ShieldBreakVFX not set in: %s"), *GetOwner()->GetName());
-		}
-		
-		if (ShieldBreakSound)
-		{
-			FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
-				GetWorld(),
-				ShieldBreakSound,
-				GetComponentTransform(),
-				true);
-
-			ShieldSound.Instance->release();
-		}
-		else
-		{
-			UE_LOG(LogTemp, Log,TEXT("ShieldBreakSound not set in: %s"), *GetOwner()->GetName());
-		}
-		if (ShieldBreakCameraShake)
-		{
-			UGameplayStatics::PlayWorldCameraShake(
-				GetWorld(),
-				ShieldBreakCameraShake,
-				GetComponentLocation(),
-				0,
-				1000,
-				0);
-		}
-		else
-		{
-			UE_LOG(LogTemp, Log,TEXT("ShieldBreakCameraShake not set in: %s"), *GetOwner()->GetName());
-		}
-		
-		OnShieldBreak.Broadcast();
-	}
-	else
-	{
-		if (ShieldResetVFX)
-		{
-			UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-			GetWorld(),
-			ShieldResetVFX,
-			GetComponentLocation());
-		}
-		else
-		{
-			UE_LOG(LogTemp, Log,TEXT("ShieldResetVFX not set in: %s"), *GetOwner()->GetName());
-		}
-		
-		if (ShieldResetSound)
-		{
-			FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
-				GetWorld(),
-				ShieldResetSound,
-				GetComponentTransform(),
-				true);
-
-			ShieldSound.Instance->release();
-		}
-		else
-		{
-			UE_LOG(LogTemp, Log,TEXT("ShieldResetSound not set in: %s"), *GetOwner()->GetName());
-		}
-	}
-}
-
-void UShieldComponent::ClearShield()
-{
-	SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	SetVisibility(false);
 }
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
 	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
-	SetShieldActive(NewHealth > 1);
+}
+
+void UShieldComponent::BreakShield()
+{
+	SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SetVisibility(false);
+
+	if (ShieldBreakVFX)
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+		GetWorld(),
+		ShieldBreakVFX,
+		GetComponentLocation());
+	}
+	
+	if (ShieldBreakSound)
+	{
+		FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			ShieldBreakSound,
+			GetComponentTransform(),
+			true);
+
+		ShieldSound.Instance->release();
+	}
+
+	if (ShieldDownSound)
+	{
+		ShieldDownFMODComponent = UFMODBlueprintStatics::PlayEventAttached(
+			ShieldDownSound,
+			GetOwner()->GetRootComponent(),
+			NAME_None,
+			FVector::ZeroVector,
+			EAttachLocation::Type::SnapToTarget,
+			true,
+			true,
+			false);
+	}
+	
+	if (ShieldBreakCameraShake)
+	{
+		UGameplayStatics::PlayWorldCameraShake(
+			GetWorld(),
+			ShieldBreakCameraShake,
+			GetComponentLocation(),
+			0,
+			1000,
+			0);
+	}
+
+	if (UWorld* World = GetWorld())
+	{
+		TWeakObjectPtr WeakThis = this;
+		World->GetTimerManager().SetTimer(
+			ShieldBreakTimerHandle,
+			FTimerDelegate::CreateLambda([WeakThis]()
+			{
+				if (!WeakThis.IsValid() || !WeakThis->GetOwner()) return;
+				
+				WeakThis->Health->ResetHealth();
+			}),
+			ShieldDownTime,
+			false);
+	}
+	
+	OnShieldBreak.Broadcast();
+}
+
+void UShieldComponent::ResetShield()
+{
+	SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	SetVisibility(true);
+	
+	if (ShieldResetVFX)
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+		GetWorld(),
+		ShieldResetVFX,
+		GetComponentLocation());
+	}
+	
+	if (ShieldResetSound)
+	{
+		FFMODEventInstance ShieldSound = UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			ShieldResetSound,
+			GetComponentTransform(),
+			true);
+
+		ShieldSound.Instance->release();
+	}
+
+	if (ShieldDownFMODComponent.IsValid())
+	{
+		ShieldDownFMODComponent->DestroyComponent();
+	}
+	
+	OnShieldReset.Broadcast();
+}
+
+void UShieldComponent::ClearShield()
+{
+	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), 0);
+	SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SetVisibility(false);
+
+	Health->OnHealthChange.RemoveDynamic(this, &UShieldComponent::UpdateShieldValue);
+	Health->OnReachOneSave.RemoveDynamic(this, &UShieldComponent::BreakShield);
+	Health->OnHealthReset.RemoveDynamic(this, &UShieldComponent::ResetShield);
+	Health->OnDeath.RemoveDynamic(this, &UShieldComponent::ClearShield);
+	
+	DestroyComponent();
 }
 
 void UShieldComponent::LaunchPlayer(UPrimitiveComponent* HitComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+                                    UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
 	if (ACharacter* OtherCharacter = Cast<ACharacter>(OtherActor))
 	{

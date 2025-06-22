@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "HealthComponent.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FHealthEvent);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChange, float, NewHealth);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
@@ -72,9 +72,17 @@ public:
 												AController *InstigatedBy, AActor *DamageCauser);
 
 	UPROPERTY(BlueprintAssignable, Category = "Health")
-	FOnDeath OnDeath;
+	FHealthEvent OnDeath;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FHealthEvent OnReachOneSave;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FHealthEvent OnHealthReset;
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChange OnHealthChange;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FOnHealthChange OnHeal;
+	UPROPERTY(BlueprintAssignable, Category = "Health")
+	FOnHealthChange OnDamage;
 
 	UFUNCTION()
 	void SetOneSave(bool NewOneSaveValue)
