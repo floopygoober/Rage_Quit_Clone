@@ -16,15 +16,18 @@ class UNREALPROJECTBASE_API UDA_ChargeBot : public UDA_BaseEnemyBot
 
 public:
 	// --- ChargeBot ---
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|Charging")
 	float ChargeSpeed = 1000.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|Charging")
 	float KnockbackForce = 500.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|Charging")
 	float KnockbackAngleFromHorizontal = 15.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat/Charging")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|Charging")
 	float MaxChargeTime = 2.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sounds|Charging")
+	UFMODEvent* FootstepEvent;
 };
