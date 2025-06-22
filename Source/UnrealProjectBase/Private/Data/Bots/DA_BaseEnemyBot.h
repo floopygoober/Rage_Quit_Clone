@@ -39,11 +39,4 @@ public:
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> AttackAnimations;
-
-	// --- VFX ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VFX")
-	UNiagaraSystem* StunParticleSystem;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VFX")
-	UNiagaraSystem* ShieldBreakParticleSystem;
 };
