@@ -3,6 +3,7 @@
 
 #include "ReflectionSphere.h"
 
+#include "NiagaraFunctionLibrary.h"
 #include "Actors/Characters/PlayerCharacter.h"
 #include "Interfaces/Reflectable.h"
 #include "Kismet/GameplayStatics.h"
@@ -22,6 +23,8 @@ UReflectionSphere::UReflectionSphere()
 void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 {
 	if (!ReflectedActor->GetClass()->ImplementsInterface(UReflectable::StaticClass())) return;
+	UWorld* World = GetWorld();
+	if (!World) return;
 
 	
 	if (APlayerCharacter* Player = Cast<APlayerCharacter>(GetOwner()))
@@ -36,26 +39,26 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 
 		UCameraComponent* Camera = Player->GetCameraComponent();
 	
-		DidHit = GetWorld()->SweepSingleByChannel(
+		DidHit = World->SweepSingleByChannel(
 			HitResult,
 			Camera->GetComponentLocation(),
 			Camera->GetForwardVector() * 10000 + Camera->GetComponentLocation(),
 			FQuat::Identity,
-			ECollisionChannel::ECC_GameTraceChannel7,
+			ECC_GameTraceChannel7,
 			TraceCollisionSphere
 			);
 
 		FRotator ReflectRotation = DidHit
 		? UKismetMathLibrary::FindLookAtRotation(ReflectedActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
 		: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
-	
-		IReflectable::Execute_Reflect(ReflectedActor, ReflectRotation, Player->bIsEnraged);
+
+		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);
 
 		// hit pause & vfx
 		Player->GetMesh()->bPauseAnims = true;
-		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), Player->PlayerStats->TimeSlowFactor);
-		UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(Player->PlayerStats->SuccessfulParryCameraShake);
-	
+		UGameplayStatics::SetGlobalTimeDilation(World, Player->PlayerStats->TimeSlowFactor);
+		UGameplayStatics::GetPlayerCameraManager(World, 0)->StartCameraShake(Player->PlayerStats->SuccessfulParryCameraShake);
+
 		FTimerHandle FreezeFrameTimerHandle;
 		Player->GetWorldTimerManager().SetTimer(
 			FreezeFrameTimerHandle,
@@ -67,11 +70,16 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 			false);
 
 		FTimerHandle SlowmoTimerHandle;
+		TWeakObjectPtr WeakThis = this;
+		
 		Player->GetWorldTimerManager().SetTimer(
 			SlowmoTimerHandle,
-			FTimerDelegate::CreateLambda([this]()
+			FTimerDelegate::CreateLambda([WeakThis]()
 			{
-				UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1);
+				if (WeakThis.IsValid())
+				{
+					UGameplayStatics::SetGlobalTimeDilation(WeakThis->GetWorld(), 1);
+				}
 			}),
 			Player->PlayerStats->TimeSlowLengthRealtime,
 			false);
@@ -79,7 +87,7 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 	else
 	{
 		FRotator ReflectRotation = ReflectedActor->GetActorRotation().GetInverse();
-		IReflectable::Execute_Reflect(ReflectedActor, ReflectRotation, false);
+		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);
 	}
 }
 
