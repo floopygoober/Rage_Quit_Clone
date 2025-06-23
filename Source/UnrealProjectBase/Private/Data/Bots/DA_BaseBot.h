@@ -50,13 +50,6 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> IdleAnimations;
 
-	// --- Orb Drop Count ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drops")
-	int MaxOrbDropCount = 5.0f;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drops")
-	TSubclassOf<AOrb> OrbToDrop;
-
 	// --- Debug ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	TEnumAsByte<EDrawDebugTrace::Type> VisibilityLineTrace = EDrawDebugTrace::None;
