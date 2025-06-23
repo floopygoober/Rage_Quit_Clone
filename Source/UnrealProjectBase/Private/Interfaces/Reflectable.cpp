@@ -4,7 +4,7 @@
 #include "Interfaces/Reflectable.h"
 
 // Add default functionality here for any IReflectable functions that are not pure virtual.
-void IReflectable::Reflect_Implementation(FRotator NewReflection, bool IsRageReflect)
+void IReflectable::Reflect_Implementation(AActor* Reflector, FRotator ReflectRotation)
 {
 	if (const UObject* Obj = Cast<UObject>(this))
 	{
