@@ -39,6 +39,8 @@ public:
 	UCameraComponent* GetCameraComponent() const { return Camera; }
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	AHammer* GetHammer() const { return Hammer; };
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	UHealthComponent* GetHealthComponent() const { return HealthComponent; }
 #pragma endregion
 
 #pragma region VARIABLES

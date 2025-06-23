@@ -44,10 +44,11 @@ void AOrb::Tick(float DeltaTime)
 		Pickup(Player);
 }
 
+// if dropcountbyplayerhp is null, dropcount = 1
 void AOrb::DropOrbs(AActor* Dropper,
-                    int DropCount,
                     TSubclassOf<AOrb> Orb,
                     FVector SpawnLocation,
+                    UCurveFloat* DropCountByPlayerHP,
                     float MinLaunchVel,
                     float MaxLaunchVel,
                     float LaunchConeHalfAngleRad)
@@ -57,10 +58,22 @@ void AOrb::DropOrbs(AActor* Dropper,
 	UWorld* World = Dropper->GetWorld();
 	
 	if (!World) return;
+
+	int DropCount = 0;
+
+	float PlayerHealthRatio = 0.0f;
+	if (TObjectPtr<APlayerCharacter> PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(World, 0)))
+	{
+		PlayerHealthRatio = PlayerCharacter->GetHealthComponent()->GetHealth() / PlayerCharacter->GetHealthComponent()->GetMaxHealth();
+	}
 	
 	FActorSpawnParameters SpawnParameters;
 	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpawnParameters.TransformScaleMethod = ESpawnActorScaleMethod::OverrideRootScale;
+
+	// set drop count
+	if (DropCountByPlayerHP) { DropCount = DropCountByPlayerHP->FloatCurve.Eval(PlayerHealthRatio); }
+	else { DropCount = 1; }
 	
 	for (int i = 0; i < DropCount; i++)
 	{
@@ -82,5 +95,3 @@ void AOrb::DropOrbs(AActor* Dropper,
 		NewOrb->Player = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(NewOrb->GetWorld(), 0));
 	}
 }
-
-

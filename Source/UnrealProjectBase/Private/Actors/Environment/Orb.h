@@ -26,7 +26,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	UFUNCTION(BlueprintCallable)
-	static void DropOrbs(AActor* Dropper, int DropCount, TSubclassOf<AOrb> Orb, FVector SpawnLocation,
+	static void DropOrbs(AActor* Dropper, TSubclassOf<AOrb> Orb, FVector SpawnLocation, UCurveFloat* DropCountByPlayerHP,
 	                     float MinLaunchVel = 700.0f, float MaxLaunchVel = 1000.0f, float LaunchConeHalfAngleRad = 1.0f);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
