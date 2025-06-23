@@ -378,7 +378,8 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 
 void APlayerCharacter::AddRage(float AddedRage)
 {
-	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage) || bIsEnraged) return;
+	// if (bIsEnraged) return;
+	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
 
 	CurrentRage += AddedRage;
 	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
