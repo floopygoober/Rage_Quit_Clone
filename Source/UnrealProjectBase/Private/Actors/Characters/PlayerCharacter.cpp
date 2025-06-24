@@ -390,9 +390,10 @@ void APlayerCharacter::AddRage(float AddedRage)
 void APlayerCharacter::CheckRageFull()
 {
 	if (!FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
-
+	if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
+	if (bIsEnraged) return;
+	
 	OnRageFilled.Broadcast();
-
 	GetWorldTimerManager().SetTimer(
 		HasRageTimerHandle,
 		this, &APlayerCharacter::EnableRageJitter,
