@@ -41,6 +41,7 @@ void UShieldComponent::BeginPlay()
 			// Dynamically add UHealthComponent at runtime
 			if (UHealthComponent* NewHealth = NewObject<UHealthComponent>(Owner))
 			{
+				UGameplayStatics
 				NewHealth->RegisterComponent();
 				Owner->AddInstanceComponent(NewHealth); // Optional: for editor/serialization visibility
 			}
