@@ -50,9 +50,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Tunables")
 	int PushableHealth = 1;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups",
-		meta=(ToolTip="Sound played when the object ends its travel path and explodes. /n Seperate to the explosion sound. /n No rage version."))
-	UFMODEvent* HitSound;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups")
 	UNiagaraSystem* RageTravelTrail;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups")
@@ -64,6 +61,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SendIt(AActor* Sender, float Distance, float Duration, UImpactData* HitImpactData, bool RageSend);
 
+	UFUNCTION()
+	void Explode();
+	
 protected:
 	virtual void BeginPlay() override;
 
@@ -78,9 +78,6 @@ protected:
 	
 	UFUNCTION()
 	void OnTimelineFloat(float CurveValue);
-
-	UFUNCTION()
-	void Explode();
 
 private:
 	bool bIsRageSend = false;

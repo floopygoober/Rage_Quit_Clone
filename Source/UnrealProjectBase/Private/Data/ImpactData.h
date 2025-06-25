@@ -24,6 +24,7 @@ enum class EExplosionActionFlags : uint8
 	Push = 1 << 1,
 	Explosion = 1 << 2,
 	Stun = 1 << 3,
+	ExplodePrinter = 1 << 4,
 };
 
 class UNiagaraSystem;
