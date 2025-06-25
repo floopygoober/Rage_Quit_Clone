@@ -14,6 +14,11 @@
 // Then the GSM can fire its own delegate off for any listeners out there. 
 
 
+UBindingComponentBase::UBindingComponentBase()
+{
+	bWantsInitializeComponent = true; // NEEDS THIS
+	PrimaryComponentTick.bCanEverTick = false; // doesnt need to tick
+}
 
 // the components "begin play" but this fires off before any begin play letting us have a propper order for subscribing to delegates. 
 void UBindingComponentBase::InitializeComponent()

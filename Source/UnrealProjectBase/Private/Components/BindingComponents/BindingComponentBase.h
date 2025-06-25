@@ -19,6 +19,7 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "GSM")
 	AGameStateManager* GameStateManager;
 
+	UBindingComponentBase();
 	
 	virtual void InitializeComponent() override;	
 	

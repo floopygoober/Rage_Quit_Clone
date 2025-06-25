@@ -20,9 +20,13 @@ public:
 #pragma endregion
 
 	//expand the propeperties as you need to and make sure to add a matching Delegate for it. 
-#pragma region Properties
-	UPROPERTY(BlueprintAssignable, Category = "Death Events")
+#pragma region Events
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Death Events")
 	FOnBotDeath OnBotDeath;
 
+#pragma endregion
+
+#pragma region Functions
+	// put your functions in here. 
 #pragma endregion
 };
