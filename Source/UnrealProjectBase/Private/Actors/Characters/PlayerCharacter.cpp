@@ -126,7 +126,6 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
 			DoShockwave(Hit.Normal, Hit.Location);
-
 		}
 	}
 }
@@ -271,11 +270,8 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 
 	// track actors to ignore
 	TArray<AActor*> TrackedActorsToIgnore({this});
-	
 	UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
-	
-	// FVector AdjustedSpawnLoc = GetActorLocation() + UKismetMathLibrary::RotateAngleAxis(ShockwaveParams->ShockwaveOffset, GetActorRotation().Yaw, FVector::UpVector);
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
@@ -438,17 +434,7 @@ void APlayerCharacter::TryUseRage()
 		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
 
-		FActorSpawnParameters SpawnParameters;
-		SpawnParameters.Instigator = Cast<APawn>(Owner);
-		
-		TObjectPtr<ABaseChaosImpact> NewChaosImpact = GetWorld()->SpawnActor<ABaseChaosImpact>(
-			ABaseChaosImpact::StaticClass(),
-			GetActorLocation(),
-			GetActorRotation(),
-			SpawnParameters);
-
-		NewChaosImpact->Initialize(PlayerStats->OnRageExplosion, {});
-		NewChaosImpact->DoAllActions();
+		DoShockwave(FVector::UpVector, GetActorLocation());
 		
 		OnRageUsed.Broadcast();
 	}
