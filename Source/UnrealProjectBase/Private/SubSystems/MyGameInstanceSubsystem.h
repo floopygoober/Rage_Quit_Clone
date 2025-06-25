@@ -8,7 +8,7 @@
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnEnemyDeath, AActor*, DeadEnemy);
 
 UCLASS()
-class YOURGAME_API UMyGameInstanceSubsystem : public UGameInstanceSubsystem
+class UMyGameInstanceSubsystem : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
