@@ -3,8 +3,8 @@
 
 #include "SubSystems/MyGameInstanceSubsystem.h"
 
-// fire off the delegate for the hud to react to. 
-void UMyGameInstanceSubsystem::NotifyEnemyDeath(AActor* DeadEnemy)
-{
-	OnEnemyDeath.Broadcast(DeadEnemy);
-}
+// Reworking this system based on rohit advice. 
+// void UMyGameInstanceSubsystem::NotifyEnemyDeath(AActor* DeadEnemy)
+// {
+// 	OnEnemyDeath.Broadcast(DeadEnemy);
+// }
