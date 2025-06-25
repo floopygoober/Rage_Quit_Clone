@@ -39,7 +39,6 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	UUniformVector* UniformVector;
 
-
 	UFUNCTION()
 	TArray<AActor*> ImpactGetOverlappingActors();
 
@@ -68,6 +67,8 @@ public:
 	void ChaosExplosionEffects() const;
 	UFUNCTION()
 	void CausePushInRadius();
+	UFUNCTION()
+	void ExplodePrinterInRadius();
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 

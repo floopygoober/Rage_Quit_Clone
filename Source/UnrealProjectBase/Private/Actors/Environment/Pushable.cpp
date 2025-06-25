@@ -4,6 +4,7 @@
 #include "Actors/Environment/Pushable.h"
 
 #include "FMODBlueprintStatics.h"
+#include "Controllers/CustomPlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -62,7 +63,7 @@ void APushable::SendIt(AActor* Sender,
                        UImpactData* HitImpactData,
                        const bool RageSend = false)
 {
-	if (!Sender) return;
+	if (!Sender || bIsSent) return;
 	
 	bIsSent = true;
 	HitImpactParams = HitImpactData;
@@ -83,8 +84,8 @@ void APushable::SendIt(AActor* Sender,
 		}
 	}
 
-	// calculate the cardinal direction of the launch from the owners position
-	FVector SenderToPushable = GetActorLocation() - Sender->GetActorLocation();
+	// calculate the cardinal direction of the launch from the owners ~~position~~ look direction
+	FVector SenderToPushable = Sender->GetActorRotation().Vector();
 	if (abs(SenderToPushable.X) >= abs(SenderToPushable.Y))
 	{
 		MovementVector = FVector(FMath::Sign(SenderToPushable.X), 0.0f, 0.0f);
@@ -159,11 +160,21 @@ void APushable::Explode()
 	// spawn impact object
 	// set impact object location
 	// play sound
-	const TObjectPtr<ABaseChaosImpact> Impact = GetWorld()->SpawnActor<ABaseChaosImpact>(
-			ExplosionSpawnPoint->GetComponentLocation(),
-			FRotator::ZeroRotator);
 	
-	UFMODBlueprintStatics::PlayEventAtLocation(GetWorld(), HitSound, GetTransform(), true);
+	const TObjectPtr<ABaseChaosImpact> Impact = GetWorld()->SpawnActor<ABaseChaosImpact>(
+		ExplosionSpawnPoint->GetComponentLocation(),
+		FRotator::ZeroRotator);
+
+	if (APawn* CPC = UGameplayStatics::GetPlayerPawn(GetWorld(), 0))
+	{
+		Impact->SetInstigator(CPC);
+		SetInstigator(CPC);
+	}
+	else
+	{
+		Destroy();
+	}
+	
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
 
