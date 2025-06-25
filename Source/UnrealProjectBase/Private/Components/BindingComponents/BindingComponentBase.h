@@ -19,13 +19,12 @@ protected:
 	
 	virtual void InitializeComponent() override;
 
-	// make a getter cuz its protected. 
-	AGameStateManager* GetGameStateManager() const;
 
 	//may not need this and can just set up bindings in initialize. 
 	virtual void SetupBindings();
 	
 public:	
-	// Sets default values for this component's properties
-	UBindingComponentBase();
+
+	// make a getter cuz its protected. 
+	AGameStateManager* GetGameStateManager() const {return GameStateManager;}
 };

@@ -13,9 +13,6 @@
 // this way the health component only really talks to the owning actor, the owning actor has been signed up through this binding component and talks to the GSM
 // Then the GSM can fire its own delegate off for any listeners out there. 
 
-void UBindingComponentBase::SetupBindings()
-{
-}
 
 // Sets default values for this component's properties
 UBindingComponentBase::UBindingComponentBase()
@@ -33,20 +30,20 @@ void UBindingComponentBase::InitializeComponent()
 	//get a reference to our gameStateManager and store that so the children can call it.
 	if (const UWorld* World = GetWorld())
 	{
-		//can crash if the cast fails so wrap it like this. 
-		if (GameStateManager = Cast<AGameStateManager>(World->GetGameState()))
+		if (AGameStateBase* GameState = World->GetGameState())
 		{
-			//this may be redundant
+			GameStateManager = Cast<AGameStateManager>(GameState);
 			if (GameStateManager)
 			{
-				SetupBindings();	
-			}			
-		}		
+				SetupBindings();				
+			}
+		}
 	}
 }
 
-AGameStateManager* UBindingComponentBase::GetGameStateManager() const
-{
 
-	return nullptr; //replace with real return - just here to compile code. 
+void UBindingComponentBase::SetupBindings()
+{
+	// set up the bindings to fire off in here. 
 }
+
