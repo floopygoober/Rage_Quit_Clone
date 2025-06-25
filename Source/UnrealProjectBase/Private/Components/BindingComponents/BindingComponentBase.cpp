@@ -1,8 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+#include "Components/BindingComponents/BindingComponentBase.h"
 
-#include "Components/BindingComponentBase.h"
-
+// usage and concept
 // Use the initialize component as the "begin play" for the component
 // Components initialize before any Actor beginplay fires off letting us register to our game state Event bus
 // The Binding Component will hold a reference to the GameStateManager so that we can then use that as a
@@ -13,6 +13,10 @@
 // this way the health component only really talks to the owning actor, the owning actor has been signed up through this binding component and talks to the GSM
 // Then the GSM can fire its own delegate off for any listeners out there. 
 
+void UBindingComponentBase::SetupBindings()
+{
+}
+
 // Sets default values for this component's properties
 UBindingComponentBase::UBindingComponentBase()
 {
@@ -21,23 +25,28 @@ UBindingComponentBase::UBindingComponentBase()
 	PrimaryComponentTick.bCanEverTick = false;
 }
 
-
-// Called when the game starts
-void UBindingComponentBase::BeginPlay()
-{
-	Super::BeginPlay();
-}
-
 // the components "begin play" but this fires off before any begin play letting us have a propper order for subscribing to delegates. 
 void UBindingComponentBase::InitializeComponent()
 {
 	Super::InitializeComponent();
+
+	//get a reference to our gameStateManager and store that so the children can call it.
+	if (const UWorld* World = GetWorld())
+	{
+		//can crash if the cast fails so wrap it like this. 
+		if (GameStateManager = Cast<AGameStateManager>(World->GetGameState()))
+		{
+			//this may be redundant
+			if (GameStateManager)
+			{
+				SetupBindings();	
+			}			
+		}		
+	}
 }
 
-
-// Called every frame - Can probably delete this?
-void UBindingComponentBase::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+AGameStateManager* UBindingComponentBase::GetGameStateManager() const
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-}
 
+	return nullptr; //replace with real return - just here to compile code. 
+}
