@@ -16,12 +16,11 @@ protected:
 	//GSM property
 	UPROPERTY(BlueprintReadOnly, Category = "GSM")
 	AGameStateManager* GameStateManager;
-	
-	virtual void InitializeComponent() override;
 
-
-	//may not need this and can just set up bindings in initialize. 
+	//This can be called in blueprints if desired.
 	virtual void SetupBindings();
+	
+	virtual void InitializeComponent() override;	
 	
 public:	
 

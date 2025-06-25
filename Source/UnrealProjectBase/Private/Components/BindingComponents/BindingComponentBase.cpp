@@ -14,13 +14,6 @@
 // Then the GSM can fire its own delegate off for any listeners out there. 
 
 
-// Sets default values for this component's properties
-UBindingComponentBase::UBindingComponentBase()
-{
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = false;
-}
 
 // the components "begin play" but this fires off before any begin play letting us have a propper order for subscribing to delegates. 
 void UBindingComponentBase::InitializeComponent()
@@ -44,6 +37,6 @@ void UBindingComponentBase::InitializeComponent()
 
 void UBindingComponentBase::SetupBindings()
 {
-	// set up the bindings to fire off in here. 
+	// Override in children classes to actually set up binding to GSM delegate.
 }
 
