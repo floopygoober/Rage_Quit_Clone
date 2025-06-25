@@ -81,6 +81,7 @@ void ABaseChaosImpact::DoAllActions()
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Stun)) StunInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
+	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::ExplodePrinter)) ExplodePrinterInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) ChaosExplosion();
 	if (!EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Explosion)) Destroy();
 }
@@ -153,7 +154,7 @@ void ABaseChaosImpact::StunInRadius()
 	
 	for (const AActor* OverlappedActor : OverlappedActors)
 	{
-		if (GetInstigator() != OverlappedActor)
+		if (GetInstigator() && GetInstigator() != OverlappedActor)
 		{
 			if (UHealthComponent* HitHealthComponent = OverlappedActor->GetComponentByClass<UHealthComponent>())
 			{
@@ -169,7 +170,7 @@ void ABaseChaosImpact::DamageInRadius()
 
 	for (AActor* OverlappedActor : OverlappedActors)
 	{
-		if (GetInstigator() != OverlappedActor)
+		if (GetInstigator() && GetInstigator() != OverlappedActor)
 		{
 			UGameplayStatics::ApplyDamage(OverlappedActor,
 				ImpactData->ExplosionDamage,
@@ -195,15 +196,35 @@ void ABaseChaosImpact::CausePushInRadius()
 	{
 		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
 		{
-			PushableActor->SendIt(GetInstigator(),
-			                      ImpactData->PushDistance,
-			                      ImpactData->PushDuration,
-			                      ImpactData->PushableImpactData,
-			                      ImpactData->IsRageImpact);
+			if (GetInstigator())
+			{
+				PushableActor->SendIt(GetInstigator(),
+					ImpactData->PushDistance,
+					ImpactData->PushDuration,
+					ImpactData->PushableImpactData,
+					ImpactData->IsRageImpact);
+			}
 		}
 	}
 }
 
+void ABaseChaosImpact::ExplodePrinterInRadius()
+{
+	if (OverlappedActors.IsEmpty()) return;
+
+	for (AActor* OverlappedActor : OverlappedActors)
+	{
+		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
+		{
+			if (!PushableActor->GetInstigator())
+			{
+				// make sure to set the new impact params of the pushable
+				PushableActor->HitImpactParams = ImpactData->PushableImpactData;
+				PushableActor->Explode();
+			}
+		}
+	}
+}
 
 /*
 this is a dual-purpose function
