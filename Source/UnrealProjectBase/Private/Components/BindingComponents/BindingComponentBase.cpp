@@ -28,7 +28,7 @@ void UBindingComponentBase::InitializeComponent()
 			GameStateManager = Cast<AGameStateManager>(GameState);
 			if (GameStateManager)
 			{
-				SetupBindings();				
+				SetupBindings();
 			}
 		}
 	}
@@ -38,5 +38,7 @@ void UBindingComponentBase::InitializeComponent()
 void UBindingComponentBase::SetupBindings()
 {
 	// Override in children classes to actually set up binding to GSM delegate.
+	// Also call the OnSetupBindings event so that we can use it in blueprints
+	OnSetupBindings.Broadcast();	
 }
 

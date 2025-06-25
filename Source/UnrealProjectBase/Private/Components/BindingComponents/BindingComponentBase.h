@@ -7,6 +7,8 @@
 #include "Managers/GameStateManager.h"
 #include "BindingComponentBase.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSetupBPBindings);
+
 UCLASS(Abstract, meta=(BlueprintSpawnableComponent))
 class UBindingComponentBase : public UActorComponent
 {
@@ -17,13 +19,18 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "GSM")
 	AGameStateManager* GameStateManager;
 
-	//This can be called in blueprints if desired.
-	virtual void SetupBindings();
 	
 	virtual void InitializeComponent() override;	
 	
 public:	
 
+	//This can be called in blueprints if desired.
+	UFUNCTION(BlueprintCallable, Category = "Init Bindings")
+	virtual void SetupBindings();
+
+	UPROPERTY(BlueprintAssignable, Category = "Init Bindings")
+	FSetupBPBindings OnSetupBindings;
+	
 	// make a getter cuz its protected. 
 	AGameStateManager* GetGameStateManager() const {return GameStateManager;}
 };
