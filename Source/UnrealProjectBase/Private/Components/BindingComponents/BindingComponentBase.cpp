@@ -16,7 +16,7 @@
 
 UBindingComponentBase::UBindingComponentBase()
 {
-	bWantsInitializeComponent = true; // NEEDS THIS
+	bWantsInitializeComponent = true; // NEEDS THIS - wont initialize automatically without it. 
 	PrimaryComponentTick.bCanEverTick = false; // doesnt need to tick
 }
 
@@ -30,8 +30,8 @@ void UBindingComponentBase::InitializeComponent()
 	{
 		if (AGameStateBase* GameState = World->GetGameState())
 		{
-			GameStateManager = Cast<AGameStateManager>(GameState);
-			if (GameStateManager)
+			GameStateBus = Cast<AGameStateEventBus>(GameState);
+			if (GameStateBus)
 			{
 				SetupBindings();
 			}

@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "Managers/GameStateManager.h"
+#include "Managers/GameStateEventBus.h"
 #include "BindingComponentBase.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSetupBPBindings);
@@ -17,21 +17,20 @@ class UBindingComponentBase : public UActorComponent
 protected:
 	//GSM property
 	UPROPERTY(BlueprintReadOnly, Category = "GSM")
-	AGameStateManager* GameStateManager;
+	AGameStateEventBus* GameStateBus;
 
 	UBindingComponentBase();
 	
 	virtual void InitializeComponent() override;	
 	
-public:	
-
 	//This can be called in blueprints if desired.
 	UFUNCTION(BlueprintCallable, Category = "Init Bindings")
 	virtual void SetupBindings();
 
+public:	
 	UPROPERTY(BlueprintAssignable, Category = "Init Bindings")
 	FSetupBPBindings OnSetupBindings;
 	
 	// make a getter cuz its protected. 
-	AGameStateManager* GetGameStateManager() const {return GameStateManager;}
+	AGameStateEventBus* GetGameStateManager() const {return GameStateBus;}
 };

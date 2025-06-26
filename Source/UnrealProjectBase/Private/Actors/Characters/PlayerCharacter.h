@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Camera/CameraComponent.h"
+#include "Components/BindingComponents/PlayerBindingComponent.h"
 #include "Components/HealthComponent.h"
 #include "Components/ReflectionSphere.h"
 #include "Components/Shover.h"
@@ -59,6 +60,8 @@ protected:
 	UHealthComponent* HealthComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
+	UPROPERTY(BlueprintReadOnly)
+	UPlayerBindingComponent* PlayerBindingComponent;
 #pragma endregion
 
 #pragma region DELEGATES
@@ -176,6 +179,7 @@ public:
 	void EndRage();
 	UFUNCTION(BlueprintCallable)
 	void KillPlayer();
-
+	UFUNCTION(BlueprintCallable)
+	void HandleDeadBot(AActor* DeadBot);
 #pragma endregion
 };

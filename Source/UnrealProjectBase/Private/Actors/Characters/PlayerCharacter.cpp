@@ -43,6 +43,9 @@ APlayerCharacter::APlayerCharacter()
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
+
+	// setup binding component
+	PlayerBindingComponent = CreateDefaultSubobject<UPlayerBindingComponent>(TEXT("PlayerBindingComponent"));
 }
 
 #pragma region CALLBACKS
@@ -367,6 +370,16 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchCharacter(LaunchVelocity, false, true);
 
 		Shover->StartShover();
+	}
+}
+
+void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
+{
+	// Trigger the HUDS crosshair beheaviour. any other things we want as well.
+	// test with a print string
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Killed a guy dead");
 	}
 }
 
