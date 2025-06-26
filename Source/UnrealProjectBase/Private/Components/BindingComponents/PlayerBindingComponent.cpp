@@ -19,16 +19,3 @@ void UPlayerBindingComponent::SetupBindings()
 		}
 	}
 }
-
-// clean up the bindings you made in the player
-void UPlayerBindingComponent::OnComponentDestroyed(bool bDestroyingHierarchy)
-{
-	Super::OnComponentDestroyed(bDestroyingHierarchy);
-	 if (GameStateBus)
-	 {
-		 if (APlayerCharacter* Player = Cast<APlayerCharacter>(GetOwner()))
-		 {
-			 GameStateBus->OnBotDeath.RemoveDynamic(Player, &APlayerCharacter::HandleDeadBot);
-		 }
-	 }	
-}

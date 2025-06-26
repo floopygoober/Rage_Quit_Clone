@@ -15,6 +15,6 @@ class UPlayerBindingComponent : public UBindingComponentBase
 	GENERATED_BODY()
 
 	virtual void SetupBindings() override;
-	virtual void OnComponentDestroyed(bool bDestroyingHierarchy) override;
+	//virtual void OnComponentDestroyed(bool bDestroyingHierarchy) override;
 	
 };
