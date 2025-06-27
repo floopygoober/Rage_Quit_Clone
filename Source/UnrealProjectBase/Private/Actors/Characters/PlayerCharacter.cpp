@@ -375,12 +375,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 
 void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
 {
-	// Trigger the HUDS crosshair beheaviour. any other things we want as well.
-	// test with a print string
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, "Killed a guy dead");
-	}
+	//until i plug the entire HUD into the player class ill send an event for now. SS
 }
 
 #pragma region RAGE
