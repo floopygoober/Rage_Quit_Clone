@@ -161,7 +161,7 @@ protected:
 	UFUNCTION()
 	void DashSmashLerpToLocation();
 	UFUNCTION()
-	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation);
+	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams);
 	UFUNCTION()
 	void EnableRageJitter();
 

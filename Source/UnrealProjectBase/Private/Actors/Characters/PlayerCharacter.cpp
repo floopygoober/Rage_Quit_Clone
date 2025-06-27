@@ -127,7 +127,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
-			DoShockwave(Hit.Normal, Hit.Location);
+			DoShockwave(Hit.Normal, Hit.Location, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
 		}
 	}
 }
@@ -258,7 +258,7 @@ void APlayerCharacter::DashSmashLerpToLocation()
 	// }
 }
 
-void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation)
+void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams)
 {
 	bDoShockwaveOnLand = false;
 	//unpause animation
@@ -271,9 +271,8 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	Shover->EndShover();
 
 	// track actors to ignore
-	TArray<AActor*> TrackedActorsToIgnore({this});
-	UShockwaveAttack* ShockwaveParams = bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams;
 	if (!ShockwaveParams) return;
+	TArray<AActor*> TrackedActorsToIgnore({this});
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
@@ -462,7 +461,7 @@ void APlayerCharacter::TryUseRage()
 		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
 
-		DoShockwave(FVector::UpVector, GetActorLocation());
+		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
 		
 		OnRageUsed.Broadcast();
 	}

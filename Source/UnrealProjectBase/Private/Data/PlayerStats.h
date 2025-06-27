@@ -92,7 +92,7 @@ public:
 	UNiagaraSystem* RageVFX;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
-	TObjectPtr<UImpactData> OnRageExplosion;
+	UShockwaveAttack* UseRageShockwaveParams;
 	
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
