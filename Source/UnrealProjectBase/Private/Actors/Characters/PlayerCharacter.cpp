@@ -43,7 +43,6 @@ APlayerCharacter::APlayerCharacter()
 	ReflectionSphere->ComponentTags.Add("ReflectorCollider");
 	// channel for PlayerDetection
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
-
 	// setup binding component
 	PlayerBindingComponent = CreateDefaultSubobject<UPlayerBindingComponent>(TEXT("PlayerBindingComponent"));
 }
@@ -381,16 +380,15 @@ void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
 	}
 }
 
-void APlayerCharacter::CreateAndShowHUD()
+void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 {
-	if (!PlayerHUD)
+	if (!PlayerHUD || !InPLayerController)
 	{
 		// This assumes you have a TSubclassOf<UPlayerHUD> property set to your BP widget class
 		// unreal needs to know this i think so it can tell how to create the hud? need to read more on this
 		if (PlayerHUDClass) // --> UPROPERTY(EditDefaultsOnly) TSubclassOf<UPlayerHUD> HUDWidgetClass;
-		{
-			APlayerController* PC = Cast<APlayerController>(GetController());
-			PlayerHUD = CreateWidget<UPlayerHUD>(PC, PlayerHUDClass);
+		{	
+			PlayerHUD = CreateWidget<UPlayerHUD>(InPLayerController, PlayerHUDClass);
 
 			if (PlayerHUD)
 			{

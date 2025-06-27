@@ -187,6 +187,6 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void HandleDeadBot(AActor* DeadBot);
 	UFUNCTION(BlueprintCallable)
-	void CreateAndShowHUD();
+	void CreateAndShowHUD(APlayerController* InPLayerController);
 #pragma endregion
 };

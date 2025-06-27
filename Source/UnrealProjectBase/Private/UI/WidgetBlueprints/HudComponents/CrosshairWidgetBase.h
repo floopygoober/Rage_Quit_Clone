@@ -31,13 +31,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Crosshair Effects")
 	float DefaultChargeAmount = 0.15f;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Crosshair Effects")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Crosshair Effects")
 	float MaxScale = 1.5f;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Crosshair Effects")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Crosshair Effects")
 	float DecaySpeed = 0.6f; // ratio for how fast the decay takes. higher = faster
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Crosshair Effects")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Crosshair Effects")
 	float ChargeDecayDelay = 3.0f; // how long between kills it takes before the decay kicks in (seconds)
 
 	// internal tracking values 
