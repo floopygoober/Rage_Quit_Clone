@@ -375,7 +375,29 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 
 void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
 {
-	//until i plug the entire HUD into the player class ill send an event for now. SS
+	if (PlayerHUD)
+	{
+		PlayerHUD->NotifyBotDied();
+	}
+}
+
+void APlayerCharacter::CreateAndShowHUD()
+{
+	if (!PlayerHUD)
+	{
+		// This assumes you have a TSubclassOf<UPlayerHUD> property set to your BP widget class
+		// unreal needs to know this i think so it can tell how to create the hud? need to read more on this
+		if (PlayerHUDClass) // --> UPROPERTY(EditDefaultsOnly) TSubclassOf<UPlayerHUD> HUDWidgetClass;
+		{
+			APlayerController* PC = Cast<APlayerController>(GetController());
+			PlayerHUD = CreateWidget<UPlayerHUD>(PC, PlayerHUDClass);
+
+			if (PlayerHUD)
+			{
+				PlayerHUD->AddToViewport();
+			}
+		}
+	}
 }
 
 #pragma region RAGE

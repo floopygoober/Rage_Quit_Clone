@@ -6,6 +6,9 @@
 #include "Blueprint/UserWidget.h"
 #include "PlayerHUD.generated.h"
 
+class UCrosshairWidgetBase;
+class UHealthBar;
+
 /**
  * the player HUD class will bring together all the other components for the hud
  * with the master hud class being done here in C++ I can pass one player reference in
@@ -17,10 +20,20 @@ class UPlayerHUD : public UUserWidget
 {
 	GENERATED_BODY()
 
-private:
-	// health bar widget of type Healthbar
+public:
+	// Reference to the crosshair widget (assign in BP - port to cpp later)
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UCrosshairWidgetBase* CrosshairWidget;
+
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	class UHealthBar* Healthbar;
+	 UHealthBar* Healthbar;
+	
+	// like a transfer for our bus. some fuckass transit system we have here at GMS
+	UFUNCTION(BlueprintCallable)
+	void NotifyBotDied();
+
+#pragma region OldLayout
+
 
 	/*
 	 * TODO: ADD CORRESPONDING WIDGET COMPONENT CLASSES FOR MAIN HUD CLASS TO PASS PLAYER* INTO
@@ -57,4 +70,5 @@ private:
 
 	// im now realizing this will take more than the time I have available today so im going to
 	// do the you're fired screenflash for now then come back to making each component. 
+#pragma endregion
 };

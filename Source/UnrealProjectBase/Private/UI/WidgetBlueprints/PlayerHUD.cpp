@@ -1,5 +1,12 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+#pragma once
 
+#include "PlayerHUD.h"
+#include "HudComponents/CrosshairWidgetBase.h"
 
-#include "UI/WidgetBlueprints/PlayerHUD.h"
-
+void UPlayerHUD::NotifyBotDied()
+{
+	if (CrosshairWidget)
+	{
+		CrosshairWidget->AddCrosshairProgression();
+	}
+}

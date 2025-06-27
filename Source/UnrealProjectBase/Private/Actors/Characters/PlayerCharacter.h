@@ -8,6 +8,7 @@
 #include "Components/HealthComponent.h"
 #include "Components/ReflectionSphere.h"
 #include "Components/Shover.h"
+#include "UI/WidgetBlueprints/PlayerHUD.h"
 #include "Data/PlayerStats.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
@@ -62,6 +63,10 @@ protected:
 	AHammer* Hammer;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerBindingComponent* PlayerBindingComponent;
+	UPROPERTY(BlueprintReadOnly)
+	UPlayerHUD* PlayerHUD;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI")
+	TSubclassOf<UPlayerHUD> PlayerHUDClass; // no idea why i need this but it gets really mad without it. i think its because unreal needs to know what type of hud im making.
 #pragma endregion
 
 #pragma region DELEGATES
@@ -181,5 +186,7 @@ public:
 	void KillPlayer();
 	UFUNCTION(BlueprintCallable)
 	void HandleDeadBot(AActor* DeadBot);
+	UFUNCTION(BlueprintCallable)
+	void CreateAndShowHUD();
 #pragma endregion
 };
