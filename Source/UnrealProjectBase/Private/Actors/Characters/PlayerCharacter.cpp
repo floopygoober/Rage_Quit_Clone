@@ -48,6 +48,8 @@ APlayerCharacter::APlayerCharacter()
 	PlayerBindingComponent = CreateDefaultSubobject<UPlayerBindingComponent>(TEXT("PlayerBindingComponent"));
 	// setup speed lines niagara component
 	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
+	SpeedLines->SetupAttachment(Camera);
+	SpeedLines->SetAutoActivate(false);
 }
 
 #pragma region CALLBACKS
