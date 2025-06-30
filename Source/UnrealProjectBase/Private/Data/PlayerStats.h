@@ -92,6 +92,12 @@ public:
 	UNiagaraSystem* RageVFX;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+	float OnUseRageTimeSlowFactor = 0.5f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
+	float OnUseRageTimeSlowRealtimeDuration = 0.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
 	UShockwaveAttack* UseRageShockwaveParams;
 	
     // Reflection
@@ -102,10 +108,10 @@ public:
     float ReflectionFreezeFrameDuration = 0.1f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
-	float TimeSlowFactor = 0.7;
+	float ReflectionTimeSlowFactor = 0.7;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
-	float TimeSlowLengthRealtime = 0.5f;
+	float ReflectionTimeSlowRealtimeDuration = 0.5f;
 
      UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
     TEnumAsByte<EDrawDebugTrace::Type> AssistDebugType = EDrawDebugTrace::None;

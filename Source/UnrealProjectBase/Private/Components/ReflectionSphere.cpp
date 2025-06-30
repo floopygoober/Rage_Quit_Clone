@@ -56,7 +56,7 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 
 		// hit pause & vfx
 		Player->GetMesh()->bPauseAnims = true;
-		UGameplayStatics::SetGlobalTimeDilation(World, Player->PlayerStats->TimeSlowFactor);
+		UGameplayStatics::SetGlobalTimeDilation(World, Player->PlayerStats->ReflectionTimeSlowFactor);
 		UGameplayStatics::GetPlayerCameraManager(World, 0)->StartCameraShake(Player->PlayerStats->SuccessfulParryCameraShake);
 
 		FTimerHandle FreezeFrameTimerHandle;
@@ -81,7 +81,7 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 					UGameplayStatics::SetGlobalTimeDilation(WeakThis->GetWorld(), 1);
 				}
 			}),
-			Player->PlayerStats->TimeSlowLengthRealtime,
+			Player->PlayerStats->ReflectionTimeSlowRealtimeDuration,
 			false);
 	}
 	else
