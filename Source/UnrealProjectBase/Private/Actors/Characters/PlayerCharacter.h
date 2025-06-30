@@ -13,6 +13,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class UNiagaraComponent;
 class AHammer;
 class UDecalComponent;
 class UCapsuleComponent;
@@ -61,6 +62,8 @@ protected:
 	UHealthComponent* HealthComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UNiagaraComponent* SpeedLines;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerBindingComponent* PlayerBindingComponent;
 	UPROPERTY(BlueprintReadOnly)

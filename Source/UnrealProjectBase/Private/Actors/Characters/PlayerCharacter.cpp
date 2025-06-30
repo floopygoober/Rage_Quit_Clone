@@ -5,6 +5,7 @@
 
 #include "Actors/BaseChaosImpact.h"
 #include "FMODBlueprintStatics.h"
+#include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
@@ -45,6 +46,8 @@ APlayerCharacter::APlayerCharacter()
 	ReflectionSphere->SetCollisionObjectType(ECC_GameTraceChannel7);
 	// setup binding component
 	PlayerBindingComponent = CreateDefaultSubobject<UPlayerBindingComponent>(TEXT("PlayerBindingComponent"));
+	// setup speed lines niagara component
+	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
 }
 
 #pragma region CALLBACKS
@@ -269,6 +272,8 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
 	Shover->EndShover();
+	// close speedlines
+	SpeedLines->Deactivate();
 
 	// track actors to ignore
 	if (!ShockwaveParams) return;
@@ -368,6 +373,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchCharacter(LaunchVelocity, false, true);
 
 		Shover->StartShover();
+		SpeedLines->Activate();
 	}
 }
 
