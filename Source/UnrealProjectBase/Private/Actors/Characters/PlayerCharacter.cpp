@@ -457,6 +457,18 @@ void APlayerCharacter::TryUseRage()
 			PlayerStats->RageUsedFMODEvent,
 			true);
 		UsedRage.Instance->release();
+
+		// set time dilation and timer for time dilation
+		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->OnUseRageTimeSlowFactor);
+		FTimerHandle OnUseRageTimeSlowHandle;
+		GetWorldTimerManager().SetTimer(
+		OnUseRageTimeSlowHandle,
+		FTimerDelegate::CreateLambda([this]()
+		{
+			UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.0f);
+		}),
+		PlayerStats->OnUseRageTimeSlowRealtimeDuration * PlayerStats->OnUseRageTimeSlowFactor,
+		false);
 		
 		GetWorldTimerManager().ClearTimer(JitterTimerHandle);
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
