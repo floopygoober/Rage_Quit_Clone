@@ -4,13 +4,14 @@
 
 #include "CoreMinimal.h"
 #include "DA_BaseBot.h"
+#include "Interfaces/Stunable.h"
 #include "DA_BaseEnemyBot.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class UNREALPROJECTBASE_API UDA_BaseEnemyBot : public UDA_BaseBot
+class UNREALPROJECTBASE_API UDA_BaseEnemyBot : public UDA_BaseBot, public IStunable
 {
 	GENERATED_BODY()
 
@@ -45,4 +46,12 @@ public:
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> AttackAnimations;
+
+	UFUNCTION(BlueprintCallable)
+	virtual void ApplyStun_Implementation() override;
 };
+
+inline void UDA_BaseEnemyBot::ApplyStun_Implementation()
+{
+	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, "enemy Robot default implementation of ApplyStun");
+}

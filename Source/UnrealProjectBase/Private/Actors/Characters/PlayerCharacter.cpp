@@ -50,6 +50,7 @@ APlayerCharacter::APlayerCharacter()
 	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
 	SpeedLines->SetupAttachment(Camera);
 	SpeedLines->SetAutoActivate(false);
+	SpeedLines->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
 #pragma region CALLBACKS
