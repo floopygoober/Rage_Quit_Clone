@@ -344,7 +344,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->LightAttackStepForce;
 		LaunchVelocity.Z = 0;
 		
-		LaunchCharacter(LaunchVelocity, false, false);
+		LaunchCharacter(LaunchVelocity, true, true);
 		
 		FTimerHandle TimerHandle;
 		GetWorldTimerManager().SetTimer(
@@ -365,7 +365,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchVelocity.Z += PlayerStats->ChargeAddedZ;
 		LaunchVelocity.Z -= FMath::Clamp(GetCharacterMovement()->GetLastUpdateVelocity().Z, 0.0f, 200.0f);
 	
-		LaunchCharacter(LaunchVelocity, false, true);
+		LaunchCharacter(LaunchVelocity, true, true);
 
 		Shover->StartShover();
 	}
