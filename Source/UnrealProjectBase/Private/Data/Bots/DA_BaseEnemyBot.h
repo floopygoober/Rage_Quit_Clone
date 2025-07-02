@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "DA_BaseBot.h"
+#include "Interfaces/Stunable.h"
 #include "DA_BaseEnemyBot.generated.h"
 
 /**
@@ -46,3 +47,4 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> AttackAnimations;
 };
+

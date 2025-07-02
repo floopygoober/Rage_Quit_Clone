@@ -10,6 +10,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/HealthComponent.h"
+#include "Interfaces/Stunable.h"
 
 
 // Called when the game starts or when spawned
@@ -78,6 +79,7 @@ void ABaseChaosImpact::DoAllActions()
 {
 	// sort of master explosion function, rather than calling all functions in sequentially in blueprint
 	if (!ImpactData) return;
+	// NOTE: bad code i wrote depends on stun being called prior to damage. keep that in mind please
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Stun)) StunInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
@@ -152,13 +154,13 @@ void ABaseChaosImpact::StunInRadius()
 {
 	if (OverlappedActors.IsEmpty()) return;
 	
-	for (const AActor* OverlappedActor : OverlappedActors)
+	for (AActor* OverlappedActor : OverlappedActors)
 	{
 		if (GetInstigator() && GetInstigator() != OverlappedActor)
 		{
-			if (UHealthComponent* HitHealthComponent = OverlappedActor->GetComponentByClass<UHealthComponent>())
+			if (OverlappedActor->GetClass()->ImplementsInterface(UStunable::StaticClass()))
 			{
-				HitHealthComponent->SetHealth(1);
+				IStunable::Execute_ApplyStun(OverlappedActor);
 			}
 		}
 	}
