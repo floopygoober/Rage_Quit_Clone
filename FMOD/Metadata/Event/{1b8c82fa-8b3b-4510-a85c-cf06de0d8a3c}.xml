@@ -5,7 +5,7 @@
 			<value>CoworkerAttack</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{398b07ff-2dd8-4a9f-bc6d-738740d8abd7}</destination>
@@ -118,6 +118,7 @@
 	<object class="MixerBusEffectChain" id="{d1d8eeea-cb74-4e9a-988c-b73c49e3b436}">
 		<relationship name="effects">
 			<destination>{132dc9bd-fc6e-41ca-b26b-14dbfd66788b}</destination>
+			<destination>{022cbfc1-c00b-41b2-b3ae-3ab4cca30378}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{a814bf53-772c-472e-adfb-111cf8e3559f}" />
@@ -159,5 +160,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{9a2879d8-3daf-4a57-bbbf-d4ae800746ca}" />
 	<object class="MixerBusFader" id="{132dc9bd-fc6e-41ca-b26b-14dbfd66788b}" />
+	<object class="SpatialiserEffect" id="{022cbfc1-c00b-41b2-b3ae-3ab4cca30378}" />
 	<object class="MixerBusFader" id="{8826e0b7-3987-4704-afc3-78716071bc27}" />
 </objects>
