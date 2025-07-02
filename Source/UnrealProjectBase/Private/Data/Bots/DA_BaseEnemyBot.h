@@ -11,7 +11,7 @@
  * 
  */
 UCLASS()
-class UNREALPROJECTBASE_API UDA_BaseEnemyBot : public UDA_BaseBot, public IStunable
+class UNREALPROJECTBASE_API UDA_BaseEnemyBot : public UDA_BaseBot
 {
 	GENERATED_BODY()
 
@@ -46,12 +46,5 @@ public:
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
 	TArray<UAnimMontage*> AttackAnimations;
-
-	UFUNCTION(BlueprintCallable)
-	virtual void ApplyStun_Implementation() override;
 };
 
-inline void UDA_BaseEnemyBot::ApplyStun_Implementation()
-{
-	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, "enemy Robot default implementation of ApplyStun");
-}

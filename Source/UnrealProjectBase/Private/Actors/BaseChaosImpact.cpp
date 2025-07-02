@@ -79,6 +79,7 @@ void ABaseChaosImpact::DoAllActions()
 {
 	// sort of master explosion function, rather than calling all functions in sequentially in blueprint
 	if (!ImpactData) return;
+	// NOTE: bad code i wrote depends on stun being called prior to damage. keep that in mind please
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Stun)) StunInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Damage)) DamageInRadius();
 	if (EnumHasAnyFlags(static_cast<EExplosionActionFlags>(ImpactData->ExplosionActions), EExplosionActionFlags::Push)) CausePushInRadius();
@@ -157,7 +158,7 @@ void ABaseChaosImpact::StunInRadius()
 	{
 		if (GetInstigator() && GetInstigator() != OverlappedActor)
 		{
-			if (!OverlappedActor->GetClass()->ImplementsInterface(UStunable::StaticClass()))
+			if (OverlappedActor->GetClass()->ImplementsInterface(UStunable::StaticClass()))
 			{
 				IStunable::Execute_ApplyStun(OverlappedActor);
 			}

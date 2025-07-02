@@ -24,9 +24,5 @@ class IStunable
 public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void ApplyStun();
-
-	virtual void ApplyStun_Implementation()
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, "True Default apply stun");
-	}
+	virtual void ApplyStun_Implementation();
 };
