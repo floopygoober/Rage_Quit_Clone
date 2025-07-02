@@ -18,7 +18,8 @@ public class UnrealProjectBase : ModuleRules
 			"FieldSystemEngine", 
 			"FMODStudio",
 			"Niagara",
-			"UMG"
+			"UMG",
+			"AIModule"
 		});
 	}
 }
