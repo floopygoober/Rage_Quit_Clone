@@ -46,6 +46,7 @@ const TArray<TEnumAsByte<EObjectTypeQuery>>& ABaseChaosImpact::GetObjectTypesToH
 		UEngineTypes::ConvertToObjectType(ECC_WorldDynamic),
 		UEngineTypes::ConvertToObjectType(ECC_PhysicsBody),
 		UEngineTypes::ConvertToObjectType(ECC_Pawn),
+		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel2), // Player?
 		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel4), // Enemy
 		UEngineTypes::ConvertToObjectType(ECC_GameTraceChannel9)  // Coworker
 	};
