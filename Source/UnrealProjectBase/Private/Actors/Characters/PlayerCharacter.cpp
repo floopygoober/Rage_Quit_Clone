@@ -276,7 +276,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	// invalidate shockwave attack timer used for shover
 	Shover->EndShover();
 	// close speedlines
-	SpeedLines->Deactivate();
+	SpeedLines->DeactivateImmediate();
 
 	// track actors to ignore
 	if (!ShockwaveParams) return;
