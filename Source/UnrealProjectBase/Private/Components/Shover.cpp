@@ -46,10 +46,12 @@ void UShover::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponen
 
 void UShover::StartShover()
 {
-	if (const AActor* Owner = GetOwner())
+	if (AActor* Owner = GetOwner())
 	{
 		FTimerManagerTimerParameters TimerParameters(true, true, 0.0f);
 
+		TrackedHitActors.Add(Owner);
+		
 		TWeakObjectPtr WeakThis = this;
 		Owner->GetWorldTimerManager().SetTimer(
 			ShoverTimerHandle,

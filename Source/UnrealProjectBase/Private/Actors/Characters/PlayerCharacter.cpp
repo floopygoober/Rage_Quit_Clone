@@ -146,7 +146,6 @@ void APlayerCharacter::OnReflectionSphereBeginOverlap(UPrimitiveComponent* Overl
 
 void APlayerCharacter::OnFirstShoverHit()
 {
-	
 	// camera shake
 	const ACustomPlayerController* PC = Cast<ACustomPlayerController>(GetController());
 	PC->PlayerCameraManager->StartCameraShake(PlayerStats->FirstHitCameraShake);
@@ -154,25 +153,28 @@ void APlayerCharacter::OnFirstShoverHit()
 	// slow down player
 	GetCharacterMovement()->Velocity *= (1 - PlayerStats->VelocitySlowOnFirstHit);
 	
-	// cache player velocity, set gravity to zero
-	FVector CachedPlayerVelocity = GetVelocity();
-	GetCharacterMovement()->Velocity = FVector::ZeroVector;
-	GetCapsuleComponent()->SetEnableGravity(false);
-								
-	FTimerHandle TimeStopTimerHandle;
-	GetOwner()->GetWorldTimerManager().SetTimer(
-		TimeStopTimerHandle,
-		FTimerDelegate::CreateLambda([this, CachedPlayerVelocity]()
-		{
-			if (this)
+	if (PlayerStats->TimeStopOnFirstHit > 0)
+	{
+		// cache player velocity, set gravity to zero
+		FVector CachedPlayerVelocity = GetVelocity();
+		GetCharacterMovement()->Velocity = FVector::ZeroVector;
+		GetCapsuleComponent()->SetEnableGravity(false);
+		
+		FTimerHandle TimeStopTimerHandle;
+		GetOwner()->GetWorldTimerManager().SetTimer(
+			TimeStopTimerHandle,
+			FTimerDelegate::CreateLambda([this, CachedPlayerVelocity]()
 			{
-				// reset velocity
-				GetCharacterMovement()->Velocity = CachedPlayerVelocity;
-				GetCapsuleComponent()->SetEnableGravity(true);
-			}
-		}),
-		PlayerStats->TimeStopOnFirstHit,
-		false);
+				if (this)
+				{
+					// reset velocity
+					GetCharacterMovement()->Velocity = CachedPlayerVelocity;
+					GetCapsuleComponent()->SetEnableGravity(true);
+				}
+			}),
+			PlayerStats->TimeStopOnFirstHit,
+			false);
+	}
 }
 
 /**

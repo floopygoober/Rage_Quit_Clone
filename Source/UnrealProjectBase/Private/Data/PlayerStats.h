@@ -43,7 +43,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	float ChargeAddedZ = 100.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling", meta=(ClampMin=0.001))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	float TimeStopOnFirstHit = 0.05;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
