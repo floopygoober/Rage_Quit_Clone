@@ -47,14 +47,14 @@ public:
 	float ForceAngleFromHorizontal = 45.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Radial")
 	float Radius = 90.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radial")
+	bool bPureVert = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	int ExplosionDamage = 1;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ChaosDamage = 75000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 250.0f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
-	bool bPureVert = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
