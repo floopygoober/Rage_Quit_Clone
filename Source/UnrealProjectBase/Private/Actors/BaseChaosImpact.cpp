@@ -260,17 +260,36 @@ void ABaseChaosImpact::ChaosExplosion()
 				FieldSystemMetaDataFilter,
 				RadialFalloff);
 
-			RadialVector->SetRadialVector(ImpactData->ExplosionForce,
-				GetActorLocation());
+			// FIXME: currently under too much pressure to do a cleaner version of this
+			if (ImpactData->bPureVert)
+			{
+				UniformVector->SetUniformVector(ImpactData->ExplosionForce,
+					FVector::UpVector);
+					
+				CullingField->SetCullingField(RadialFalloff,
+			UniformVector,
+			Field_Culling_Outside);
 
-			CullingField->SetCullingField(RadialFalloff,
-				RadialVector,
-				Field_Culling_Outside);
+				FieldSystemComponent->ApplyPhysicsField(true,
+					Field_LinearVelocity,
+					FieldSystemMetaDataFilter,
+					CullingField);
+			}
+			else
+			{
+				RadialVector->SetRadialVector(ImpactData->ExplosionForce,
+					GetActorLocation());
 
-			FieldSystemComponent->ApplyPhysicsField(true,
-				Field_LinearVelocity,
-				FieldSystemMetaDataFilter,
-				CullingField);
+				CullingField->SetCullingField(RadialFalloff,
+					RadialVector,
+					Field_Culling_Outside);
+
+				FieldSystemComponent->ApplyPhysicsField(true,
+					Field_LinearVelocity,
+					FieldSystemMetaDataFilter,
+					CullingField);
+			}
+			
 			break;
 		}
 	case EExplosionTypes::Box:

@@ -53,6 +53,8 @@ public:
 	float ChaosDamage = 75000.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
 	float ExplosionForce = 250.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Values")
+	bool bPureVert = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Debug")
 	bool bShowDebug = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pushing")
