@@ -37,7 +37,6 @@ void APushable::BeginPlay()
 {
 	Super::BeginPlay();
 	Mesh->SetSimulatePhysics(true);
-
 	
 	// lock rotation
 	Mesh->BodyInstance.bLockRotation = true;
@@ -178,7 +177,27 @@ void APushable::Explode()
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
 
-	Destroy();
+	// basically disable printer as much as possible
+	Mesh->SetVisibility(false);
+	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
+	Mesh->SetSimulatePhysics(false);
+	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	// wait a bit to actually destroy it
+	FTimerHandle DestroyPrinterTimer;
+	TWeakObjectPtr WeakThis = this;
+	GetWorldTimerManager().SetTimer(
+		DestroyPrinterTimer,
+		FTimerDelegate::CreateLambda([WeakThis]()
+		{
+			if (WeakThis.IsValid())
+			{
+				WeakThis->Destroy();
+			}
+		}),
+		5.0f,
+		false
+	);
 }
 
 // Called every frame
