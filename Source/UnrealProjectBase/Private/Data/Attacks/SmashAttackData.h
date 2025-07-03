@@ -6,6 +6,7 @@
 #include "Engine/DataAsset.h"
 #include "SmashAttackData.generated.h"
 
+class UNiagaraSystem;
 /**
  * 
  */
@@ -28,4 +29,6 @@ public:
 	bool OnGround = true;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UImpactData* BoxImpactData;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UNiagaraSystem* AttackVFX;
 }; 
