@@ -179,8 +179,8 @@ void APushable::Explode()
 
 	// basically disable printer as much as possible
 	Mesh->SetVisibility(false);
-	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetSimulatePhysics(false);
+	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	// wait a bit to actually destroy it
