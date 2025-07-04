@@ -16,5 +16,5 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 
 public:
 	UFUNCTION(BlueprintCallable)
-	bool TryPlaySubtitledAudio();
+	bool QueueSubtitledAudio();
 };

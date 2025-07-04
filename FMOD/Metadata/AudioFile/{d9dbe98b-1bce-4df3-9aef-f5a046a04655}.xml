@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{d9dbe98b-1bce-4df3-9aef-f5a046a04655}">
+		<property name="note" />
 		<property name="assetPath">
 			<value>Voice/Hello/39 - Hello-Greetings 3.wav</value>
 		</property>

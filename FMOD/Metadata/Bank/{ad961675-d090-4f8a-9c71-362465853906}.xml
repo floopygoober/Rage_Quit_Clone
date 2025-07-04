@@ -10,5 +10,19 @@
 		<relationship name="folder">
 			<destination>{818463da-8403-4cf4-b124-5ed2aa653b05}</destination>
 		</relationship>
+		<relationship name="audioTable">
+			<destination>{8ebc7cab-715e-4a49-8009-fd4411aeafa7}</destination>
+		</relationship>
+	</object>
+	<object class="AudioTable" id="{8ebc7cab-715e-4a49-8009-fd4411aeafa7}">
+		<property name="name">
+			<value>SynthiaVoiceLines</value>
+		</property>
+		<property name="sourceDirectory">
+			<value>Assets/Voice/Synthia</value>
+		</property>
+		<property name="includeSubDirectories">
+			<value>true</value>
+		</property>
 	</object>
 </objects>
