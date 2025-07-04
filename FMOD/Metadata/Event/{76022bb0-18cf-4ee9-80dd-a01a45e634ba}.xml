@@ -89,9 +89,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{4d43fccd-f04a-4c12-9471-35e690e855aa}" />
 	<object class="MultiSound" id="{d62a0e59-e50a-4bbe-a457-0bbea17bbd99}">
-		<property name="maxVoices">
-			<value>2</value>
-		</property>
 		<relationship name="modulators">
 			<destination>{04339f3b-eb94-4fda-a0ad-e075b0cf7caa}</destination>
 		</relationship>

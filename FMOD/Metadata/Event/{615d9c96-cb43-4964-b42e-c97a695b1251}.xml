@@ -98,6 +98,7 @@
 		<relationship name="modulators">
 			<destination>{052a022f-1947-49bd-adfe-2913b4083b96}</destination>
 			<destination>{4097544b-51cc-4c37-a994-99fd4b62801d}</destination>
+			<destination>{23f8dd62-644b-4fdc-8c08-c0a852f015a1}</destination>
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{4255fe05-791b-4d74-b4a9-32ef74e038f1}</destination>
@@ -139,6 +140,14 @@
 		</property>
 		<property name="amount">
 			<value>5</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{23f8dd62-644b-4fdc-8c08-c0a852f015a1}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>startOffset</value>
+		</property>
+		<property name="amount">
+			<value>46.5</value>
 		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{f723c251-e967-4a8e-a28e-03685ae24e0a}">
