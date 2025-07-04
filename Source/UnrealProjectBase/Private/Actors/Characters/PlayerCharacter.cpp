@@ -278,7 +278,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	// invalidate shockwave attack timer used for shover
 	Shover->EndShover();
 	// close speedlines
-	SpeedLines->DeactivateImmediate();
+	// SpeedLines->DeactivateImmediate();
 
 	// track actors to ignore
 	if (!ShockwaveParams) return;
@@ -378,7 +378,7 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchCharacter(LaunchVelocity, true, true);
 
 		Shover->StartShover();
-		SpeedLines->Activate();
+		// SpeedLines->Activate();
 	}
 }
 
