@@ -1,0 +1,15 @@
+synthia_01,synthia_01_raw.wav
+synthia_02,synthia_02_raw.wav
+synthia_03,synthia_03_raw.wav
+synthia_04,synthia_04_raw.wav
+synthia_05,synthia_05_raw.wav
+synthia_06,synthia_06_raw.wav
+synthia_07,synthia_07_raw.wav
+synthia_08,synthia_08_raw.wav
+synthia_09,synthia_09_raw.wav
+synthia_10,synthia_10_raw.wav
+synthia_11,synthia_11_raw.wav
+synthia_12,synthia_12_raw.wav
+synthia_13,synthia_13_raw.wav
+synthia_14,synthia_14_raw.wav
+synthia_15,synthia_15_raw.wav
