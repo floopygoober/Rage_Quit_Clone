@@ -49,7 +49,6 @@ APlayerCharacter::APlayerCharacter()
 	// setup speed lines niagara component
 	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
 	SpeedLines->SetupAttachment(Camera);
-	SpeedLines->SetAutoActivate(false);
 	SpeedLines->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 }
 
