@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{7671691d-6b1d-4320-8560-310923fc27e5}">
+		<property name="name">
+			<value>HammerFlame</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{cdbdfa2c-3739-4336-a2bf-63c3d48718c1}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{8049e9c7-df88-4a4e-a4f9-ec9c4bd68f47}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{cdbdfa2c-3739-4336-a2bf-63c3d48718c1}">
+		<relationship name="effects">
+			<destination>{93870858-4749-4192-b3c8-3b5de36f300d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{8049e9c7-df88-4a4e-a4f9-ec9c4bd68f47}" />
+	<object class="MixerBusFader" id="{93870858-4749-4192-b3c8-3b5de36f300d}" />
+</objects>
