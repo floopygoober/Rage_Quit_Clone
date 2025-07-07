@@ -21,17 +21,24 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<USoundWave> SoundWaveAsset;
 
-	UPROPERTY(Transient)
-	TArray<TWeakObjectPtr<UAudioComponent>> AudioComponents;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	TSoftObjectPtr<AActor> TargetActor;
 
-	UPROPERTY(Transient)
-	TArray<TWeakObjectPtr<UTextRenderComponent>> TextRendererComponents;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	TArray<TSoftObjectPtr<UTextRenderComponent>> TextRenderComponents;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int32 Priority = 0;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	bool bOverrides = false;
+
+	FSubtitledAudioQueueObject() = default;
+
+	bool IsValid() const
+	{
+		return SoundWaveAsset.IsValid() && TargetActor.IsValid() && !TextRenderComponents.IsEmpty();
+	}
 };
 
 UCLASS()
@@ -42,7 +49,14 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 public:
 	UFUNCTION(BlueprintCallable)
 	void EnqueueSubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
+	UFUNCTION(BlueprintCallable)
+	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
 
 private:
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioObjectQueue;
+
+	UFUNCTION()
+	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
+
+	FTimerHandle SubtitleTimerHandle;
 };
