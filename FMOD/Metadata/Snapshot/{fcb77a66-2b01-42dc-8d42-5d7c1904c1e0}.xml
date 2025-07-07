@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Snapshot" id="{fcb77a66-2b01-42dc-8d42-5d7c1904c1e0}">
+		<property name="name">
+			<value>HammerSwing</value>
+		</property>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+		<relationship name="automatableProperties">
+			<destination>{a3b39d47-8815-460a-93a4-8ed9e249d326}</destination>
+		</relationship>
+		<relationship name="markerTracks">
+			<destination>{c0cc8416-5e68-4642-bd55-d6bd04d0742d}</destination>
+		</relationship>
+		<relationship name="timeline">
+			<destination>{7447ee55-a3b4-4dd7-b77c-50304052d381}</destination>
+		</relationship>
+		<relationship name="snapshotMasterTrack">
+			<destination>{27b70c89-188f-4539-80d4-62f6f6ed4d98}</destination>
+		</relationship>
+		<relationship name="snapshotProperties">
+			<destination>{f349b606-90a4-4fc1-8c60-14c9ffafbd42}</destination>
+		</relationship>
+		<relationship name="snapshotTracks">
+			<destination>{a7cf50ef-505c-49e6-a11d-adb9c735d768}</destination>
+		</relationship>
+	</object>
+	<object class="EventAutomatableProperties" id="{a3b39d47-8815-460a-93a4-8ed9e249d326}" />
+	<object class="MarkerTrack" id="{c0cc8416-5e68-4642-bd55-d6bd04d0742d}" />
+	<object class="Timeline" id="{7447ee55-a3b4-4dd7-b77c-50304052d381}" />
+	<object class="SnapshotMasterTrack" id="{27b70c89-188f-4539-80d4-62f6f6ed4d98}" />
+	<object class="SnapshotProperty" id="{f349b606-90a4-4fc1-8c60-14c9ffafbd42}">
+		<property name="propertyName">
+			<value>volume</value>
+		</property>
+		<property name="value">
+			<value>-29.5</value>
+		</property>
+		<relationship name="automatableObject">
+			<destination>{7671691d-6b1d-4320-8560-310923fc27e5}</destination>
+		</relationship>
+	</object>
+	<object class="SnapshotTrack" id="{a7cf50ef-505c-49e6-a11d-adb9c735d768}">
+		<relationship name="mixerStrip">
+			<destination>{7671691d-6b1d-4320-8560-310923fc27e5}</destination>
+		</relationship>
+	</object>
+</objects>
