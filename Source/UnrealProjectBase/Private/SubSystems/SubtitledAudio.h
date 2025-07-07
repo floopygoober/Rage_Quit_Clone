@@ -6,6 +6,8 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
+DECLARE_DELEGATE(FOnSubtitledAudioFinished);
+
 class UFMODEvent;
 class UTextRenderComponent;
 
@@ -26,12 +28,6 @@ struct FSubtitledAudioQueueObject
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TArray<TSoftObjectPtr<UTextRenderComponent>> TextRenderComponents;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	int32 Priority = 0;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	bool bOverrides = false;
 
 	FSubtitledAudioQueueObject() = default;
 
@@ -48,15 +44,13 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 
 public:
 	UFUNCTION(BlueprintCallable)
-	void EnqueueSubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
-	UFUNCTION(BlueprintCallable)
-	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
+	void EnqueueSubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, int Priority, bool bOverrides);
 
 private:
-	TQueue<FSubtitledAudioQueueObject> SubtitledAudioObjectQueue;
-
-	UFUNCTION()
+	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const FOnSubtitledAudioFinished& OnSubtitledAudioFinished);
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
+	TQueue<FSubtitledAudioQueueObject> SubtitledAudioObjectQueue;
 	FTimerHandle SubtitleTimerHandle;
+	FOnSubtitledAudioFinished OnSubtitledAudioFinishedDelegate;
 };
