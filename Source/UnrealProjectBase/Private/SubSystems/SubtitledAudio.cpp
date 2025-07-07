@@ -5,7 +5,7 @@
 #include "Components/TextRenderComponent.h"
 #include "Kismet/GameplayStatics.h"
 
-void USubtitledAudio::EnqueueSubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, int Priority, bool bOverrides)
+void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
 {
 	if (!SubtitledAudioQueueObject.SoundWaveAsset.IsValid())
 	{
@@ -22,6 +22,11 @@ void USubtitledAudio::EnqueueSubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "TextRenderComponents list empty invalid in SubtitledAudioQueueObject");
 		return;
 	}
+
+	// if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
+	// {
+	// 	PlaySubtitledAudio(SubtitledAudioQueueObject);
+	// }
 }
 
 void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const FOnSubtitledAudioFinished& OnSubtitledAudioFinished)
@@ -29,10 +34,8 @@ void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& Subti
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid())
 	{
-		OnSubtitledAudioFinishedDelegate = OnSubtitledAudioFinished;
-		
 		// play audio attached to actor
-		UAudioComponent* AudioComp = UGameplayStatics::SpawnSoundAttached(
+		ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
 			SubtitledAudioQueueObject.SoundWaveAsset.Get(),
 			SubtitledAudioQueueObject.TargetActor->GetRootComponent(),
 			NAME_None,
@@ -40,6 +43,9 @@ void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& Subti
 			EAttachLocation::Type::SnapToTarget,
 			true);
 
+		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
+		OnSubtitledAudioFinishedDelegate = OnSubtitledAudioFinished;
+		
 		SetSubtitleSection(SubtitledAudioQueueObject, 0);
 	}
 }
@@ -56,19 +62,7 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 
 	if (SubtitleIndex >= NumSubtitles)
 	{
-		for (TSoftObjectPtr<UTextRenderComponent> TextRenderComponent : SubtitledAudioQueueObject.TextRenderComponents)
-		{
-			if (TextRenderComponent.IsValid())
-			{
-				TextRenderComponent->SetText(FText::GetEmpty());
-			}
-		}
-		
-		GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
-		
-		OnSubtitledAudioFinishedDelegate.ExecuteIfBound();
-		OnSubtitledAudioFinishedDelegate.Unbind();
-		
+		CancelActiveAudio();
 		return;
 	}
 
@@ -81,9 +75,9 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 	const FText& SubtitleText = Subtitles[SubtitleIndex].Text;
 
 	// display the subtitle
-	for (TSoftObjectPtr<UTextRenderComponent> TextRenderComponent : SubtitledAudioQueueObject.TextRenderComponents)
+	for (UTextRenderComponent* TextRenderComponent : SubtitledAudioQueueObject.TextRenderComponents)
 	{
-		if (TextRenderComponent.IsValid())
+		if (IsValid(TextRenderComponent))
 		{
 			TextRenderComponent->SetText(SubtitleText);
 		}
@@ -102,4 +96,23 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 		TimeForSubtitle,
 		false
 	);
+}
+
+void USubtitledAudio::CancelActiveAudio()
+{
+	for (UTextRenderComponent* TextRenderComponent : ActiveSubtitledAudioQueueObject.TextRenderComponents)
+	{
+		if (IsValid(TextRenderComponent))
+		{
+			TextRenderComponent->SetText(FText::GetEmpty());
+		}
+	}
+		
+	ActiveAudioComponent = nullptr;
+	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
+	
+	GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
+		
+	OnSubtitledAudioFinishedDelegate.ExecuteIfBound();
+	OnSubtitledAudioFinishedDelegate.Unbind();
 }
