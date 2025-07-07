@@ -242,6 +242,20 @@ void ABaseChaosImpact::ChaosExplosion()
 		UE_LOG(LogTemp, Warning, TEXT("Calling chaos explosion without setting impact data."));
 		return;
 	}
+
+	// check for static meshes that can be swapped with a geo collection
+	for (AActor* OverlappedActor : OverlappedActors)
+	{
+		if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
+		{
+			if (!PushableActor->GetInstigator())
+			{
+				// make sure to set the new impact params of the pushable
+				PushableActor->HitImpactParams = ImpactData->PushableImpactData;
+				PushableActor->Explode();
+			}
+		}
+	}
 	
 	switch (ImpactData->ChaosExplosionType)
 	{
