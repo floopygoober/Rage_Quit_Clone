@@ -6,8 +6,6 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
-DECLARE_DELEGATE(FOnSubtitledAudioFinished);
-
 class UFMODEvent;
 class UTextRenderComponent;
 
@@ -50,7 +48,7 @@ public:
 	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
 
 private:
-	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const FOnSubtitledAudioFinished& OnSubtitledAudioFinished);
+	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 	void CancelActiveAudio();
 
@@ -58,5 +56,4 @@ private:
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	
 	FTimerHandle SubtitleTimerHandle;
-	FOnSubtitledAudioFinished OnSubtitledAudioFinishedDelegate;
 };

@@ -23,13 +23,13 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		return;
 	}
 
-	// if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
-	// {
-	// 	PlaySubtitledAudio(SubtitledAudioQueueObject);
-	// }
+	if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
+	{
+		PlaySubtitledAudio(SubtitledAudioQueueObject);
+	}
 }
 
-void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const FOnSubtitledAudioFinished& OnSubtitledAudioFinished)
+void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject)
 {
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid())
@@ -44,7 +44,6 @@ void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& Subti
 			true);
 
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
-		OnSubtitledAudioFinishedDelegate = OnSubtitledAudioFinished;
 		
 		SetSubtitleSection(SubtitledAudioQueueObject, 0);
 	}
@@ -112,7 +111,4 @@ void USubtitledAudio::CancelActiveAudio()
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
 	
 	GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
-		
-	OnSubtitledAudioFinishedDelegate.ExecuteIfBound();
-	OnSubtitledAudioFinishedDelegate.Unbind();
 }
