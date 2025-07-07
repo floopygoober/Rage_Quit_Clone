@@ -79,7 +79,7 @@ void UShieldComponent::BeginPlay()
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
-	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), NewHealth);
+	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("IsFlashing"), NewHealth != Health->GetMaxHealth());
 }
 
 void UShieldComponent::BreakShield()
@@ -152,7 +152,7 @@ void UShieldComponent::ResetShield()
 {
 	SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	SetVisibility(true);
-	
+
 	if (ShieldResetVFX)
 	{
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
@@ -182,7 +182,6 @@ void UShieldComponent::ResetShield()
 
 void UShieldComponent::ClearShield()
 {
-	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("ShieldValue"), 0);
 	SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	SetVisibility(false);
 
