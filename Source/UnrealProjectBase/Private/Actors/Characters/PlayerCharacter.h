@@ -68,6 +68,8 @@ protected:
 	UPlayerBindingComponent* PlayerBindingComponent;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerHUD* PlayerHUD;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere)
+	UNiagaraComponent* RageHammerFlamesVFX;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI")
 	TSubclassOf<UPlayerHUD> PlayerHUDClass; // no idea why i need this but it gets really mad without it. i think its because unreal needs to know what type of hud im making.
 #pragma endregion
@@ -112,6 +114,8 @@ public:
 	float RageFullIndicatorFrequency = 5.0f;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
 	float RageFullIndicatorLength = 0.5f;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
+	bool bIsRageFull;
 
 private:
 	bool bDoShockwaveOnLand = false;

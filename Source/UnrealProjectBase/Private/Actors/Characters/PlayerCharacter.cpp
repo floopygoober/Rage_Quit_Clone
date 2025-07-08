@@ -50,6 +50,10 @@ APlayerCharacter::APlayerCharacter()
 	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
 	SpeedLines->SetupAttachment(Camera);
 	SpeedLines->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	// setup hammer rage vfx
+	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
+	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageHammerFlamesVFX->SetAutoActivate(false);
 }
 
 #pragma region CALLBACKS
@@ -69,6 +73,11 @@ void APlayerCharacter::BeginPlay()
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
 
 	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
+
+	RageHammerFlamesVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -422,7 +431,8 @@ void APlayerCharacter::AddRage(float AddedRage)
 
 void APlayerCharacter::CheckRageFull()
 {
-	if (!FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+	bIsRageFull = FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage);
+	if (!bIsRageFull) return;
 	if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
 	if (bIsEnraged) return;
 	
@@ -484,7 +494,9 @@ void APlayerCharacter::TryUseRage()
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
 
 		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
-		
+
+		RageHammerFlamesVFX->Activate(true);
+
 		OnRageUsed.Broadcast();
 	}
 }
@@ -503,6 +515,7 @@ void APlayerCharacter::EndRage()
 			true);
 	RageEmptied.Instance->release();
 
+	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
 }
