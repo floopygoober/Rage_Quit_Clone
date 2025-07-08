@@ -115,4 +115,6 @@ Dashing while in noclip turns back on gravity and your still in noclip XD
 Bots can still push eachother off the Nav Mesh and they get stuck
 when using the teleport debug if you go back to a cleaned up room it wont restart
 Die in Rage mode keep rage music going
+fire VFX not playying on new hammer
+Vending mechine has one polygone that lingers
 ===================================================================
