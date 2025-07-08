@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{67a48f01-02cd-4ab8-b196-613d6d125dbf}">
 		<property name="assetPath">
-			<value>Enemy_ShieldBreak-002.ogg</value>
+			<value>SFX/Enemy/Shield/Enemy_ShieldBreak-002.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
