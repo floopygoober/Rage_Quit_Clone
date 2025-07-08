@@ -10,6 +10,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/HealthComponent.h"
+#include "Interfaces/ReplaceableGC.h"
 #include "Interfaces/Stunable.h"
 
 
@@ -244,18 +245,13 @@ void ABaseChaosImpact::ChaosExplosion()
 	}
 
 	// check for static meshes that can be swapped with a geo collection
-	// for (AActor* OverlappedActor : OverlappedActors)
-	// {
-	// 	if (APushable* PushableActor = Cast<APushable>(OverlappedActor))
-	// 	{
-	// 		if (!PushableActor->GetInstigator())
-	// 		{
-	// 			// make sure to set the new impact params of the pushable
-	// 			PushableActor->HitImpactParams = ImpactData->PushableImpactData;
-	// 			PushableActor->Explode();
-	// 		}
-	// 	}
-	// }
+	for (AActor* OverlappedActor : OverlappedActors)
+	{
+		if (OverlappedActor->GetClass()->ImplementsInterface(UReplaceableGC::StaticClass()))
+		{
+			IReplaceableGC::Execute_ReplaceGC(OverlappedActor);
+		}
+	}
 	
 	switch (ImpactData->ChaosExplosionType)
 	{
@@ -274,7 +270,7 @@ void ABaseChaosImpact::ChaosExplosion()
 				FieldSystemMetaDataFilter,
 				RadialFalloff);
 
-			// FIXME: currently under too much pressure to do a cleaner version of this
+			// FIXME: currently under too much time pressure to do a cleaner version of this
 			if (ImpactData->bPureVert)
 			{
 				UniformVector->SetUniformVector(ImpactData->ExplosionForce,

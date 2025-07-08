@@ -51,6 +51,7 @@ APlayerCharacter::APlayerCharacter()
 	SpeedLines->SetupAttachment(Camera);
 	SpeedLines->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	// setup hammer rage vfx
+	// attachment set up in beginplay
 	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
 	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	RageHammerFlamesVFX->SetAutoActivate(false);
