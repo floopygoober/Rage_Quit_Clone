@@ -7,7 +7,7 @@
 #include "ReplaceableGC.generated.h"
 
 // This class does not need to be modified.
-UINTERFACE(MinimalAPI)
+UINTERFACE(BlueprintType)
 class UReplaceableGC : public UInterface
 {
 	GENERATED_BODY()
@@ -22,7 +22,7 @@ class IReplaceableGC
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
-	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void ReplaceGC();
 	virtual void ReplaceGC_Implementation();
 };

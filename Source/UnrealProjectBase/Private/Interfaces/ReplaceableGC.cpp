@@ -8,6 +8,6 @@ void IReplaceableGC::ReplaceGC_Implementation()
 {
 	if (const UObject* Obj = Cast<UObject>(this))
 	{
-		UE_LOG(LogTemp, Display, TEXT("Unimplemented replace function in: %s"), *Obj->GetName());
+		UE_LOG(LogTemp, Display, TEXT("Unimplemented base replace function in: %s"), *Obj->GetName());
 	}
 }
