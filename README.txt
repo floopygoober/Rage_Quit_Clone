@@ -69,13 +69,13 @@ https://drive.google.com/file/d/1OYD335yfWFqh2Vw1Hncqp9WqU3hGf859/view?usp=shari
 ### Gameplay Controls  
 Action               | Keyboard Control  | Gamepad Control
 ---                          |---                             |---
-Move                    | WASD                    | NA
-Aim                       | Mouse Look         | NA
-Light Attack         | Mouse L (click)   | NA
-Heavy Attack       | Mouse L (Hold)   | NA
-Dash                    | Shift                        | NA
-Parry                    | Mouse R (click)   | NA
-Pause                  | P                             | NA
+Move                    | WASD                     | NA
+Aim                       | Mouse Look          | NA
+Light Attack         | Mouse L (click)    | NA
+Heavy Attack       | Mouse L (Hold)    | NA
+Dash                    | Shift                         | NA
+Parry                    | Mouse R (click)    | NA
+Pause                  | P /Esc                     | NA
 
 ### Debug Controls  
 Action                              | Keyboard Control
@@ -112,10 +112,7 @@ Bugs
 
 Melee Bots get stuck on props and rubble
 Dashing while in noclip turns back on gravity and your still in noclip XD
-Mysterious ranged enemy instakill Bug Repro rate 1/20 (still figuring out how this happens)
-enemies lose navagaion
-Enemies get stuck in conrners gating the players till they find it
-When players charge hit into of enemy heads they bouce till they touch the ground then they swing
-Rage Vinyet sometimes wont activate 1/10 repro rate
+Bots can still push eachother off the Nav Mesh and they get stuck
+when using the teleport debug if you go back to a cleaned up room it wont restart
 Die in Rage mode keep rage music going
 ===================================================================
