@@ -189,6 +189,11 @@ void UShieldComponent::ClearShield()
 	Health->OnReachOneSave.RemoveDynamic(this, &UShieldComponent::BreakShield);
 	Health->OnHealthReset.RemoveDynamic(this, &UShieldComponent::ResetShield);
 	Health->OnDeath.RemoveDynamic(this, &UShieldComponent::ClearShield);
+
+	if (ShieldDownFMODComponent.IsValid())
+	{
+		ShieldDownFMODComponent->DestroyComponent();
+	}
 	
 	DestroyComponent();
 }
