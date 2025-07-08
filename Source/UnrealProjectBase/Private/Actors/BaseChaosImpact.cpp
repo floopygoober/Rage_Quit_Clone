@@ -357,27 +357,11 @@ void ABaseChaosImpact::ChaosExplosionEffects() const
 
 	if (ImpactData->ExplosionVfx)
 	{
-		TWeakObjectPtr ExplosionVFX = UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(),
 			ImpactData->ExplosionVfx,
 			GetActorLocation(),
 			GetActorRotation()
 			);
-
-		// delay enabling collisions on the paper 
-		FTimerHandle PaperCollisionTimer;
-		TWeakObjectPtr WeakThis = this;
-		GetWorldTimerManager().SetTimer(
-			PaperCollisionTimer,
-			FTimerDelegate::CreateLambda([ExplosionVFX, WeakThis]()
-			{
-				if (ExplosionVFX.IsValid())
-				{
-					ExplosionVFX->SetBoolParameter("Collision", true);
-				}
-			}),
-			0.25f,
-			false
-		);
 	}
 	
 	if (ImpactData->WorldCameraShake)
