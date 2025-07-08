@@ -177,6 +177,8 @@ void APushable::Explode()
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
 
+	
+
 	// basically disable printer as much as possible
 	Mesh->SetVisibility(false);
 	Mesh->SetSimulatePhysics(false);
