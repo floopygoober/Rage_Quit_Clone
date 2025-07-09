@@ -6,6 +6,13 @@
 #include "Components/ActorComponent.h"
 #include "HealthComponent.generated.h"
 
+UENUM(BlueprintType)
+enum class EHealthRegion : uint8
+{
+	HighHealth UMETA(DisplayName = "High Health"),
+	LowHealth UMETA(DisplayName = "Low Health")
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FHealthEvent);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChange, float, NewHealth);
 
@@ -23,6 +30,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	float MaxHealth = 100;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+	float LowHealthBarrier = 30;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta=(ClampMin = "0.0", ClampMax = "1.0"))
 	float DamageReductionRate = 0.0f;
@@ -56,16 +66,19 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetDamageReductionRate() const { return DamageReductionRate; }
+	
+	UFUNCTION(BlueprintCallable, Category = "Health")
+	float GetLowHealthBarrier() const { return LowHealthBarrier; }
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void SetDamageReductionRate(const float Value) { DamageReductionRate = Value; }
 
-#pragma endregion
-	UFUNCTION(BlueprintPure, Category = "Health")
-	bool IsDead() const { return CurHealth <= 0.0f; }
-
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void SetHealth(float NewHealth);
+#pragma endregion
+	
+	UFUNCTION(BlueprintPure, Category = "Health")
+	bool IsDead() const { return CurHealth <= 0.0f; }
 
 	UFUNCTION(BlueprintCallable, Category = "Health")
 	void HandleTakeDamage(AActor *DamagedActor, float Damage, const UDamageType *DamageType,

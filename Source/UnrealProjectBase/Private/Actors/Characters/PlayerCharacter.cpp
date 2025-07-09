@@ -142,7 +142,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
-			DoShockwave(Hit.Normal, Hit.Location, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
+			DoShockwave(Hit.ImpactNormal, Hit.ImpactPoint, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
 		}
 	}
 }
@@ -334,14 +334,13 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 		GetWorld(),
 		ShockwaveParams->ImpactDecalMaterial,
-		FVector(ShockwaveParams->ImpactDecalSize),
+		FVector(1.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
 		HitLocation,
 		UpDirection.ToOrientationRotator(),
 		10.0f);
 
 	// rotate the decal randomly
-	ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 5.0f, 5.0f));
-	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Hit impact normal: %s"), *Hit.Normal.ToString()));
+	ImpactDecal->AddRelativeRotation(FRotator(0.0f, 0.0f, FMath::FRandRange(0.0f, 360.0f)));
 
 	// TODO: play impact sound of hitactor
 }
