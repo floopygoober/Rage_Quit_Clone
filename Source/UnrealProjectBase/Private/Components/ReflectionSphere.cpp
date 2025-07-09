@@ -34,19 +34,18 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 		FHitResult HitResult;
 		FCollisionShape TraceCollisionSphere = FCollisionShape::MakeSphere(Player->PlayerStats->ReflectionTraceRadius);
 		FCollisionQueryParams QueryParams;
-		// QueryParams.bTraceComplex = true;
 		QueryParams.AddIgnoredActor(Player);
 
 		UCameraComponent* Camera = Player->GetCameraComponent();
 	
-		DidHit = World->SweepSingleByChannel(
+		DidHit = World->SweepSingleByObjectType(
 			HitResult,
 			Camera->GetComponentLocation(),
 			Camera->GetForwardVector() * 10000 + Camera->GetComponentLocation(),
 			FQuat::Identity,
 			ECC_GameTraceChannel4,
-			TraceCollisionSphere
-			);
+			TraceCollisionSphere,
+			QueryParams);
 
 		FRotator ReflectRotation = DidHit
 		? UKismetMathLibrary::FindLookAtRotation(ReflectedActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
