@@ -91,6 +91,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
 	UFMODEvent* Sound;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Extras")
+	float FreezeFrameDuration = 0.1f;
+
 	// DEBUG
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	TEnumAsByte<EDrawDebugTrace::Type> DetectionDebugType;

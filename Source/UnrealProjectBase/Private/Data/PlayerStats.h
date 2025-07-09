@@ -30,9 +30,6 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
 	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
-    float FreezeFrameDuration = 0.1f;
-
 	// Dash Smash Travelling
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float LightAttackStepForce = 500.0f;
