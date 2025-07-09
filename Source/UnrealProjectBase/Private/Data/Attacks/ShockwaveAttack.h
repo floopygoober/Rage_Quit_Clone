@@ -44,8 +44,5 @@ public:
 	UFMODEvent* ShockwaveSoundEvent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
-	float ImpactDecalSize = 300.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Extras")
 	UMaterialInterface* ImpactDecalMaterial;
 };
