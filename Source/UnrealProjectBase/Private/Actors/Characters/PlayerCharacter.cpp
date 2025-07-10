@@ -190,8 +190,6 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	bDoShockwaveOnLand = false;
 	//unpause animation
 	GetMesh()->bPauseAnims = false;
-	// reset friction to default
-	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	// set collision response of capsule to block world dynamic
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
@@ -263,12 +261,13 @@ void APlayerCharacter::QueueShockwave()
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 {
-	GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
 
 	FVector LaunchVelocity;
 	
 	if (bLightOrHeavy)
 	{
+		GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
+		
 		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->LightAttackStepForce;
 		LaunchVelocity.Z = 0;
 		
