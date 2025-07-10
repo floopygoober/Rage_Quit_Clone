@@ -22,6 +22,10 @@ public:
 	// Default
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
     float InteractableDistance = 300.0f;
+
+	// Settings
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Default")
+	float BaseFOV = 120.0f;
 	
     // Attack
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
@@ -70,11 +74,8 @@ public:
     float DashVelocity = 2000.0f;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
-    float DashFOVChange = 0.0f;
-	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DefaultBreakingFrictionFactor = 0.8f;
-
+	
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
     float MaxRage = 100.0f;
