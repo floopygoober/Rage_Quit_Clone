@@ -176,7 +176,7 @@ protected:
 
 public:
 	UFUNCTION(BlueprintCallable)
-	void Dash();
+	bool TryDash();
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)

@@ -372,9 +372,9 @@ void APlayerCharacter::EnableRageJitter()
 		false);
 }
 
-void APlayerCharacter::Dash()
+bool APlayerCharacter::TryDash()
 {
-	if (!FMath::IsNearlyEqual(CurDashCooldown, 0.0f)) return;
+	if (!FMath::IsNearlyEqual(CurDashCooldown, 0.0f)) return false;
 	FVector InputVec = GetCharacterMovement()->GetLastInputVector();
 
 	FVector LaunchVector = InputVec.Length() > 0.1 ? InputVec : GetActorForwardVector();
@@ -382,6 +382,7 @@ void APlayerCharacter::Dash()
 	DashVector.Normalize();
 
 	LaunchCharacter(FVector(DashVector * PlayerStats->DashVelocity, 0), false, false);
+	return true;
 }
 
 void APlayerCharacter::TryUseRage()
