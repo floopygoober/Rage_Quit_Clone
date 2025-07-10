@@ -116,6 +116,10 @@ public:
 	float RageFullIndicatorLength = 0.5f;
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
 	bool bIsRageFull;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
+	float MaxDashCooldown = 0.0f;
+	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
+	float CurDashCooldown = 0.0f;
 
 private:
 	bool bDoShockwaveOnLand = false;
@@ -166,17 +170,13 @@ protected:
 
 #pragma region FUNCTIONS
 	UFUNCTION()
-	void DashSmashLerpToLocation();
-	UFUNCTION()
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams);
 	UFUNCTION()
 	void EnableRageJitter();
 
 public:
 	UFUNCTION(BlueprintCallable)
-	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
-	UFUNCTION(BlueprintCallable)
-	void DoDashSmash(FVector TargetedActorLocation);
+	void Dash();
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)

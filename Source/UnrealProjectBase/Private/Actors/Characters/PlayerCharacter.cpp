@@ -185,95 +185,6 @@ void APlayerCharacter::OnFirstShoverHit()
 	}
 }
 
-/**
- * WILL RETURN NULLPTR IF NO VALID ACTOR IS FOUND
- * @return 
- */
-AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
-{
-	// TObjectPtr<AActor> TargetActor = nullptr;
-	// float CurrentTargetDistanceSqr = 0.0f;
-	//
-	// for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
-	// {
-	// 	if (PotentialTargetableActor && PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
-	// 	{
-	// 		if (!IncludeShielded)
-	// 		{
-	// 			UHealthComponent* HealthComponent = Cast<UHealthComponent>(PotentialTargetableActor->GetComponentByClass(UHealthComponent::StaticClass()));
-	// 			if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
-	// 		}
-	// 		
-	// 		FVector PlayerToTarget = PotentialTargetableActor->GetActorLocation() -  GetActorLocation();
-	// 		if (!TargetActor || PlayerToTarget.SizeSquared() < CurrentTargetDistanceSqr)
-	// 		{
-	// 			FVector PlayerToTargetNorm = PlayerToTarget.GetSafeNormal();
-	// 			float TargetToXYPlaneAngleDeg = 90.0f - FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(PlayerToTargetNorm, FVector::UpVector)));
-	// 			if (FMath::IsWithin(TargetToXYPlaneAngleDeg, PlayerStats->DashTargetingLowerAngle, PlayerStats->DashTargetingUpperAngle))
-	// 			{
-	// 				TargetActor = PotentialTargetableActor;
-	// 				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
-	// 			}
-	// 		}
-	// 	}
-	// }
-	//
-	// return TargetActor;
-
-	return nullptr;
-}
-
-void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
-{
-	// // basically, get the point the player should dash to, which should be a tunable amount of
-	// // distance between the center of the target actor & the player
-	// FVector FlatTargetActorToPlayer = GetActorLocation() - TargetedActorLocation;
-	// FlatTargetActorToPlayer.Z = 0;
-	// FVector FlatTargetActorToPlayerNorm = FlatTargetActorToPlayer.GetSafeNormal();
-	// DashSmashStartPoint = GetActorLocation();
-	// DashSmashEndPoint = TargetedActorLocation + FlatTargetActorToPlayerNorm * PlayerStats->DashSmashShortenDist;
-	//
-	// // checks to see if the point the player would try to dash to would place the player
-	// // below world static geometry, if it does, set the point the player would dash to
-	// // to the players half height above the ground
-	// FHitResult FloorDetectionHitResult;
-	//
-	// bool HitFloor = GetWorld()->LineTraceSingleByChannel(
-	// 	FloorDetectionHitResult,
-	// 	DashSmashEndPoint,
-	// 	DashSmashEndPoint + FVector::DownVector * GetSimpleCollisionHalfHeight(),
-	// 	ECC_WorldStatic
-	// );
-	//
-	// if (HitFloor)
-	// {
-	// 	DashSmashEndPoint = FloorDetectionHitResult.ImpactPoint + FVector::UpVector * GetSimpleCollisionHalfHeight();
-	// }
-	//
-	// // calculate dash duration & set timer countdown, set timer
-	// DashDuration = (DashSmashStartPoint - DashSmashEndPoint).Length() / PlayerStats->DashSmashSpeed;
-	// DashTimeRemaining = DashDuration;
-	//
-	// GetWorldTimerManager().SetTimer(DashTimerHandle, this, &APlayerCharacter::DashSmashLerpToLocation, 0.01f, true);
-}
-
-void APlayerCharacter::DashSmashLerpToLocation()
-{
-	// if (DashTimeRemaining <= 0) GetWorldTimerManager().ClearTimer(DashTimerHandle);
-	// else
-	// {
-	// 	DashTimeRemaining -= GetWorld()->DeltaTimeSeconds;
-	// 	float LerpAlpha = (DashDuration - DashTimeRemaining) / DashDuration;
-	//
-	// 	// true lerp player towards target
-	// 	SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, LerpAlpha));
-	// 	AddActorWorldOffset(FVector::UpVector * DashCurve->GetFloatValue(LerpAlpha) * PlayerStats->DashSmashLeapHeight);
-	// 	// lerp player camera towards target
-	// 	const FQuat LookAtEnemyQuat = UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), DashSmashEndPoint).Quaternion();
-	// 	Camera->SetWorldRotation(FQuat::Slerp(Camera->GetComponentRotation().Quaternion(), LookAtEnemyQuat, LerpAlpha));
-	// }
-}
-
 void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams)
 {
 	bDoShockwaveOnLand = false;
@@ -459,6 +370,18 @@ void APlayerCharacter::EnableRageJitter()
 		}),
 		RageFullIndicatorLength,
 		false);
+}
+
+void APlayerCharacter::Dash()
+{
+	if (!FMath::IsNearlyEqual(CurDashCooldown, 0.0f)) return;
+	FVector InputVec = GetCharacterMovement()->GetLastInputVector();
+
+	FVector LaunchVector = InputVec.Length() > 0.1 ? InputVec : GetActorForwardVector();
+	FVector2D DashVector(LaunchVector);
+	DashVector.Normalize();
+
+	LaunchCharacter(FVector(DashVector * PlayerStats->DashVelocity, 0), false, false);
 }
 
 void APlayerCharacter::TryUseRage()
