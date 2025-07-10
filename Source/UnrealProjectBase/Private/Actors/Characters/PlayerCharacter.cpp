@@ -261,12 +261,13 @@ void APlayerCharacter::QueueShockwave()
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 {
-	GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
 
 	FVector LaunchVelocity;
 	
 	if (bLightOrHeavy)
 	{
+		GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
+		
 		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->LightAttackStepForce;
 		LaunchVelocity.Z = 0;
 		
@@ -290,9 +291,6 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchVelocity.Z *= 0.6f;
 		LaunchVelocity.Z += PlayerStats->ChargeAddedZ;
 		LaunchVelocity.Z -= FMath::Clamp(GetCharacterMovement()->GetLastUpdateVelocity().Z, 0.0f, 200.0f);
-
-		// reset friction to default
-		GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	
 		LaunchCharacter(LaunchVelocity, true, true);
 
