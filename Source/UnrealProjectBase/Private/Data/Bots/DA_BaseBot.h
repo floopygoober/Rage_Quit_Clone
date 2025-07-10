@@ -7,6 +7,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "DA_BaseBot.generated.h"
 
+class UImpactData;
 class AOrb;
 class UNiagaraSystem;
 class UFMODEvent;
@@ -42,6 +43,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement")
 	float MoveSpeed = 650.0f;
 
+	// --- Chaos Explosion ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chaos")
+	UImpactData* OnDeathCollisionImpactData;
+	
 	// --- Sounds ---	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DeathSound;
