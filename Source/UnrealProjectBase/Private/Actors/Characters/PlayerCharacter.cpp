@@ -261,7 +261,6 @@ void APlayerCharacter::QueueShockwave()
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 {
-
 	FVector LaunchVelocity;
 	
 	if (bLightOrHeavy)
@@ -295,7 +294,6 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchCharacter(LaunchVelocity, true, true);
 
 		Shover->StartShover();
-		// SpeedLines->Activate();
 	}
 }
 
@@ -445,6 +443,8 @@ void APlayerCharacter::EndRage()
 void APlayerCharacter::KillPlayer()
 {
 	Shover->EndShover();
+	DetachFromControllerPendingDestroy();
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(false);
 }
 
 #pragma endregion
