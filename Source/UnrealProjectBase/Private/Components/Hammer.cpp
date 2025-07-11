@@ -39,13 +39,13 @@ void AHammer::BeginPlay()
 	{
 		if (APlayerCharacter* PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
 		{
-			PlayerCharacter->OnRageUsed.AddDynamic(this, &AHammer::OnPlayerRageUsed);
-			PlayerCharacter->OnRageEmptied.AddDynamic(this, &AHammer::OnPlayerRageEmptied);
+			// PlayerCharacter->OnRageUsed.AddDynamic(this, &AHammer::OnPlayerRageUsed);
+			// PlayerCharacter->OnRageEmptied.AddDynamic(this, &AHammer::OnPlayerRageEmptied);
 		}
 	}
 	else
 	{
-		UE_LOG(LogTemp, Error, TEXT("HammerHead socket does not exist on bpc_hammer skeletal mesh"));
+		// UE_LOG(LogTemp, Error, TEXT("HammerHead socket does not exist on bpc_hammer skeletal mesh"));
 	}
 }
 

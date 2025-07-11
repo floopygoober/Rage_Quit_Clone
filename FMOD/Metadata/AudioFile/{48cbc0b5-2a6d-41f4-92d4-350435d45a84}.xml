@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{48cbc0b5-2a6d-41f4-92d4-350435d45a84}">
 		<property name="assetPath">
-			<value>RQ Out Of Combat music opt1.mp3</value>
+			<value>Music/Gameplay/RQ Out Of Combat music opt1.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

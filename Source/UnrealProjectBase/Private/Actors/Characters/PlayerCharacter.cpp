@@ -50,6 +50,11 @@ APlayerCharacter::APlayerCharacter()
 	SpeedLines = CreateDefaultSubobject<UNiagaraComponent>(TEXT("SpeedLinesComponent"));
 	SpeedLines->SetupAttachment(Camera);
 	SpeedLines->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	// setup hammer rage vfx
+	// attachment set up in beginplay
+	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
+	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageHammerFlamesVFX->SetAutoActivate(false);
 }
 
 #pragma region CALLBACKS
@@ -69,6 +74,11 @@ void APlayerCharacter::BeginPlay()
 	OnTakeAnyDamage.AddDynamic(this, &APlayerCharacter::OnTakeDamage);
 
 	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
+
+	RageHammerFlamesVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -104,7 +114,6 @@ void APlayerCharacter::OnTakeDamage(AActor* DamagedActor, float Damage, const UD
 
 #pragma endregion
 
-
 void APlayerCharacter::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
@@ -132,7 +141,7 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * FVector::DownVector.Dot(Hit.Normal) > DownwardImpactThreshold
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
-			DoShockwave(Hit.Normal, Hit.Location, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
+			DoShockwave(Hit.ImpactNormal, Hit.ImpactPoint, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
 		}
 	}
 }
@@ -176,102 +185,11 @@ void APlayerCharacter::OnFirstShoverHit()
 	}
 }
 
-/**
- * WILL RETURN NULLPTR IF NO VALID ACTOR IS FOUND
- * @return 
- */
-AActor* APlayerCharacter::GetCurrentDashSmashTarget(bool IncludeShielded)
-{
-	// TObjectPtr<AActor> TargetActor = nullptr;
-	// float CurrentTargetDistanceSqr = 0.0f;
-	//
-	// for (TObjectPtr<AActor> PotentialTargetableActor : CurrentTargetableActors)
-	// {
-	// 	if (PotentialTargetableActor && PotentialTargetableActor->GetClass()->ImplementsInterface(UTargettableForDashSmash::StaticClass()))
-	// 	{
-	// 		if (!IncludeShielded)
-	// 		{
-	// 			UHealthComponent* HealthComponent = Cast<UHealthComponent>(PotentialTargetableActor->GetComponentByClass(UHealthComponent::StaticClass()));
-	// 			if (HealthComponent && HealthComponent->GetHealth() > 1) continue;
-	// 		}
-	// 		
-	// 		FVector PlayerToTarget = PotentialTargetableActor->GetActorLocation() -  GetActorLocation();
-	// 		if (!TargetActor || PlayerToTarget.SizeSquared() < CurrentTargetDistanceSqr)
-	// 		{
-	// 			FVector PlayerToTargetNorm = PlayerToTarget.GetSafeNormal();
-	// 			float TargetToXYPlaneAngleDeg = 90.0f - FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(PlayerToTargetNorm, FVector::UpVector)));
-	// 			if (FMath::IsWithin(TargetToXYPlaneAngleDeg, PlayerStats->DashTargetingLowerAngle, PlayerStats->DashTargetingUpperAngle))
-	// 			{
-	// 				TargetActor = PotentialTargetableActor;
-	// 				CurrentTargetDistanceSqr = FVector::DistSquared(TargetActor->GetActorLocation(), GetActorLocation());
-	// 			}
-	// 		}
-	// 	}
-	// }
-	//
-	// return TargetActor;
-
-	return nullptr;
-}
-
-void APlayerCharacter::DoDashSmash(FVector TargetedActorLocation)
-{
-	// // basically, get the point the player should dash to, which should be a tunable amount of
-	// // distance between the center of the target actor & the player
-	// FVector FlatTargetActorToPlayer = GetActorLocation() - TargetedActorLocation;
-	// FlatTargetActorToPlayer.Z = 0;
-	// FVector FlatTargetActorToPlayerNorm = FlatTargetActorToPlayer.GetSafeNormal();
-	// DashSmashStartPoint = GetActorLocation();
-	// DashSmashEndPoint = TargetedActorLocation + FlatTargetActorToPlayerNorm * PlayerStats->DashSmashShortenDist;
-	//
-	// // checks to see if the point the player would try to dash to would place the player
-	// // below world static geometry, if it does, set the point the player would dash to
-	// // to the players half height above the ground
-	// FHitResult FloorDetectionHitResult;
-	//
-	// bool HitFloor = GetWorld()->LineTraceSingleByChannel(
-	// 	FloorDetectionHitResult,
-	// 	DashSmashEndPoint,
-	// 	DashSmashEndPoint + FVector::DownVector * GetSimpleCollisionHalfHeight(),
-	// 	ECC_WorldStatic
-	// );
-	//
-	// if (HitFloor)
-	// {
-	// 	DashSmashEndPoint = FloorDetectionHitResult.ImpactPoint + FVector::UpVector * GetSimpleCollisionHalfHeight();
-	// }
-	//
-	// // calculate dash duration & set timer countdown, set timer
-	// DashDuration = (DashSmashStartPoint - DashSmashEndPoint).Length() / PlayerStats->DashSmashSpeed;
-	// DashTimeRemaining = DashDuration;
-	//
-	// GetWorldTimerManager().SetTimer(DashTimerHandle, this, &APlayerCharacter::DashSmashLerpToLocation, 0.01f, true);
-}
-
-void APlayerCharacter::DashSmashLerpToLocation()
-{
-	// if (DashTimeRemaining <= 0) GetWorldTimerManager().ClearTimer(DashTimerHandle);
-	// else
-	// {
-	// 	DashTimeRemaining -= GetWorld()->DeltaTimeSeconds;
-	// 	float LerpAlpha = (DashDuration - DashTimeRemaining) / DashDuration;
-	//
-	// 	// true lerp player towards target
-	// 	SetActorLocation(UKismetMathLibrary::VLerp(DashSmashStartPoint, DashSmashEndPoint, LerpAlpha));
-	// 	AddActorWorldOffset(FVector::UpVector * DashCurve->GetFloatValue(LerpAlpha) * PlayerStats->DashSmashLeapHeight);
-	// 	// lerp player camera towards target
-	// 	const FQuat LookAtEnemyQuat = UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), DashSmashEndPoint).Quaternion();
-	// 	Camera->SetWorldRotation(FQuat::Slerp(Camera->GetComponentRotation().Quaternion(), LookAtEnemyQuat, LerpAlpha));
-	// }
-}
-
 void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams)
 {
 	bDoShockwaveOnLand = false;
 	//unpause animation
 	GetMesh()->bPauseAnims = false;
-	// reset friction to default
-	GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
 	// set collision response of capsule to block world dynamic
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
@@ -324,14 +242,13 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 		GetWorld(),
 		ShockwaveParams->ImpactDecalMaterial,
-		FVector(ShockwaveParams->ImpactDecalSize),
+		FVector(1.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
 		HitLocation,
 		UpDirection.ToOrientationRotator(),
 		10.0f);
 
 	// rotate the decal randomly
-	ImpactDecal->AddRelativeRotation(FRotator(FMath::FRandRange(0.0f, 360.0f), 5.0f, 5.0f));
-	// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Hit impact normal: %s"), *Hit.Normal.ToString()));
+	ImpactDecal->AddRelativeRotation(FRotator(0.0f, 0.0f, FMath::FRandRange(0.0f, 360.0f)));
 
 	// TODO: play impact sound of hitactor
 }
@@ -344,12 +261,12 @@ void APlayerCharacter::QueueShockwave()
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 {
-	GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
-
 	FVector LaunchVelocity;
 	
 	if (bLightOrHeavy)
 	{
+		GetCharacterMovement()->BrakingFrictionFactor = 0.0f;
+		
 		LaunchVelocity = Camera->GetForwardVector() * PlayerStats->LightAttackStepForce;
 		LaunchVelocity.Z = 0;
 		
@@ -377,7 +294,6 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchCharacter(LaunchVelocity, true, true);
 
 		Shover->StartShover();
-		// SpeedLines->Activate();
 	}
 }
 
@@ -422,7 +338,8 @@ void APlayerCharacter::AddRage(float AddedRage)
 
 void APlayerCharacter::CheckRageFull()
 {
-	if (!FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+	bIsRageFull = FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage);
+	if (!bIsRageFull) return;
 	if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
 	if (bIsEnraged) return;
 	
@@ -450,6 +367,19 @@ void APlayerCharacter::EnableRageJitter()
 		}),
 		RageFullIndicatorLength,
 		false);
+}
+
+bool APlayerCharacter::TryDash()
+{
+	if (!FMath::IsNearlyEqual(CurDashCooldown, 0.0f)) return false;
+	FVector InputVec = GetCharacterMovement()->GetLastInputVector();
+
+	FVector LaunchVector = InputVec.Length() > 0.1 ? InputVec : GetActorForwardVector();
+	FVector2D DashVector(LaunchVector);
+	DashVector.Normalize();
+
+	LaunchCharacter(FVector(DashVector * PlayerStats->DashVelocity, 0), false, false);
+	return true;
 }
 
 void APlayerCharacter::TryUseRage()
@@ -484,7 +414,9 @@ void APlayerCharacter::TryUseRage()
 		GetWorldTimerManager().ClearTimer(HasRageTimerHandle);
 
 		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
-		
+
+		RageHammerFlamesVFX->Activate(true);
+
 		OnRageUsed.Broadcast();
 	}
 }
@@ -503,6 +435,7 @@ void APlayerCharacter::EndRage()
 			true);
 	RageEmptied.Instance->release();
 
+	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
 }
@@ -510,6 +443,8 @@ void APlayerCharacter::EndRage()
 void APlayerCharacter::KillPlayer()
 {
 	Shover->EndShover();
+	DetachFromControllerPendingDestroy();
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(false);
 }
 
 #pragma endregion

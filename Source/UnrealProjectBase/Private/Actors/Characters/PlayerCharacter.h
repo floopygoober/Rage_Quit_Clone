@@ -68,6 +68,8 @@ protected:
 	UPlayerBindingComponent* PlayerBindingComponent;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerHUD* PlayerHUD;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere)
+	UNiagaraComponent* RageHammerFlamesVFX;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI")
 	TSubclassOf<UPlayerHUD> PlayerHUDClass; // no idea why i need this but it gets really mad without it. i think its because unreal needs to know what type of hud im making.
 #pragma endregion
@@ -99,8 +101,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
 
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
-	TSubclassOf<UCameraShakeBase> AttackCameraShake;
+	// UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
+	// TSubclassOf<UCameraShakeBase> AttackCameraShake;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
 	float CurrentRage = 0;
@@ -112,6 +114,12 @@ public:
 	float RageFullIndicatorFrequency = 5.0f;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Rage")
 	float RageFullIndicatorLength = 0.5f;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
+	bool bIsRageFull;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
+	float MaxDashCooldown = 0.0f;
+	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
+	float CurDashCooldown = 0.0f;
 
 private:
 	bool bDoShockwaveOnLand = false;
@@ -162,17 +170,13 @@ protected:
 
 #pragma region FUNCTIONS
 	UFUNCTION()
-	void DashSmashLerpToLocation();
-	UFUNCTION()
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams);
 	UFUNCTION()
 	void EnableRageJitter();
 
 public:
 	UFUNCTION(BlueprintCallable)
-	AActor* GetCurrentDashSmashTarget(bool IncludeShielded = true);
-	UFUNCTION(BlueprintCallable)
-	void DoDashSmash(FVector TargetedActorLocation);
+	bool TryDash();
 	UFUNCTION(BlueprintCallable)
 	void QueueShockwave();
 	UFUNCTION(BlueprintCallable)
