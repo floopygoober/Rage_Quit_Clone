@@ -384,7 +384,7 @@ bool APlayerCharacter::TryDash()
 
 void APlayerCharacter::TryUseRage()
 {
-	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage))
+	if (!bIsEnraged && FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage))
 	{
 		bIsEnraged = true;
 		AttackSpeed = PlayerStats->AttackSpeed_Rage;
