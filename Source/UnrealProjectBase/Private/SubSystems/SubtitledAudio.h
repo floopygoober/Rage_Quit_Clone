@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/SubtitleRenderComponent.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
@@ -25,7 +26,7 @@ struct FSubtitledAudioQueueObject
 	TWeakObjectPtr<AActor> TargetActor;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TArray<UTextRenderComponent*> TextRenderComponents;
+	TArray<USubtitleRenderComponent*> SubtitleRenderComponents;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
@@ -34,7 +35,7 @@ struct FSubtitledAudioQueueObject
 
 	bool IsValid() const
 	{
-		return SoundWaveAsset.IsValid() && TargetActor.IsValid() && !TextRenderComponents.IsEmpty();
+		return SoundWaveAsset.IsValid() && TargetActor.IsValid() && !SubtitleRenderComponents.IsEmpty();
 	}
 };
 
