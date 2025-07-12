@@ -17,7 +17,7 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "TargetActor invalid in SubtitledAudioQueueObject");
 		return;
 	}
-	if (SubtitledAudioQueueObject.TextRenderComponents.IsEmpty())
+	if (SubtitledAudioQueueObject.SubtitleRenderComponents.IsEmpty())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "TextRenderComponents list empty invalid in SubtitledAudioQueueObject");
 		return;
@@ -74,11 +74,13 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 	const FText& SubtitleText = Subtitles[SubtitleIndex].Text;
 
 	// display the subtitle
-	for (UTextRenderComponent* TextRenderComponent : SubtitledAudioQueueObject.TextRenderComponents)
+	for (USubtitleRenderComponent* TypingTextRenderComponent : SubtitledAudioQueueObject.SubtitleRenderComponents)
 	{
-		if (IsValid(TextRenderComponent))
+		if (IsValid(TypingTextRenderComponent))
 		{
-			TextRenderComponent->SetText(SubtitleText);
+			FString SubtitleString = SubtitleText.ToString();
+			const float TimePerChar = TimeForSubtitle / SubtitleString.Len();
+			TypingTextRenderComponent->StartTypingText(TimePerChar, SubtitleString);
 		}
 	}
 
@@ -99,11 +101,11 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 
 void USubtitledAudio::CancelActiveAudio()
 {
-	for (UTextRenderComponent* TextRenderComponent : ActiveSubtitledAudioQueueObject.TextRenderComponents)
+	for (USubtitleRenderComponent* TypingTextRenderComponent : ActiveSubtitledAudioQueueObject.SubtitleRenderComponents)
 	{
-		if (IsValid(TextRenderComponent))
+		if (IsValid(TypingTextRenderComponent))
 		{
-			TextRenderComponent->SetText(FText::GetEmpty());
+			TypingTextRenderComponent->EndTyping();
 		}
 	}
 		
