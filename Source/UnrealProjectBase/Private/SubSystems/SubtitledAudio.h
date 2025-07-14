@@ -40,6 +40,15 @@ struct FSubtitledAudioQueueObject
 	{
 		return SoundWaveAsset.IsValid() && TargetActor.IsValid() && !SubtitleRenderComponents.IsEmpty();
 	}
+
+	bool operator==(const FSubtitledAudioQueueObject& other) const
+	{
+		return SoundWaveAsset == other.SoundWaveAsset
+		&& TargetActor == other.TargetActor
+		&& SubtitleRenderComponents == other.SubtitleRenderComponents
+		&& Priority == other.Priority
+		&& bInstantType == other.bInstantType;
+	}
 };
 
 UCLASS()
@@ -54,6 +63,9 @@ public:
 	void CancelActiveAudio();
 	UFUNCTION(BlueprintCallable)
 	void CancelActiveAudioAndSubtitles();
+
+	UFUNCTION(BlueprintPure)
+	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
 	
 private:
 	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
