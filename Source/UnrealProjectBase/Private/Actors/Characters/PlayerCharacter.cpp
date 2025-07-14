@@ -18,6 +18,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
+#include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -325,10 +326,8 @@ void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
 
 void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 {
-	if (!PlayerHUD || !InPLayerController)
-	{
-		// This assumes you have a TSubclassOf<UPlayerHUD> property set to your BP widget class
-		// unreal needs to know this i think so it can tell how to create the hud? need to read more on this
+	if (!PlayerHUD && InPLayerController)
+	{		
 		if (PlayerHUDClass) // --> UPROPERTY(EditDefaultsOnly) TSubclassOf<UPlayerHUD> HUDWidgetClass;
 		{	
 			PlayerHUD = CreateWidget<UPlayerHUD>(InPLayerController, PlayerHUDClass);
@@ -336,6 +335,11 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 			if (PlayerHUD)
 			{
 				PlayerHUD->AddToViewport();
+			}
+
+			if (PlayerHUD->HealthProgressBar)
+			{
+				PlayerHUD->HealthProgressBar->InitWithHealthComp(this->HealthComponent);
 			}
 		}
 	}

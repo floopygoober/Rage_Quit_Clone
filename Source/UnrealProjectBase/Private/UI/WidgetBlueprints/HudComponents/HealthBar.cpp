@@ -2,7 +2,10 @@
 
 
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
+
+#include "FMODAudioComponent.h"
 #include "Actors/Characters/PlayerCharacter.h"
+#include "Animation/WidgetAnimation.h"
 #include "Components/ProgressBar.h"
 
 
@@ -14,16 +17,37 @@
 
  	if (HealthComp)
  	{
+ 		// Delegate time baybee
  		HealthComp->OnHealthChange.AddDynamic(this, &UHealthBar::OnHealthChanged);
+ 		HealthComp->OnDamage.AddDynamic(this, &UHealthBar::OnDamageTaken);
+ 		HealthComp->OnHeal.AddDynamic(this, &UHealthBar::OnHealthGain);
  		
  		MaxPlayerHealth = HealthComp->GetMaxHealth(); 		
  	}
  }
 
-void UHealthBar::OnHealthChanged(float NewHealth)
+void UHealthBar::OnHealthChanged(const float NewHealth)
 {
- 	if (HealthBar && HealthComp && MaxPlayerHealth != 0)
+ 	if (HealthProgressBar && HealthComp && MaxPlayerHealth != 0)
  	{
- 		HealthBar->SetPercent(NewHealth / MaxPlayerHealth);
+ 		HealthProgressBar->SetPercent(NewHealth / MaxPlayerHealth);
  	}
 }
+
+ void UHealthBar::OnDamageTaken(const float DamageAmount)
+ {
+ 	if (DamageAnimation)
+ 	{
+ 		PlayAnimation(DamageAnimation);
+ 	}
+ }
+
+// got rid of the sound call because the health bar shouldn't play a sound when the playerCharacter will already react to damage.
+ void UHealthBar::OnHealthGain(const float HealthGained)
+ {
+ 	if (HealAnimation)
+ 	{
+ 		PlayAnimation(HealAnimation);
+ 	}
+ }
+
