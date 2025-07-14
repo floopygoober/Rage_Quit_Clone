@@ -249,10 +249,9 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 
 	if (ShockwaveParams->ShockwaveSoundEvent)
 	{
-		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEventAtLocation(
+		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
 			ShockwaveParams->ShockwaveSoundEvent,
-			GetActorTransform(),
 			true);
 
 		ExplosionSound.Instance->release();

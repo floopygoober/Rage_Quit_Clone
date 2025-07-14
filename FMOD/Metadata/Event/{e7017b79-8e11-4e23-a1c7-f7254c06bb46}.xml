@@ -130,7 +130,6 @@
 		<property name="maxVoices">
 			<value>3</value>
 		</property>
-		<property name="name" />
 		<relationship name="sounds">
 			<destination>{64cccfca-e8d8-4b30-9d8d-7e26d6e4459d}</destination>
 			<destination>{f7d40bff-ebcf-4bf8-8072-8a2c2fafb699}</destination>
@@ -140,6 +139,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{cdd5fb27-5dd2-414b-bfa4-fc0b66d8fff6}">
+		<property name="volume">
+			<value>-25</value>
+		</property>
 		<property name="name">
 			<value>Audio 2</value>
 		</property>
