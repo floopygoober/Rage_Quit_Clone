@@ -13,6 +13,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+class UFMODAudioComponent;
 class UNiagaraComponent;
 class AHammer;
 class UDecalComponent;
@@ -62,16 +63,18 @@ protected:
 	UHealthComponent* HealthComponent;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AHammer* Hammer;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VFX")
 	UNiagaraComponent* SpeedLines;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerBindingComponent* PlayerBindingComponent;
 	UPROPERTY(BlueprintReadOnly)
 	UPlayerHUD* PlayerHUD;
-	UPROPERTY(BlueprintReadOnly, EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
 	UNiagaraComponent* RageHammerFlamesVFX;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VFX")
 	TObjectPtr<UCameraShakeSourceComponent> WindUpCameraShakeSource;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SFX")
+	TObjectPtr<UFMODAudioComponent> RageFlameSFX;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI")
 	TSubclassOf<UPlayerHUD> PlayerHUDClass; // no idea why i need this but it gets really mad without it. i think its because unreal needs to know what type of hud im making.
 #pragma endregion
