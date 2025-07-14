@@ -188,8 +188,6 @@ void APlayerCharacter::OnFirstShoverHit()
 void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams)
 {
 	bDoShockwaveOnLand = false;
-	//unpause animation
-	GetMesh()->bPauseAnims = false;
 	// set collision response of capsule to block world dynamic
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 	// invalidate shockwave attack timer used for shover
@@ -200,6 +198,15 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	// track actors to ignore
 	if (!ShockwaveParams) return;
 	TArray<AActor*> TrackedActorsToIgnore({this});
+
+	if (GetMesh() && GetMesh()->GetAnimInstance())
+	{
+		GetMesh()->GetAnimInstance()->RequestTransitionEvent(
+			FName("DoShockwaveTransition"),
+			0.05f,
+			ETransitionRequestQueueMode::Shared,
+			ETransitionRequestOverwriteMode::Overwrite);
+	}
 	
 	for (int CurrentShockwaveIndex = 0; CurrentShockwaveIndex < ShockwaveParams->ShockwaveCount; ++CurrentShockwaveIndex)
 	{
@@ -256,7 +263,6 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 void APlayerCharacter::QueueShockwave()
 {
 	bDoShockwaveOnLand = true; // check if player is grounded
-	GetMesh()->bPauseAnims = true;
 }
 
 void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
