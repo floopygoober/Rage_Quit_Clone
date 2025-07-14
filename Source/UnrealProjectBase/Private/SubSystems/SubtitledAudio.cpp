@@ -49,7 +49,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 		// play audio attached to actor
 		ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
 			SubtitledAudioQueueObject.SoundWaveAsset.Get(),
-			SubtitledAudioQueueObject.TargetActor->GetRootComponent(),
+			SubtitledAudioQueueObject.SoundAttachmentComponent.IsValid() ? SubtitledAudioQueueObject.SoundAttachmentComponent.Get() : SubtitledAudioQueueObject.TargetActor->GetRootComponent(),
 			NAME_None,
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
