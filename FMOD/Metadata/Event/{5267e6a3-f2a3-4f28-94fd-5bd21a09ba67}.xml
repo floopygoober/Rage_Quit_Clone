@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{5267e6a3-f2a3-4f28-94fd-5bd21a09ba67}">
 		<property name="name">
-			<value>HammerSwing</value>
+			<value>LightHammerSwing</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -109,7 +109,7 @@
 			<value>0.69368750000000001</value>
 		</property>
 		<property name="volume">
-			<value>-5.5</value>
+			<value>-10</value>
 		</property>
 		<relationship name="sounds">
 			<destination>{3b4cf748-8f80-463b-9705-c1b9c847b49f}</destination>
@@ -147,6 +147,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{fc276c84-d417-4de2-a4a5-8683fd986c13}">
+		<property name="volume">
+			<value>-13.5</value>
+		</property>
 		<property name="name">
 			<value>Audio 2</value>
 		</property>
