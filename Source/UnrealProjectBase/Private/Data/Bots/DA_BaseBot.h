@@ -50,6 +50,20 @@ public:
 	// --- Sounds ---	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DeathSound;
+
+	// --- Voice ---
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	float DeathLineAttemptChance = 0.1f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	float AttackLineAttemptChance = 0.05f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	float AggroLineAttemptChance = 0.1f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	TArray<USoundWave*> DeathLines;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	TArray<USoundWave*> AttackLines;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	TArray<USoundWave*> AggroLines;
 	
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")

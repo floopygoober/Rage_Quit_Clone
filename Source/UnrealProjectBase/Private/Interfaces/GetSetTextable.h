@@ -16,16 +16,16 @@ class UGetSetTextable : public UInterface
 /**
  * 
  */
-class IGetSetTextable
+class IGetSetTextable : public IInterface
 {
 	GENERATED_BODY()
 
 public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "GetSetTextable")
 	FText GetText();
-	FText GetText_Implementation() { return FText::GetEmpty(); }
+	// FText GetText_Implementation() { return FText::GetEmpty(); }
 	
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "GetSetTextable")
 	void SetText(const FText& NewText);
-	void SetText_Implementation(const FText& NewText);
+	// void SetText_Implementation(const FText& NewText);
 };
