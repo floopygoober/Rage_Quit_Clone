@@ -7,6 +7,7 @@
 #include "FMODBlueprintStatics.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Camera/CameraShakeSourceComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/DecalComponent.h"
@@ -55,6 +56,9 @@ APlayerCharacter::APlayerCharacter()
 	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
 	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	RageHammerFlamesVFX->SetAutoActivate(false);
+	// setup windup camera shake base
+	WindUpCameraShakeSource = CreateDefaultSubobject<UCameraShakeSourceComponent>(TEXT("WindUpCameraShakeSourceComponent"));
+	WindUpCameraShakeSource->SetupAttachment(RootComponent);
 }
 
 #pragma region CALLBACKS
@@ -203,7 +207,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	{
 		GetMesh()->GetAnimInstance()->RequestTransitionEvent(
 			FName("DoShockwaveTransition"),
-			0.05f,
+			0.2f,
 			ETransitionRequestQueueMode::Shared,
 			ETransitionRequestOverwriteMode::Overwrite);
 	}
