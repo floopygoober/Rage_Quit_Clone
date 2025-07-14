@@ -64,6 +64,8 @@ public:
 	TArray<USoundWave*> AttackLines;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	TArray<USoundWave*> AggroLines;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	USoundAttenuation* SoundAttenuation;
 	
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")
