@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/SubtitleRenderComponent.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
@@ -19,22 +20,40 @@ struct FSubtitledAudioQueueObject
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TSoftObjectPtr<USoundWave> SoundWaveAsset;
+	TObjectPtr<USoundWave> SoundWaveAsset;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<AActor> TargetActor;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TArray<UTextRenderComponent*> TextRenderComponents;
+	TWeakObjectPtr<USceneComponent> SoundAttachmentComponent = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	bool bInstantType = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	USoundAttenuation* SoundAttenuationSettings = nullptr;
+
+	TWeakObjectPtr<USubtitleRenderComponent> SubtitleRenderComponent = nullptr;
+	
 	FSubtitledAudioQueueObject() = default;
 
 	bool IsValid() const
 	{
-		return SoundWaveAsset.IsValid() && TargetActor.IsValid() && !TextRenderComponents.IsEmpty();
+		return SoundWaveAsset
+		&& TargetActor.IsValid()
+		&& SubtitleRenderComponent.IsValid();
+	}
+
+	bool operator==(const FSubtitledAudioQueueObject& other) const
+	{
+		return SoundWaveAsset == other.SoundWaveAsset
+		&& TargetActor == other.TargetActor
+		&& Priority == other.Priority
+		&& bInstantType == other.bInstantType;
 	}
 };
 
@@ -46,14 +65,20 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 public:
 	UFUNCTION(BlueprintCallable)
 	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
+	UFUNCTION(BlueprintCallable)
+	void CancelActiveAudioAndSubtitles();
 
+	UFUNCTION(BlueprintPure)
+	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
+	void PlaySubtitledAudioFromQueue();
+	
 private:
-	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
-	void CancelActiveAudio();
 
+	
 	UAudioComponent* ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
+	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
 	FTimerHandle SubtitleTimerHandle;
 };

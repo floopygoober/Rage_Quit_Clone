@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
+#include "SubSystems/SubtitledAudio.h"
 #include "GameplayFunctions.generated.h"
 
 /**
@@ -17,4 +18,12 @@ class UNREALPROJECTBASE_API UGameplayFunctions : public UBlueprintFunctionLibrar
 public:
 	UFUNCTION(BlueprintCallable)
 	static TArray<FVector> GetPointsOnCircle(const FVector& Center, float Radius, int32 NumPoints, float ZOffset = 0.0f);
+
+	UFUNCTION(BlueprintPure, meta = (DisplayName = "Equal FSubtitledAudioQueueObject"))
+	static bool EqualEqual_FSubtitledAudioQueueObject(const FSubtitledAudioQueueObject& A, const FSubtitledAudioQueueObject& B)
+	{
+		return A == B;
+	}
 };
+
+
