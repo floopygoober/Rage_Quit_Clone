@@ -43,7 +43,11 @@ void USubtitledAudio::PlaySubtitledAudio(const FSubtitledAudioQueueObject& Subti
 			NAME_None,
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
-			true);
+			true,
+			1,
+			1,
+			0,
+			SubtitledAudioQueueObject.SoundAttenuationSettings);
 
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 		

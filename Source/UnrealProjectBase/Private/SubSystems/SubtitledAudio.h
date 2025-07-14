@@ -33,6 +33,9 @@ struct FSubtitledAudioQueueObject
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	bool bInstantType = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	USoundAttenuation* SoundAttenuationSettings = nullptr;
 	
 	FSubtitledAudioQueueObject() = default;
 
