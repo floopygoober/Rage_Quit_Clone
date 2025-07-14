@@ -149,4 +149,6 @@ void USubtitleRenderComponent::EndTyping()
 	if (IsValidInterface(TRComponent)) IGetSetTextable::Execute_SetText(TRComponent.GetObject(), FText::GetEmpty());
 	IsCurrentlyTyping = false;
 	CurrentLetterIndex = 0;
+
+	GetWorld()->GetGameInstance()->GetSubsystem<USubtitledAudio>()->PlaySubtitledAudioFromQueue();
 }
