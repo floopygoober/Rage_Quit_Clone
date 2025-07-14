@@ -14,16 +14,29 @@
 
  	if (HealthComp)
  	{
+ 		// Delegate time baybee
  		HealthComp->OnHealthChange.AddDynamic(this, &UHealthBar::OnHealthChanged);
+ 		HealthComp->OnDamage.AddDynamic(this, &UHealthBar::OnDamageTaken);
+ 		HealthComp->OnHeal.AddDynamic(this, &UHealthBar::OnHealthGain);
  		
  		MaxPlayerHealth = HealthComp->GetMaxHealth(); 		
  	}
  }
 
-void UHealthBar::OnHealthChanged(float NewHealth)
+void UHealthBar::OnHealthChanged(const float NewHealth)
 {
- 	if (HealthBar && HealthComp && MaxPlayerHealth != 0)
+ 	if (HealthProgressBar && HealthComp && MaxPlayerHealth != 0)
  	{
- 		HealthBar->SetPercent(NewHealth / MaxPlayerHealth);
+ 		HealthProgressBar->SetPercent(NewHealth / MaxPlayerHealth);
  	}
 }
+
+ void UHealthBar::OnDamageTaken(const float DamageAmount)
+ {
+ 	// add an instance editable animation here
+ }
+
+ void UHealthBar::OnHealthGain(const float HealthGained)
+ {
+ 	// add an instance editable animation here
+ }

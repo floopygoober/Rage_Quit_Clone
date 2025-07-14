@@ -18,16 +18,13 @@ class UHealthBar : public UUserWidget
 
 public:
 
-	//this needs to match the health components delegate signature to work
-	UFUNCTION()
-	void OnHealthChanged(float NewHealth);
-
+#pragma region PROPERTIES
 	UPROPERTY()
 	UHealthComponent* HealthComp;	
 
 	// using BindWidget means that we will have to bind a progress bar with the same name for the blueprint to compile. 
 	UPROPERTY(EditDefaultsOnly, meta = (BindWidget))
-	UProgressBar* HealthBar;
+	UProgressBar* HealthProgressBar;
 
 	// Instance editable slot for a supporting image that compliments the Value related to the progress bar
 	// It can be optional but this way aligning them in UMG editor is easier and we can tie delegates from this class to call FX on the image as well.
@@ -38,6 +35,27 @@ public:
 	UPROPERTY()
 	float MaxPlayerHealth;
 
-	// Gets the health component from the player correct ussage in the player.cpp after creating the hud
+	// animations that will be made within the blueprint instance and then assigned in the bp for the health
+	UPROPERTY()
+	class UWidgetAnimation* DamageAnimation;
+	UPROPERTY()
+	UWidgetAnimation* HealAnimation;
+#pragma endregion
+	
+#pragma region FUNCTIONS 
+	// Gets the health component from the player correct usage in the player.cpp after creating the hud
 	void InitWithHealthComp(UHealthComponent* InHealthComponent);
+
+	// This needs to match the health components delegate signature to work
+	UFUNCTION()
+	void OnHealthChanged(const float NewHealth);
+
+	// Listen for the damage delegate from health comp
+	UFUNCTION()
+	void OnDamageTaken(const float DamageAmount);
+
+	// Listen to the heal delegate from the health comp
+	UFUNCTION()
+	void OnHealthGain(const float HealthGained);
+#pragma endregion
 };
