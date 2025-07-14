@@ -26,7 +26,7 @@ public:
 	UCrosshairWidgetBase* CrosshairWidget;
 
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
-	 UHealthBar* Healthbar;
+	UHealthBar* HealthBar;
 	
 	// like a transfer for our bus. some fuckass transit system we have here at GMS
 	UFUNCTION(BlueprintCallable)
