@@ -126,7 +126,7 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 		ActiveSubtitledAudioQueueObject.SubtitleRenderComponent->EndTyping();
 	}
 
-	if (ActiveAudioComponent)
+	if (IsValid(ActiveAudioComponent))
 	{
 		ActiveAudioComponent->Deactivate();
 		ActiveAudioComponent = nullptr;
