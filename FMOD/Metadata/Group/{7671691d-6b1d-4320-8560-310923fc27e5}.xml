@@ -4,6 +4,9 @@
 		<property name="name">
 			<value>HammerFlame</value>
 		</property>
+		<relationship name="masters">
+			<destination>{ab210fef-ff87-4dcf-9030-ba7ffea1a31b}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{cdbdfa2c-3739-4336-a2bf-63c3d48718c1}</destination>
 		</relationship>

@@ -27,6 +27,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{cb17f602-df14-4f66-bbdb-39cd9c5686c7}">
 		<relationship name="effects">
+			<destination>{103c33f4-d032-4fc7-bb8e-1df089f2e5a0}</destination>
 			<destination>{34abc085-d07a-4eef-a19d-dd8ca7ab07b7}</destination>
 		</relationship>
 	</object>
@@ -39,6 +40,20 @@
 			<destination>{7942c299-eac1-4c7e-9e83-1bc92d4ca207}</destination>
 			<destination>{dc1eba78-5ebf-4e03-94d1-7f7464feeaa7}</destination>
 		</relationship>
+	</object>
+	<object class="ThreeEQEffect" id="{103c33f4-d032-4fc7-bb8e-1df089f2e5a0}">
+		<property name="lowGain">
+			<value>-1</value>
+		</property>
+		<property name="midGain">
+			<value>-1</value>
+		</property>
+		<property name="highGain">
+			<value>-4</value>
+		</property>
+		<property name="crossoverSlope">
+			<value>2</value>
+		</property>
 	</object>
 	<object class="MixerBusFader" id="{34abc085-d07a-4eef-a19d-dd8ca7ab07b7}" />
 	<object class="AutomationPoint" id="{7942c299-eac1-4c7e-9e83-1bc92d4ca207}">
@@ -54,7 +69,7 @@
 			<value>1</value>
 		</property>
 		<property name="value">
-			<value>0</value>
+			<value>-6</value>
 		</property>
 	</object>
 </objects>
