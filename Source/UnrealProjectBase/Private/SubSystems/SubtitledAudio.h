@@ -31,6 +31,9 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	bool bInstantType = false;
+	
 	FSubtitledAudioQueueObject() = default;
 
 	bool IsValid() const
@@ -47,11 +50,14 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 public:
 	UFUNCTION(BlueprintCallable)
 	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
-
+	UFUNCTION(BlueprintCallable)
+	void CancelActiveAudio();
+	UFUNCTION(BlueprintCallable)
+	void CancelActiveAudioAndSubtitles();
+	
 private:
 	void PlaySubtitledAudio(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject);
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
-	void CancelActiveAudio();
 
 	UAudioComponent* ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;

@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "Components/TextRenderComponent.h"
+#include "Interfaces/GetSetTextable.h"
 #include "SubtitleRenderComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnTypeTextRenderEnded);
@@ -17,6 +17,8 @@ class UNREALPROJECTBASE_API USubtitleRenderComponent : public UActorComponent
 public:
 	USubtitleRenderComponent();
 
+	UFUNCTION(BlueprintCallable, Category="Typing")
+	bool SetRenderText(FString StringToRender);
 	UFUNCTION(BlueprintCallable, Category = "Typing")
 	bool StartTypingText(float SecondsPerLetter, FString StringToType);
 	UFUNCTION(BlueprintCallable, Category = "Typing")
@@ -28,15 +30,22 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category = "Typing")
 	bool GetIsCurrentlyTyping() const { return IsCurrentlyTyping; }
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Typing")
+	TScriptInterface<IGetSetTextable> TRComponent;
 	UPROPERTY(BlueprintAssignable, Category = "Typing")
 	FOnTypeTextRenderEnded OnTypeTextRenderEndedDelegate;
 	
 protected:
-
 	void BeginPlay() override;
-	TObjectPtr<UTextRenderComponent> TRComponent;
 	bool TryGetFirstTextRenderComponent();
 	bool IsCurrentlyTyping = false;
 	int CurrentLetterIndex = 0;
 	FTimerHandle TypingHandle;
+
+	static inline bool IsValidInterface(const TScriptInterface<IGetSetTextable>& Interface)
+	{
+		return Interface.GetObject() &&
+			   Interface.GetObject()->GetClass()->ImplementsInterface(UGetSetTextable::StaticClass());
+	}
 };

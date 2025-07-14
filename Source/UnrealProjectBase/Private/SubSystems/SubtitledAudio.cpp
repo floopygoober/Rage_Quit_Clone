@@ -2,6 +2,8 @@
 
 
 #include "SubtitledAudio.h"
+
+#include "Components/AudioComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -79,8 +81,16 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 		if (IsValid(TypingTextRenderComponent))
 		{
 			FString SubtitleString = SubtitleText.ToString();
-			const float TimePerChar = TimeForSubtitle / SubtitleString.Len();
-			TypingTextRenderComponent->StartTypingText(TimePerChar, SubtitleString);
+			
+			if (SubtitledAudioQueueObject.bInstantType)
+			{
+				TypingTextRenderComponent->SetRenderText(SubtitleString);
+			}
+			else
+			{
+				const float TimePerChar = TimeForSubtitle / SubtitleString.Len();
+				TypingTextRenderComponent->StartTypingText(TimePerChar, SubtitleString);
+			}
 		}
 	}
 
@@ -108,9 +118,14 @@ void USubtitledAudio::CancelActiveAudio()
 			TypingTextRenderComponent->EndTyping();
 		}
 	}
-		
+
+	ActiveAudioComponent->Deactivate();
 	ActiveAudioComponent = nullptr;
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
 	
 	GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
+}
+
+void USubtitledAudio::CancelActiveAudioAndSubtitles()
+{
 }
