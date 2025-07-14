@@ -139,9 +139,13 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 			TypingTextRenderComponent->EndTyping();
 		}
 	}
+
+	if (ActiveAudioComponent)
+	{
+		ActiveAudioComponent->Deactivate();
+		ActiveAudioComponent = nullptr;
+	}
 	
-	ActiveAudioComponent->Deactivate();
-	ActiveAudioComponent = nullptr;
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
 	
 	GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
