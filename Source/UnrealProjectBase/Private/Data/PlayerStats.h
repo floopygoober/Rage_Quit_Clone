@@ -97,6 +97,18 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
 	UShockwaveAttack* UseRageShockwaveParams;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	UFMODEvent* RageEmptiedFMODEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	UFMODEvent* RageFilledFMODEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	UFMODEvent* RageStartedFMODEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	UFMODEvent* EnragedFMODEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	UFMODEvent* RageEndedFMODEvent;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage|Feedback")
+	TSubclassOf<UCameraShakeBase> RageFilledCameraShake;
 	
     // Reflection
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Reflection")
@@ -148,16 +160,4 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	UFMODEvent* HurtFMODEvent;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
-	UFMODEvent* RageEmptiedFMODEvent;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
-	UFMODEvent* RageFilledFMODEvent;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
-	UFMODEvent* RageUsedFMODEvent;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | Rage")
-	TSubclassOf<UCameraShakeBase> RageFilledCameraShake;
 };

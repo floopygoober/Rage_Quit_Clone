@@ -60,6 +60,10 @@ APlayerCharacter::APlayerCharacter()
 	// setup windup camera shake base
 	WindUpCameraShakeSource = CreateDefaultSubobject<UCameraShakeSourceComponent>(TEXT("WindUpCameraShakeSourceComponent"));
 	WindUpCameraShakeSource->SetupAttachment(RootComponent);
+	// setup windup camera shake base
+	RageFlameSFX = CreateDefaultSubobject<UFMODAudioComponent>(TEXT("RageFlameSFX"));
+	RageFlameSFX->SetAutoActivate(false);
+	if (PlayerStats && PlayerStats->EnragedFMODEvent) RageFlameSFX->SetEvent(PlayerStats->EnragedFMODEvent);
 }
 
 #pragma region CALLBACKS
@@ -81,6 +85,11 @@ void APlayerCharacter::BeginPlay()
 	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
 
 	RageHammerFlamesVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
+
+	RageFlameSFX->AttachToComponent(
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
@@ -241,10 +250,9 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 
 	if (ShockwaveParams->ShockwaveSoundEvent)
 	{
-		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEventAtLocation(
+		FFMODEventInstance ExplosionSound = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
 			ShockwaveParams->ShockwaveSoundEvent,
-			GetActorTransform(),
 			true);
 
 		ExplosionSound.Instance->release();
@@ -406,11 +414,12 @@ void APlayerCharacter::TryUseRage()
 		HealthComponent->SetDamageReductionRate(PlayerStats->RageDamageReductionRate);
 		
 		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
-		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
-			GetWorld(),
-			PlayerStats->RageUsedFMODEvent,
-			true);
-		UsedRage.Instance->release();
+		
+		// FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
+		// 	GetWorld(),
+		// 	PlayerStats->RageStartedFMODEvent,
+		// 	true);
+		// UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->OnUseRageTimeSlowFactor);
@@ -430,6 +439,7 @@ void APlayerCharacter::TryUseRage()
 		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
 
 		RageHammerFlamesVFX->Activate(true);
+		RageFlameSFX->Play();
 
 		OnRageUsed.Broadcast();
 	}
@@ -443,10 +453,13 @@ void APlayerCharacter::EndRage()
 	HealthComponent->SetDamageReductionRate(0.0f);
 	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
 
+	RageFlameSFX->Stop();
+	
 	FFMODEventInstance RageEmptied = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
-			PlayerStats->RageEmptiedFMODEvent,
+			PlayerStats->RageEndedFMODEvent,
 			true);
+	
 	RageEmptied.Instance->release();
 
 	RageHammerFlamesVFX->Deactivate();
