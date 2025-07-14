@@ -51,6 +51,9 @@ environment that reacts to every hit. Players must smash through hordes of robot
  and hazards to fight their way up floor by floor to confront the robotic CEO. Every swing powers your Rage Meter, every shattered object is a stepping stone to power, 
 and your hammer is your weapon, your defense, and your key to progression.
 
+###Naming Convention
+https://docs.google.com/document/d/1WDQOAQtir1g5ecXpgvvYc3OT82igZu7f1jgOTkLGmKM/edit?tab=t.0
+
 ### Documentation  
 https://drive.google.com/drive/folders/16L8PIpwuHl1om6tN25Jk-emRuk_vNh0G?usp=sharing
 
@@ -59,6 +62,7 @@ https://docs.google.com/spreadsheets/d/1N_RoC1SD2cQJbyTD4kxkPB1EDMUsmR92nZalgRR3
 
 ##Milestone Reports
 M1: https://docs.google.com/document/d/1JVdL3n4tLxn8DvpffH42mrZnO3TG8TSBbv6qtJaCZOI/edit?usp=sharing
+M3:https://docs.google.com/document/d/1pwJW4JQnPWNb7_PCHw56Hqi69QmnGyXzmGlgZofmbnA/edit?tab=t.0
 
 ## Level Design Factors
 https://docs.google.com/document/d/1ehc-OdcEjhZ-r4bKV2TPgCoMvgrhyriVntRf9aBeU7U/edit?usp=sharing
@@ -106,7 +110,6 @@ Tips
 
 In engine: Prototype > Levels >LeveldesignV2 > PL_Game
 Smash everything the more you smash the more rage you get
-throwable props and sliding props can currently destroy walls
 ===================================================================
 Bugs
 
