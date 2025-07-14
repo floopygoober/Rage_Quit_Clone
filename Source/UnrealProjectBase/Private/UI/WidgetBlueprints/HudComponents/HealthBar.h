@@ -36,10 +36,11 @@ public:
 	float MaxPlayerHealth;
 
 	// animations that will be made within the blueprint instance and then assigned in the bp for the health
-	UPROPERTY()
-	class UWidgetAnimation* DamageAnimation;
-	UPROPERTY()
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "Delegate Responses | Damaged", meta = (BindWidgetAnim))
+	UWidgetAnimation* DamageAnimation;
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "Delegate Responses | Heal", meta = (BindWidgetAnim))
 	UWidgetAnimation* HealAnimation;
+
 #pragma endregion
 	
 #pragma region FUNCTIONS 

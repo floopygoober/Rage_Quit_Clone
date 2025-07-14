@@ -2,7 +2,10 @@
 
 
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
+
+#include "FMODAudioComponent.h"
 #include "Actors/Characters/PlayerCharacter.h"
+#include "Animation/WidgetAnimation.h"
 #include "Components/ProgressBar.h"
 
 
@@ -33,10 +36,18 @@ void UHealthBar::OnHealthChanged(const float NewHealth)
 
  void UHealthBar::OnDamageTaken(const float DamageAmount)
  {
- 	// add an instance editable animation here
+ 	if (DamageAnimation)
+ 	{
+ 		PlayAnimation(DamageAnimation);
+ 	}
  }
 
+// got rid of the sound call because the health bar shouldn't play a sound when the playerCharacter will already react to damage.
  void UHealthBar::OnHealthGain(const float HealthGained)
  {
- 	// add an instance editable animation here
+ 	if (HealAnimation)
+ 	{
+ 		PlayAnimation(HealAnimation);
+ 	}
  }
+
