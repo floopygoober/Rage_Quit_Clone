@@ -76,7 +76,7 @@ private:
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
 	
-	UAudioComponent* ActiveAudioComponent;
+	TWeakObjectPtr<UAudioComponent> ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
