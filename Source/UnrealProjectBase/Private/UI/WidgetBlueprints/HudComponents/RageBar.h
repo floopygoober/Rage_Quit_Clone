@@ -16,19 +16,30 @@ class URageBar : public UUserWidget
 	GENERATED_BODY()
 
 private:
-
+#pragma region PROPERTIES
 	// set the value of the rage bar using the rage stats of the player from a pointer to our first person character. 
 	UPROPERTY()
 	class APlayerCharacter* PlayerCharacter;
 
-	UPROPERTY(EditDefaultsOnly, meta = (BindWidget))
+	UPROPERTY(meta = (BindWidget))
 	UProgressBar* RageBar;
 
 	UPROPERTY(EditInstanceOnly, Category = "Supporting Image")
 	class UImage* RageImage;
 
-	// this gets called from the hud class when the widget is created.
-	//TODO: replace with a rage component if that ever gets moved to one. 
-	void InitWithPlayerCharacter(APlayerCharacter* inPlayerCharacter);
+	UPROPERTY(Transient, EditAnywhere, Category = "Delegate Responses | Rage Gained", meta = (BindWidgetAnim))
+	class UWidgetAnimation* RageAnimation;
+#pragma endregion
 	
+#pragma region FUNCTIONS
+	UFUNCTION()
+	void RageAdded();
+
+public:
+	void InitWithPlayerCharacter(APlayerCharacter* inPlayerCharacter);
+
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Getters")
+	const float GetRageBarPercent();
+
+#pragma endregion
 };

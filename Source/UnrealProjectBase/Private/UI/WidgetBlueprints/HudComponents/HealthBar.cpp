@@ -2,8 +2,6 @@
 
 
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
-
-#include "FMODAudioComponent.h"
 #include "Actors/Characters/PlayerCharacter.h"
 #include "Animation/WidgetAnimation.h"
 #include "Components/ProgressBar.h"
