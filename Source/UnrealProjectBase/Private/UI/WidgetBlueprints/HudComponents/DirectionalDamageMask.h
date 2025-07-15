@@ -6,6 +6,9 @@
 #include "Blueprint/UserWidget.h"
 #include "DirectionalDamageMask.generated.h"
 
+class UImage;
+class UMaterialInstanceDynamic;
+
 /**
  * 
  */
@@ -14,6 +17,25 @@ class UDirectionalDamageMask : public UUserWidget
 {
 	GENERATED_BODY()
 
-	//UPROPERTY(EditDefaultsOnly, )
+#pragma region PROPERTIES
+private:
+	UPROPERTY(EditDefaultsOnly, meta = (BindWidget))
+	UImage* DamageMaskImg;
+
+	UPROPERTY()
+	UMaterialInstanceDynamic* DamageMaskMaterial;
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player")
+	APlayerCharacter* PlayerCharacter;
+
+#pragma endregion
+
+#pragma region FUNCTIONS
+private:
+
+public:
+	
+#pragma endregion
 	
 };
