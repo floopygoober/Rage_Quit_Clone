@@ -94,6 +94,8 @@ void APlayerCharacter::BeginPlay()
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
+
+	AttackSpeed = PlayerStats->AttackSpeed;
 }
 
 void APlayerCharacter::Tick(float DeltaTime)

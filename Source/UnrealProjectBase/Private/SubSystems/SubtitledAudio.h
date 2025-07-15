@@ -44,8 +44,7 @@ struct FSubtitledAudioQueueObject
 	bool IsValid() const
 	{
 		return SoundWaveAsset
-		&& TargetActor.IsValid()
-		&& SubtitleRenderComponent.IsValid();
+		&& TargetActor.IsValid();
 	}
 
 	bool operator==(const FSubtitledAudioQueueObject& other) const
