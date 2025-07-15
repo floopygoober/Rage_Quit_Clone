@@ -75,7 +75,7 @@ public:
 	TArray<AActor*> OverlappedActors = {};
 	TArray<AActor*> ActorsToIgnore = {};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UImpactData* ImpactData;
 
 protected:
