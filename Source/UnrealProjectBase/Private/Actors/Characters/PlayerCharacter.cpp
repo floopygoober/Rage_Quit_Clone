@@ -19,6 +19,7 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
+#include "UI/WidgetBlueprints/HudComponents/RageBar.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -341,6 +342,11 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 			{
 				PlayerHUD->HealthProgressBar->InitWithHealthComp(this->HealthComponent);
 			}
+
+			if (PlayerHUD->RageProgressBar)
+			{
+				PlayerHUD->RageProgressBar->InitWithPlayerCharacter(this);
+			}
 		}
 	}
 }
@@ -355,6 +361,7 @@ void APlayerCharacter::AddRage(float AddedRage)
 	CurrentRage += AddedRage;
 	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
 
+	RageAdded.Broadcast();
 	CheckRageFull();
 }
 
