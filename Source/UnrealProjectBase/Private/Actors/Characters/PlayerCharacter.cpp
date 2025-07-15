@@ -479,6 +479,7 @@ void APlayerCharacter::KillPlayer()
 	Shover->EndShover();
 	DetachFromControllerPendingDestroy();
 	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(false);
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
 }
 
 #pragma endregion
