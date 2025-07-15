@@ -24,6 +24,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRageIndicatorFadeIn);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRageIndicatorFadeOut);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FRageAdded);
 
 UCLASS()
 class UNREALPROJECTBASE_API APlayerCharacter : public ACharacter
@@ -91,6 +92,8 @@ public:
 	FRageIndicatorFadeIn RageIndicatorFadeIn;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
+	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	FRageAdded RageAdded;
 #pragma endregion
 
 public:
