@@ -8,6 +8,7 @@
 
 class UCrosshairWidgetBase;
 class UHealthBar;
+class URageBar;
 
 /**
  * the player HUD class will bring together all the other components for the hud
@@ -27,6 +28,9 @@ public:
 
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	UHealthBar* HealthProgressBar;
+
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	URageBar* RageProgressBar;
 	
 	// like a transfer for our bus. some fuckass transit system we have here at GMS
 	UFUNCTION(BlueprintCallable)
