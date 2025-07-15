@@ -21,8 +21,7 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 	}
 	if (!SubtitledAudioQueueObject.TargetActor->GetComponentByClass(USubtitleRenderComponent::StaticClass()))
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "Actor doesn't have a SubtitleRenderComponent in SubtitledAudioQueueObject");
-		return;
+		// GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "Actor doesn't have a SubtitleRenderComponent in SubtitledAudioQueueObject");
 	}
 
 	SubtitledAudioQueueObject.SubtitleRenderComponent = Cast<USubtitleRenderComponent>(SubtitledAudioQueueObject.TargetActor->GetComponentByClass(USubtitleRenderComponent::StaticClass()));
@@ -92,17 +91,19 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 	// display the subtitle
 	
 	FString SubtitleString = SubtitleText.ToString();
-	
-	if (SubtitledAudioQueueObject.bInstantType)
+
+	if (SubtitledAudioQueueObject.SubtitleRenderComponent.IsValid())
 	{
-		SubtitledAudioQueueObject.SubtitleRenderComponent->SetRenderText(SubtitleString);
+		if (SubtitledAudioQueueObject.bInstantType)
+		{
+			SubtitledAudioQueueObject.SubtitleRenderComponent->SetRenderText(SubtitleString);
+		}
+		else
+		{
+			const float TimePerChar = TimeForSubtitle / SubtitleString.Len();
+			SubtitledAudioQueueObject.SubtitleRenderComponent->StartTypingText(TimePerChar, SubtitleString);
+		}
 	}
-	else
-	{
-		const float TimePerChar = TimeForSubtitle / SubtitleString.Len();
-		SubtitledAudioQueueObject.SubtitleRenderComponent->StartTypingText(TimePerChar, SubtitleString);
-	}
-	
 
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(
