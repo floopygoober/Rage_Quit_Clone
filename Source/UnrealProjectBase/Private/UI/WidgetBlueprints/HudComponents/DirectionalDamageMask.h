@@ -14,6 +14,6 @@ class UDirectionalDamageMask : public UUserWidget
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditDefaultsOnly, )
+	//UPROPERTY(EditDefaultsOnly, )
 	
 };
