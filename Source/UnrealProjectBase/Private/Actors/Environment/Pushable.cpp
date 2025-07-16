@@ -62,7 +62,7 @@ void APushable::SendIt(AActor* Sender,
                        UImpactData* HitImpactData,
                        const bool RageSend = false)
 {
-	if (!Sender || bIsSent) return;
+	if (!Sender | bIsSent) return;
 	
 	bIsSent = true;
 	HitImpactParams = HitImpactData;
@@ -71,16 +71,13 @@ void APushable::SendIt(AActor* Sender,
 	Swoosh->Play();
 
 	// activate the travel trail particle effects
-	if (RageSend)
+	TArray<UNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	
+	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
 	{
-		TArray<UNiagaraComponent*> TravelTrailComponents = {};
-		GetComponents<UNiagaraComponent>(TravelTrailComponents);
-		
-		for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
-		{
-			TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
-			TravelTrailComponent->Activate();
-		}
+		TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
+		TravelTrailComponent->Activate();
 	}
 
 	// calculate the cardinal direction of the launch from the owners ~~position~~ look direction
