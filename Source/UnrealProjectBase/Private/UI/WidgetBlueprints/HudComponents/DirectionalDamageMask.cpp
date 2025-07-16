@@ -20,7 +20,7 @@ void UDirectionalDamageMask::NativeConstruct()
 }
 
 // use the player var to calculate the damage direction from them to the instigator
-void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy, float Damage)
+void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy)
 {
 	if (!IsValid(DamagedActor) || !IsValid(InstigatedBy))
 	{
