@@ -18,6 +18,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
+#include "UI/WidgetBlueprints/HudComponents/DirectionalDamageMask.h"
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 #include "UI/WidgetBlueprints/HudComponents/RageBar.h"
 
@@ -348,6 +349,11 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 			if (PlayerHUD->RageProgressBar)
 			{
 				PlayerHUD->RageProgressBar->InitWithPlayerCharacter(this);
+			}
+
+			if (PlayerHUD->DamageMask)
+			{
+				PlayerHUD->DamageMask->PlayerCharacter = this;
 			}
 		}
 	}

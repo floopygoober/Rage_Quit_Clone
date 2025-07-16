@@ -9,6 +9,7 @@
 class UCrosshairWidgetBase;
 class UHealthBar;
 class URageBar;
+class UDirectionalDamageMask;
 
 /**
  * the player HUD class will bring together all the other components for the hud
@@ -31,6 +32,9 @@ public:
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	URageBar* RageProgressBar;
+
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UDirectionalDamageMask* DamageMask;
 	
 	// like a transfer for our bus. some fuckass transit system we have here at GMS
 	UFUNCTION(BlueprintCallable)

@@ -7,6 +7,7 @@
 #include "DirectionalDamageMask.generated.h"
 
 #pragma region FORWARD_DECLARATIONS
+class UHealthComponent;
 class APlayerCharacter;
 class UImage;
 class UMaterialInstanceDynamic;
@@ -20,9 +21,7 @@ class UDirectionalDamageMask : public UUserWidget
 	GENERATED_BODY()
 
 #pragma region PROPERTIES
-	// reference to our material
-	UPROPERTY()
-	UMaterialInstanceDynamic* DamageMaskMaterial;
+	
 
 	UPROPERTY() // this is a Vec 4 but the param only uses the R G channels. 
 	FName DamageDirectionParamName = FName("DamageDirection");
@@ -30,16 +29,25 @@ class UDirectionalDamageMask : public UUserWidget
 	UPROPERTY() // clamped from 1-4
 	FName DamageMaskIntensityName = FName("MaskIntensity");
 
+	UPROPERTY()
+	UHealthComponent* HealthComp;
+
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player")
 	APlayerCharacter* PlayerCharacter;
 
+	// reference to our material
+	UPROPERTY(BlueprintReadWrite, Category = "DamageMask")
+	UMaterialInstanceDynamic* DamageMaskMaterial;
+
 #pragma endregion
 
 #pragma region FUNCTIONS
-private:
 
 public:	
+	virtual void NativeConstruct() override;
+
+private:
 	/*
 	// SUMMARY \\
 	// do the math on the damage direction from the instigator to the player
@@ -48,13 +56,18 @@ public:
 	// use its x and y as the screens y and x
 	*/
 	UFUNCTION()
-	void CalculateDamageDirection();
+	void CalculateDamageDirection(AActor* DamagedActor, AController* InstigatedBy, float Damage) const;
 
 	UFUNCTION()
-	void ConvertToScreenSpaceDirection();
+	void ConvertToScreenSpaceDirection(float AngleInRads, float Damage) const;
 
 	UFUNCTION()
-	void SetShaderParamValues();
+	void SetShaderParamValues() const;
+
+	// listen to onhealthchange functions delegate broadcast
+	UFUNCTION()
+	void OnPlayerTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
+	AActor* DamageCauser);
 
 #pragma endregion
 	
