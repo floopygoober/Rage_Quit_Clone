@@ -33,6 +33,7 @@ void UDirectionalDamageMask::NativeConstruct()
 	}
 
 	DamageMaskImage->SetBrushFromMaterial(DamageMaskMaterial);
+	DamageMaskImage->SetOpacity(CurrentMaskAlpha);
 }
 
 // use the player var to calculate the damage direction from them to the instigator
