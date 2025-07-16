@@ -67,8 +67,8 @@ void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) co
 		// only use the R and G channels of this vec 4. the other 2 are not used in the shader
 		FVector4 ScreenSpaceDirection;
 		// Normalize the vec4 values with the math bellow to go from [0,2] to [0,1]
-		ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // R Channel
-		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // G Channel
+		ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // R Channel
+		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // G Channel
 		ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
 		ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
 
