@@ -36,7 +36,7 @@ void UDirectionalDamageMask::NativeConstruct()
 }
 
 // use the player var to calculate the damage direction from them to the instigator
-void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator) const
+void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator)
 {
 	if (!IsValid(DamagedActor) || !IsValid(Instigator))
 	{
@@ -59,7 +59,7 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AAct
 	ConvertToScreenSpaceDirection(AngleInRadians);	
 }
 
-void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) const
+void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads)
 {
 	if (DamageMaskMaterial)
 	{
@@ -77,6 +77,7 @@ void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) co
 		// passes the new vec values into the vec4 param in teh Material
 		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
 	}
+	UpdateDamageMask();
 }
 
 //	listens to the player's health change delegate broadcast
@@ -91,6 +92,11 @@ void UDirectionalDamageMask::OnPlayerTakeDamage(AActor* DamagedActor, float Dama
 											MinMaskIntensity, MaxMaskIntensity);
 
 	CalculateDamageDirection(DamagedActor, DamageCauser);
+
+	// Start melting away the mask
+	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this,
+											&UDirectionalDamageMask::UpdateDamageMask,
+											TimerUpdateFrequency, true);
 }
 
 void UDirectionalDamageMask::UpdateDamageMask()
@@ -101,6 +107,7 @@ void UDirectionalDamageMask::UpdateDamageMask()
 
 	// update time
 	CurrentMaskAlpha = FMath::Max(0.0f, CurrentMaskAlpha - AlphaDecreaseRate);
+	DamageTaken = FMath::Max(0.0f, DamageTaken - (TimerUpdateFrequency * 100)); // alpha decrease rate is for a 0-1 val, damage taken can scale to 100.
 	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity - IntensityDecreaseRate, MinMaskIntensity, MaxMaskIntensity);
 
 	// update the material
@@ -108,7 +115,7 @@ void UDirectionalDamageMask::UpdateDamageMask()
 	{
 		// find a way to set the image opacity. 
 		DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, CurrentMaskIntensity);
-		//DamageMaskMaterial->SetScalarParameterValue(DamageMaskAlphaName, CurrentMaskAlpha); fixme: get the alpha channel and set as param
+		DamageMaskImage->SetOpacity(CurrentMaskAlpha);
 	}
 
 	// kill timer when alpha is done

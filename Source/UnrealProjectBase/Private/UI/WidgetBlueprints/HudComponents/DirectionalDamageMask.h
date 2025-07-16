@@ -82,10 +82,10 @@ private:
 	// use its x and y as the screens y and x
 	*/
 	UFUNCTION()
-	void CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator) const;
+	void CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator);
 
 	UFUNCTION()
-	void ConvertToScreenSpaceDirection(float AngleInRads) const;
+	void ConvertToScreenSpaceDirection(float AngleInRads);
 
 	// listen to on health change functions delegate broadcast
 	UFUNCTION()
