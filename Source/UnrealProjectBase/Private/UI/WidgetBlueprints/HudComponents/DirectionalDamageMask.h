@@ -22,15 +22,16 @@ class UDirectionalDamageMask : public UUserWidget
 
 #pragma region PROPERTIES
 	
-
 	UPROPERTY() // this is a Vec 4 but the param only uses the R G channels. 
 	FName DamageDirectionParamName = FName("DamageDirection");
 
 	UPROPERTY() // clamped from 1-4
 	FName DamageMaskIntensityName = FName("MaskIntensity");
-
-	UPROPERTY()
-	UHealthComponent* HealthComp;
+	
+	// member vars
+	float DamageTaken = 0.0f;
+	float CurrentMaskIntensity = 1.0f; // should be 1-4
+	float CurrentMaskAlpha = 0.0f;
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player")
@@ -56,15 +57,15 @@ private:
 	// use its x and y as the screens y and x
 	*/
 	UFUNCTION()
-	void CalculateDamageDirection(AActor* DamagedActor, AController* InstigatedBy, float Damage) const;
+	void CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy, float Damage);
 
 	UFUNCTION()
-	void ConvertToScreenSpaceDirection(float AngleInRads, float Damage) const;
+	void ConvertToScreenSpaceDirection(float AngleInRads) const;
 
 	UFUNCTION()
-	void SetShaderParamValues() const;
+	void SetShaderParamValues(const FVector4& DamageDirection) const;
 
-	// listen to onhealthchange functions delegate broadcast
+	// listen to on health change functions delegate broadcast
 	UFUNCTION()
 	void OnPlayerTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
 	AActor* DamageCauser);
