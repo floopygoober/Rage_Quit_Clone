@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{0438aa5d-5895-4d31-9ed4-dcdf23c1630e}">
+	<object class="AudioFile" id="{5c2c88be-7f40-40c4-a7d0-d49a6ce1dc19}">
 		<property name="assetPath">
-			<value>UI/Clocks, Misc, Alarm Clock, Large Snooze Button, Press 02 SND24582.wav</value>
+			<value>Environment/Destroyables/Printer/RQ_Destroyable_Printer_Explosion_01.wav</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>96</value>
+			<value>48</value>
 		</property>
 		<property name="channelCount">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<property name="length">
-			<value>0.039177083333333335</value>
+			<value>3.3887916666666666</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
