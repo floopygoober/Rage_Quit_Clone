@@ -57,13 +57,13 @@ public:
 	APlayerCharacter* PlayerCharacter;
 
 	// reference to our material
-	UPROPERTY(EditAnywhere, Category = "DamageMask | Material")
+	UPROPERTY()
 	UMaterialInstanceDynamic* DamageMaskMaterial;
 
-	UPROPERTY(EditAnywhere, Category = "DamageMask | Material", meta = (BindWidget))
+	UPROPERTY(EditAnywhere, Category = "DamageMask | Material")
 	UMaterialInterface* BaseMaterial;
 
-	UPROPERTY(EditAnywhere, Category = "DamageMask | Material", meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	UImage* DamageMaskImage;
 
 #pragma endregion

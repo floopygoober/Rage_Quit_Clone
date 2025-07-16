@@ -20,14 +20,14 @@ void UDirectionalDamageMask::NativeConstruct()
 	{
 		PlayerCharacter->OnTakeAnyDamage.AddDynamic(this, &UDirectionalDamageMask::OnPlayerTakeDamage);
 	}
-
+	
 	//create the dynamic material instance in the widget if it does not exists, ensure it gets assigned before run time.
 	if (!BaseMaterial)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("BaseMaterial is not set on DirectionalDamageMask. Please set it in the Widget Blueprint."));
 	}
 	// if there is no mask material then create it
-	if (!DamageMaskMaterial)
+	if (!DamageMaskMaterial && BaseMaterial)
 	{
 		DamageMaskMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this, FName("DMI_MaskMaterial"));
 	}
@@ -44,7 +44,7 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AAct
 		return;
 	}
 	
-	// get player location[DamagedActor] and the direction from the player to the Intigator
+	// get player location[DamagedActor] and the direction from the player to the Instigator
 	FVector2D PlayerForward(DamagedActor->GetActorForwardVector()); 
 	FVector2D PlayerToCauser2D(Instigator->GetActorLocation() - DamagedActor->GetActorLocation());	
 	
@@ -72,6 +72,7 @@ void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) co
 		ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
 		ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
 
+		// passes the new vec values into the vec4 param in teh Material
 		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
 	}
 }
