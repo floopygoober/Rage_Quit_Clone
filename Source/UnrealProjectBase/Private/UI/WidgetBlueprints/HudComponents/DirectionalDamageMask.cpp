@@ -11,36 +11,42 @@ void UDirectionalDamageMask::NativeConstruct()
 {
 	Super::NativeConstruct();
 
-	PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+	if (!PlayerCharacter)
+	{
+		PlayerCharacter = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+	}
 
 	if (PlayerCharacter != nullptr)
 	{
 		PlayerCharacter->OnTakeAnyDamage.AddDynamic(this, &UDirectionalDamageMask::OnPlayerTakeDamage);
 	}
+
+	//create the dynamic material instance in the widget if it does not exists, ensure it gets assigned before run time.
+	if (!BaseMaterial)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("BaseMaterial is not set on DirectionalDamageMask. Please set it in the Widget Blueprint."));
+	}
+	// if there is no mask material then create it
+	if (!DamageMaskMaterial)
+	{
+		DamageMaskMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this, FName("DMI_MaskMaterial"));
+	}
+
+	DamageMaskImage->SetBrushFromMaterial(DamageMaskMaterial);
 }
 
 // use the player var to calculate the damage direction from them to the instigator
-void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy)
+void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator) const
 {
-	if (!IsValid(DamagedActor) || !IsValid(InstigatedBy))
+	if (!IsValid(DamagedActor) || !IsValid(Instigator))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Invalid actor(s) passed to CalculateDamageDirection."));
 		return;
-	}	
+	}
 	
-	UE_LOG(LogTemp, Warning, TEXT("DamagedActor Location: %s"), *DamagedActor->GetActorLocation().ToString());
-	UE_LOG(LogTemp, Warning, TEXT("InstigatedBy Location: %s"), *InstigatedBy->GetActorLocation().ToString());
-	
-	// get both actor locations
-	FVector2D PlayerForward = FVector2D(DamagedActor->GetActorForwardVector().X,
-	                                    DamagedActor->GetActorForwardVector().Y);
-
-	UE_LOG(LogTemp, Warning, TEXT("PlayerForward Vector: %s"), *DamagedActor->GetActorForwardVector().ToString());
-	
-	FVector2D PlayerToCauser2D = FVector2D(	InstigatedBy->GetActorLocation().X - DamagedActor->GetActorLocation().X,
-	                                        InstigatedBy->GetActorLocation().Y - DamagedActor->GetActorLocation().Y);
-
-	UE_LOG(LogTemp, Warning, TEXT("PLayer to damager vector : %s"), *PlayerToCauser2D.ToString());
+	// get player location[DamagedActor] and the direction from the player to the Intigator
+	FVector2D PlayerForward(DamagedActor->GetActorForwardVector()); 
+	FVector2D PlayerToCauser2D(Instigator->GetActorLocation() - DamagedActor->GetActorLocation());	
 	
 	PlayerToCauser2D.Normalize();
 
@@ -56,26 +62,17 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AAct
 
 void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) const
 {
-	// use the angles from the damage direction to then convert it so that it lines up with the x y coords of the screen.
-	// 0,0 is top left, 1,1 is bottom right. so if the angle is zero we need 0.5x and 0.0 y for example.
-
-	// only use the R and G channels of this vec 4. the other 2 are not used in the shader
-	FVector4 ScreenSpaceDirection;
-	// Normalize the vec4 values with the math bellow to go from [0,2] to [0,1]
-	ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // R Channel
-	ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // G Channel
-	ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
-	ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
-
-	SetShaderParamValues(ScreenSpaceDirection);
-}
-
-void UDirectionalDamageMask::SetShaderParamValues(const FVector4& DamageDirection) const
-{
 	if (DamageMaskMaterial)
 	{
-		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, DamageDirection);
-		DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, DamageTaken);
+		// only use the R and G channels of this vec 4. the other 2 are not used in the shader
+		FVector4 ScreenSpaceDirection;
+		// Normalize the vec4 values with the math bellow to go from [0,2] to [0,1]
+		ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // R Channel
+		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // G Channel
+		ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
+		ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
+
+		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
 	}
 }
 
@@ -83,5 +80,46 @@ void UDirectionalDamageMask::SetShaderParamValues(const FVector4& DamageDirectio
 void UDirectionalDamageMask::OnPlayerTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
 	AActor* DamageCauser)
 {
+	DamageTaken += Damage;
+	
+	// Reset Values when new Damage is Taken
+	CurrentMaskAlpha = 1.0f;
+	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity + (Damage * 0.1f),
+											MinMaskIntensity, MaxMaskIntensity);
+
 	CalculateDamageDirection(DamagedActor, DamageCauser);
+}
+
+void UDirectionalDamageMask::StartDamageMaskTimer()
+{
+	// clear active timer
+	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+
+	// start er up again bud
+	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &UDirectionalDamageMask::UpdateDamageMask, TimerUpdateFrequency, true);
+}
+
+void UDirectionalDamageMask::UpdateDamageMask()
+{
+	// do some mathing on the decrease per update. 
+	const float AlphaDecreaseRate = TimerUpdateFrequency / FadeAwayTimer;
+	const float IntensityDecreaseRate = (MaxMaskIntensity - MinMaskIntensity) * (TimerUpdateFrequency / FadeAwayTimer);
+
+	// update time
+	CurrentMaskAlpha = FMath::Max(0.0f, CurrentMaskAlpha - AlphaDecreaseRate);
+	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity - IntensityDecreaseRate, MinMaskIntensity, MaxMaskIntensity);
+
+	// update the material
+	if (DamageMaskMaterial)
+	{
+		// find a way to set the image opacity. 
+		DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, CurrentMaskIntensity);
+		//DamageMaskMaterial->SetScalarParameterValue(DamageMaskAlphaName, CurrentMaskAlpha); fixme: get the alpha channel and set as param
+	}
+
+	// kill timer when alpha is done
+	if (CurrentMaskAlpha <= 0.0f)
+	{
+		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+	}
 }
