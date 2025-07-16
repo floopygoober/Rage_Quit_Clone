@@ -45,7 +45,7 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AAct
 	}
 	
 	// get player location[DamagedActor] and the direction from the player to the Instigator
-	FVector2D PlayerForward(DamagedActor->GetActorForwardVector()); 
+	FVector2D PlayerForward(-DamagedActor->GetActorForwardVector().X, DamagedActor->GetActorForwardVector().Y); 
 	FVector2D PlayerToCauser2D(Instigator->GetActorLocation() - DamagedActor->GetActorLocation());	
 	
 	PlayerToCauser2D.Normalize();
@@ -56,19 +56,21 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AAct
 	const float AngleInRadians = -atan2f(Det, Dot);
 
 	// Now we get the Direction angle in rads to display the damage decal on using the X and Y of the Material.
-	ConvertToScreenSpaceDirection(AngleInRadians);
-	
+	ConvertToScreenSpaceDirection(AngleInRadians);	
 }
 
 void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads) const
 {
 	if (DamageMaskMaterial)
 	{
+		// i know this looks fucking wrong but i was having a stupid and couldnt get the math right to use the same param
+		// either front and back was wrong or left and right was wrong.... so now both work tadaaa.
+		float AdjustedAngle = AngleInRads + PI/2; // rotate it by 90 degrees
 		// only use the R and G channels of this vec 4. the other 2 are not used in the shader
 		FVector4 ScreenSpaceDirection;
 		// Normalize the vec4 values with the math bellow to go from [0,2] to [0,1]
 		ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // R Channel
-		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // G Channel
+		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AdjustedAngle)); // G Channel
 		ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
 		ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
 
@@ -89,15 +91,6 @@ void UDirectionalDamageMask::OnPlayerTakeDamage(AActor* DamagedActor, float Dama
 											MinMaskIntensity, MaxMaskIntensity);
 
 	CalculateDamageDirection(DamagedActor, DamageCauser);
-}
-
-void UDirectionalDamageMask::StartDamageMaskTimer()
-{
-	// clear active timer
-	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
-
-	// start er up again bud
-	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &UDirectionalDamageMask::UpdateDamageMask, TimerUpdateFrequency, true);
 }
 
 void UDirectionalDamageMask::UpdateDamageMask()

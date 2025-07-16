@@ -92,11 +92,6 @@ private:
 	void OnPlayerTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
 	AActor* DamageCauser);
 
-	// Function to set a timer to a defined variable length every time the player takes damage
-	// the timer will decrease the alpha of the image and the power over time similar to the decay in the crosshair widget
-	UFUNCTION()
-	void StartDamageMaskTimer();
-
 	UFUNCTION()
 	void UpdateDamageMask();
 
