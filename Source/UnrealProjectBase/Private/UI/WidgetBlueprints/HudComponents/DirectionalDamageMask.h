@@ -57,7 +57,7 @@ private:
 	// use its x and y as the screens y and x
 	*/
 	UFUNCTION()
-	void CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy, float Damage);
+	void CalculateDamageDirection(AActor* DamagedActor, AActor* InstigatedBy);
 
 	UFUNCTION()
 	void ConvertToScreenSpaceDirection(float AngleInRads) const;

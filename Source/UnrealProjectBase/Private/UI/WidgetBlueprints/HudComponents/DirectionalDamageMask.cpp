@@ -83,5 +83,5 @@ void UDirectionalDamageMask::SetShaderParamValues(const FVector4& DamageDirectio
 void UDirectionalDamageMask::OnPlayerTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy,
 	AActor* DamageCauser)
 {
-	CalculateDamageDirection(DamagedActor, DamageCauser, Damage);
+	CalculateDamageDirection(DamagedActor, DamageCauser);
 }
