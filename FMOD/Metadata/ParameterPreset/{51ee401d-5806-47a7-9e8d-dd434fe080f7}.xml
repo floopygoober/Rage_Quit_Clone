@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="ParameterPreset" id="{51ee401d-5806-47a7-9e8d-dd434fe080f7}">
 		<property name="name">
-			<value>Rage</value>
+			<value>RageLevel</value>
 		</property>
 		<relationship name="folder">
 			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>

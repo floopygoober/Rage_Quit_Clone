@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{1232c1ed-b389-4007-bcc7-05e35c4b52a8}">
+		<property name="name">
+			<value>ChargeSwingPhase</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{4865f670-2ab0-4582-88ed-d7e8a69ffe93}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{4865f670-2ab0-4582-88ed-d7e8a69ffe93}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Hold</value>
+			<value>Fly</value>
+			<value>Swing</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
