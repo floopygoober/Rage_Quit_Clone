@@ -102,6 +102,11 @@ void APlayerCharacter::BeginPlay()
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (bIsEnraged)
+	{
+		RageSampleTime = 
+	}
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -437,6 +442,7 @@ void APlayerCharacter::TryUseRage()
 		// UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
+		
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->OnUseRageTimeSlowFactor);
 		FTimerHandle OnUseRageTimeSlowHandle;
 		GetWorldTimerManager().SetTimer(
@@ -489,7 +495,7 @@ void APlayerCharacter::KillPlayer()
 	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(true);
 	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
 
-	GetMesh()->AttachToComponent()
+	// GetMesh()->AttachToComponent()
 }
 
 #pragma endregion
