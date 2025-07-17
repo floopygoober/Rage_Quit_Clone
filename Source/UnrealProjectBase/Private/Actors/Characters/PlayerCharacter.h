@@ -112,6 +112,8 @@ public:
 	// UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	// TSubclassOf<UCameraShakeBase> AttackCameraShake;
 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UMaterialParameterCollection* MPC_Main;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
 	float CurrentRage = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
@@ -128,11 +130,14 @@ public:
 	float MaxDashCooldown = 0.0f;
 	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
 	float CurDashCooldown = 0.0f;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Rage")
+	float RageSampleTime = 0.0f;
 
 private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle HasRageTimerHandle;
 	FTimerHandle JitterTimerHandle;
+	TObjectPtr<UMaterialParameterCollectionInstance> MPC_MainInstance;
 
 #pragma endregion
 
