@@ -17,6 +17,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
 #include "UI/WidgetBlueprints/HudComponents/DirectionalDamageMask.h"
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
@@ -97,6 +99,9 @@ void APlayerCharacter::BeginPlay()
 		FName(TEXT("HammerHead")));
 
 	AttackSpeed = PlayerStats->AttackSpeed;
+
+	if (MPC_Main) MPC_MainInstance = GetWorld()->GetParameterCollectionInstance(MPC_Main);
+	else UE_LOG(LogTemp, Warning, TEXT("MPC_Main not set in player!"));
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -105,7 +110,10 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	if (bIsEnraged)
 	{
-		RageSampleTime = 
+		RageSampleTime = RageSampleTime - DeltaTime / PlayerStats->RageTime;
+		CurrentRage = PlayerStats->MaxRage * RageSampleTime;
+
+		if (CurrentRage <= 0.0f) EndRage();
 	}
 }
 
@@ -374,6 +382,7 @@ void APlayerCharacter::AddRage(float AddedRage)
 	CurrentRage += AddedRage;
 	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
 
+	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", CurrentRage / PlayerStats->MaxRage);
 	RageAdded.Broadcast();
 	CheckRageFull();
 }
@@ -473,6 +482,7 @@ void APlayerCharacter::EndRage()
 	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
 	HealthComponent->SetDamageReductionRate(0.0f);
 	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
+	
 
 	RageFlameSFX->Stop();
 	
@@ -483,6 +493,8 @@ void APlayerCharacter::EndRage()
 	
 	RageEmptied.Instance->release();
 
+	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", 0.0f);
+	
 	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
