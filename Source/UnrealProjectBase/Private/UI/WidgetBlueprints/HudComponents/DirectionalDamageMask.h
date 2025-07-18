@@ -22,13 +22,14 @@ class UDirectionalDamageMask : public UUserWidget
 
 #pragma region PROPERTIES
 	
-	UPROPERTY() // this is a Vec 4 but the param only uses the R G channels. 
+	UPROPERTY() // this is a Vec4 but the param only uses the R G channels. 
 	FName DamageDirectionParamName = FName("DamageDirection");
 
-	UPROPERTY() // clamped from 1-4
+	UPROPERTY() // values for this param are clamped from 1-4
 	FName DamageMaskIntensityName = FName("MaskIntensity");
 
-	// has a default but can be set anywhere in the instance or widget class that inherits form this C++ class
+	// This is how long it takes for the timer to fade away unless player is on low health and min alpha gets set higher.
+	// Fade away will start immediately after taking damage. 
 	UPROPERTY(EditAnywhere, Category = "Mask Timer")
 	float FadeAwayTimer = 2.5f;
 
@@ -53,7 +54,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player")
 	APlayerCharacter* PlayerCharacter;
 
-	// reference to our material
+	// the material we actually manipulate.
 	UPROPERTY()
 	UMaterialInstanceDynamic* DamageMaskMaterial;
 
