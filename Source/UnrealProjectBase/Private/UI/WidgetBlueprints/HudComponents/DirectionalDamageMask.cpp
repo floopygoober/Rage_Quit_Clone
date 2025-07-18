@@ -37,48 +37,70 @@ void UDirectionalDamageMask::NativeConstruct()
 }
 
 // use the player var to calculate the damage direction from them to the instigator
-void UDirectionalDamageMask::CalculateDamageDirection(AActor* DamagedActor, AActor* Instigator)
+void UDirectionalDamageMask::CalculateDamageDirection(AActor* PlayerActor, AActor* Instigator)
 {
-	if (!IsValid(DamagedActor) || !IsValid(Instigator))
+	if (!IsValid(PlayerActor) || !IsValid(Instigator))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Invalid actor(s) passed to CalculateDamageDirection."));
 		return;
 	}
-	
-	// get player location[DamagedActor] and the direction from the player to the Instigator
-	FVector2D PlayerForward(-DamagedActor->GetActorForwardVector().X, DamagedActor->GetActorForwardVector().Y); 
-	FVector2D PlayerToCauser2D(Instigator->GetActorLocation() - DamagedActor->GetActorLocation());	
-	
-	PlayerToCauser2D.Normalize();
 
-	const float Dot = PlayerToCauser2D.Dot(PlayerForward);
-	// DET the angle between the players forward vector and the direction to the damage causer. 
-	const float Det = PlayerToCauser2D.X * PlayerForward.Y - PlayerToCauser2D.Y * PlayerForward.X;
-	const float AngleInRadians = -atan2f(Det, Dot);
+	// FORMULA FOR ANGLE BETWEEN 2 VECTORS
+	// cos(theta) = (A DOT B) / (A.Mag * B.Mag) 
+	// Angle = inverse COS((A DOT B) / (A.Mag * B.Mag)) -> inverse COS(ForwardDot / BottomMagnitudeResult) = our angle. 
 
-	// Now we get the Direction angle in rads to display the damage decal on using the X and Y of the Material.
+	//this is no longer the forward but i was off by 90, this made it 180 but i can fix it with this and a - in the dot
+	FVector2D PlayerForward(PlayerActor->GetActorForwardVector().X, PlayerActor->GetActorForwardVector().Y);
+	FVector2D InstigatorForward(Instigator->GetActorForwardVector().X, Instigator->GetActorForwardVector().Y);
+
+	// Get the dot result of the angle between the players forward vector and the attacker using using The players vector as our origin forward.
+	float ForwardDot = FVector2D::DotProduct(PlayerForward, InstigatorForward);
+
+	//now get the magnitude of each vector and multiply them together
+	float BottomMagnitudeResult = PlayerForward.Size() * InstigatorForward.Size(); // the bottom divisor of the formula
+
+	float AngleInRadians  = FMath::Acos(ForwardDot / BottomMagnitudeResult) + PI/2; // answer in radians 
+
+	// pass it off to be converted to screenspace coordinates. 
 	ConvertToScreenSpaceDirection(AngleInRadians);	
 }
 
 void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads)
 {
-	if (DamageMaskMaterial)
-	{
-		// i know this looks fucking wrong but i was having a stupid and couldnt get the math right to use the same param
-		// either front and back was wrong or left and right was wrong.... so now both work tadaaa.
-		float AdjustedAngle = AngleInRads + PI/2; // rotate it by 90 degrees
-		// only use the R and G channels of this vec 4. the other 2 are not used in the shader
-		FVector4 ScreenSpaceDirection;
-		// Normalize the vec4 values with the math bellow to go from [0,2] to [0,1]
-		ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // R Channel
-		ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AdjustedAngle)); // G Channel
-		ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
-		ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
-
-		// passes the new vec values into the vec4 param in teh Material
-		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
-	}
-	UpdateDamageMask();
+	/*	 MY BEAUTIFUL DRAWING TO SHOW THE GOAL
+	 *	315*			0 / 360				45*
+	 *   0,0 ------------------------------ 1,0
+	 *       |							  |
+	 *       |							  |
+	 *       |			   ^			  |
+	 *       |			player			  |  
+	 *  270* |							  |	 90*
+	 *       |							  |
+	 *       |							  |
+	 *       |							  |
+	 *   0,1 ------------------------------ 1,1  
+	 *   225*			  180*				135*
+	 *
+	 *   using this map we will have the output translated to a 4d vector using the RG channels for the material
+	 *   The B A will be ignored basically, but we need this to map the direction properly.
+	 *   this map will always be the same no matter what direction the player is looking
+	 *   Player forward is ALWAYS ZERO / 360
+	 */
+	
+    if (DamageMaskMaterial)
+    {
+        // Map the angle directly to screen space coordinates
+        FVector4 ScreenSpaceDirection;
+        
+        // Convert angle to normalized screen space coordinates (0-1 range)
+        ScreenSpaceDirection.X = 0.5f * (1.0f + FMath::Cos(AngleInRads)); // R Channel
+        ScreenSpaceDirection.Y = 0.5f * (1.0f + FMath::Sin(AngleInRads)); // G Channel
+        ScreenSpaceDirection.Z = 0.0f; // B Channel - unused in shader function
+        ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
+        
+        DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
+    }
+    UpdateDamageMask();
 }
 
 //	listens to the player's health change delegate broadcast
