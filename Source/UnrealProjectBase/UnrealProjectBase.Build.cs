@@ -19,7 +19,8 @@ public class UnrealProjectBase : ModuleRules
 			"FMODStudio",
 			"Niagara",
 			"UMG",
-			"AIModule"
+			"AIModule",
+			"SlateCore"
 		});
 	}
 }

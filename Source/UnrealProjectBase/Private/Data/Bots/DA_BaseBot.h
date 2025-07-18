@@ -53,7 +53,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostDeathHit")
 	float DecalLifespan = 10.0f;
 	
-	// --- Sounds ---	
+	// --- Sounds ---
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sounds")
+	FString RobotName;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sounds")
+	FSlateFontInfo RobotFont;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DeathSound;
 
