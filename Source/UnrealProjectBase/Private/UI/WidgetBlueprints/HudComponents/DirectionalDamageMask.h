@@ -30,28 +30,25 @@ class UDirectionalDamageMask : public UUserWidget
 
 	// has a default but can be set anywhere in the instance or widget class that inherits form this C++ class
 	UPROPERTY(EditAnywhere, Category = "Mask Timer")
-	float FadeAwayTimer = 2.0f;
+	float FadeAwayTimer = 2.5f;
 
-	UPROPERTY(EditAnywhere, Category = "Mask Timer")
+	UPROPERTY(EditAnywhere, Category = "Mask Timer", meta = (ToolTip="The tick rate of the timer. how often it calls it self on loop."))
 	float TimerUpdateFrequency = 0.016f;
 	
-	UPROPERTY(EditAnywhere, Category = "Mask Intensity")
+	UPROPERTY(EditAnywhere, Category = "Mask Intensity", meta = (ToolTip = "The intensity of the damage mask which is a exponent. Clamped under the hood from 1-4"))
 	float CurrentMaskIntensity = 1.0f; // should be 1-4
 
-	UPROPERTY(EditAnywhere, Category = "Mask Intensity")
-	float MaxMaskIntensity = 4.0f;
-
-	UPROPERTY(EditAnywhere, Category = "Mask Intensity")
-	float MinMaskIntensity = 1.0f;
-
-	// UPROPERTY(EditDefaultsOnly, Category = "Widget Overlay")
-	// UOverlay* RootWidgetOverlay;
-	
-	// member vars
+#pragma region MEMBER VARIABLES
+	float PlayerLowHealthThreshold = 10.0f;
 	float DamageTaken = 0.0f;
 	float CurrentMaskAlpha = 0.0f;
+	float MinAlpha = 0.0f;
+	float MinMaskIntensity = 1.0f;
+	float MaxMaskIntensity = 4.0f;
 	FTimerHandle TimerHandle;
-
+	
+#pragma endregion
+	
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player")
 	APlayerCharacter* PlayerCharacter;
@@ -94,6 +91,9 @@ private:
 
 	UFUNCTION()
 	void UpdateDamageMask();
+
+	UFUNCTION()
+	void OnPlayerHealthBroadcasted(float CurrentPlayerHealth);
 
 
 #pragma endregion
