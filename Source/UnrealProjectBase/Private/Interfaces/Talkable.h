@@ -4,11 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-#include "TargettableForDashSmash.generated.h"
+#include "Talkable.generated.h"
 
 // This class does not need to be modified.
-UINTERFACE(MinimalAPI, BlueprintType)
-class UTargettableForDashSmash : public UInterface
+UINTERFACE(MinimalAPI)
+class UTalkable : public UInterface
 {
 	GENERATED_BODY()
 };
@@ -16,10 +16,14 @@ class UTargettableForDashSmash : public UInterface
 /**
  * 
  */
-class ITargettableForDashSmash
+class ITalkable
 {
 	GENERATED_BODY()
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
+	UFUNCTION(BlueprintImplementableEvent)
+	void StartTalking();
+	UFUNCTION(BlueprintImplementableEvent)
+	void StopTalking();
 };
