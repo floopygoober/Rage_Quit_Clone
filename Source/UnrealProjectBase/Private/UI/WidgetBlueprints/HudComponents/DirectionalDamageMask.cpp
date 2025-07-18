@@ -18,7 +18,9 @@ void UDirectionalDamageMask::NativeConstruct()
 
 	if (PlayerCharacter != nullptr)
 	{
-		PlayerCharacter->OnTakeAnyDamage.AddDynamic(this, &UDirectionalDamageMask::OnPlayerTakeDamage);
+		PlayerCharacter->OnTakeAnyDamage.AddDynamic(this, &UDirectionalDamageMask::OnPlayerTakeDamage); 
+		PlayerCharacter->GetHealthComponent()->OnHealthChange.AddDynamic(this, &UDirectionalDamageMask::OnPlayerHealthBroadcasted); 
+		PlayerLowHealthThreshold = PlayerCharacter->GetHealthComponent()->GetLowHealthBarrier();
 	}
 	
 	//create the dynamic material instance in the widget if it does not exists, ensure it gets assigned before run time.
@@ -100,8 +102,49 @@ void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads)
         ScreenSpaceDirection.W = 1.0f; // A Channel - unused in shader function
         
         DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, ScreenSpaceDirection);
+		UpdateDamageMask();
     }
-    UpdateDamageMask();
+}
+
+void UDirectionalDamageMask::UpdateDamageMask()
+{
+	if ( PlayerCharacter->GetHealthComponent()->GetHealth() >= PlayerLowHealthThreshold) 
+	{
+		MinAlpha = 0.0f;
+	}
+	
+	// do some mathing on the decrease per update. 
+	const float AlphaDecreaseRate = TimerUpdateFrequency / FadeAwayTimer;
+	const float IntensityDecreaseRate = (MaxMaskIntensity - MinMaskIntensity) * (TimerUpdateFrequency / FadeAwayTimer);
+
+	// update time
+	CurrentMaskAlpha = FMath::Max(MinAlpha, CurrentMaskAlpha - AlphaDecreaseRate);
+	DamageTaken = FMath::Max(0.0f, DamageTaken - (TimerUpdateFrequency * 100)); // alpha decrease rate is for a 0-1 val, damage taken can scale to 100.
+	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity - IntensityDecreaseRate, MinMaskIntensity, MaxMaskIntensity);
+
+	// check the players current health and change the minimum alpha based on that.
+	
+	// update the material
+	DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, CurrentMaskIntensity);
+	DamageMaskImage->SetOpacity(CurrentMaskAlpha);
+	
+	// kill timer when alpha is done
+	if (CurrentMaskAlpha <= MinAlpha)
+	{
+		DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, FLinearColor(0.5f, 0.5f, 0.0f, 1.0f));
+		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+	}
+}
+
+void UDirectionalDamageMask::OnPlayerHealthBroadcasted(float CurrentPlayerHealth)
+{
+	if (CurrentPlayerHealth <= PlayerLowHealthThreshold)
+	{
+		MinAlpha = (PlayerLowHealthThreshold - (CurrentPlayerHealth / 2)) / PlayerLowHealthThreshold; // turn it into the min alpha value
+	} else
+	{
+		MinAlpha = 0.0f; // turn off the min alpha change;
+	}
 }
 
 //	listens to the player's health change delegate broadcast
@@ -121,30 +164,4 @@ void UDirectionalDamageMask::OnPlayerTakeDamage(AActor* DamagedActor, float Dama
 	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this,
 											&UDirectionalDamageMask::UpdateDamageMask,
 											TimerUpdateFrequency, true);
-}
-
-void UDirectionalDamageMask::UpdateDamageMask()
-{
-	// do some mathing on the decrease per update. 
-	const float AlphaDecreaseRate = TimerUpdateFrequency / FadeAwayTimer;
-	const float IntensityDecreaseRate = (MaxMaskIntensity - MinMaskIntensity) * (TimerUpdateFrequency / FadeAwayTimer);
-
-	// update time
-	CurrentMaskAlpha = FMath::Max(0.0f, CurrentMaskAlpha - AlphaDecreaseRate);
-	DamageTaken = FMath::Max(0.0f, DamageTaken - (TimerUpdateFrequency * 100)); // alpha decrease rate is for a 0-1 val, damage taken can scale to 100.
-	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity - IntensityDecreaseRate, MinMaskIntensity, MaxMaskIntensity);
-
-	// update the material
-	if (DamageMaskMaterial)
-	{
-		// find a way to set the image opacity. 
-		DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, CurrentMaskIntensity);
-		DamageMaskImage->SetOpacity(CurrentMaskAlpha);
-	}
-
-	// kill timer when alpha is done
-	if (CurrentMaskAlpha <= 0.0f)
-	{
-		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
-	}
 }
