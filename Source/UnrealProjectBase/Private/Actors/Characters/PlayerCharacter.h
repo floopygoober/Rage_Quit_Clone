@@ -105,7 +105,7 @@ public:
 	float ForwardFacingImpactThreshold = 0.8f;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
 	float DownwardImpactThreshold = 0;
-
+	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
 
