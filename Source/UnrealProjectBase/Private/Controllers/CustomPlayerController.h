@@ -30,6 +30,9 @@ public:
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Tutorial")
 	FOnTutorialCompleted OnTutorialCompleted;
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Tutorial")
+	bool bSubtitlesEnabled = true;
+	
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	UUserWidget* TutorialPause(
 		UInputMappingContext* NewInputMappingContext,
@@ -46,6 +49,7 @@ protected:
 	void TickActor(float DeltaTime, enum ELevelTick TickType, FActorTickFunction& ThisTickFunction) override;
 
 	virtual void BeginPlay() override;
+	
 private:
 	UFUNCTION()
 	void OnTimeSlowTimelineTick(float Value);
