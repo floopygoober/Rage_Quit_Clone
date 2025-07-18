@@ -22,8 +22,14 @@ class ITalkable
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
-	UFUNCTION(BlueprintImplementableEvent)
-	void StartTalking();
-	UFUNCTION(BlueprintImplementableEvent)
-	void StopTalking();
+	virtual void StartTalking();
+	virtual void StopTalking();
 };
+
+inline void ITalkable::StartTalking()
+{
+}
+
+inline void ITalkable::StopTalking()
+{
+}

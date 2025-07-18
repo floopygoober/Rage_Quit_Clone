@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/SpeakerComponent.h"
 #include "Fonts/SlateFontInfo.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
@@ -26,12 +27,11 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<AActor> TargetActor;
 
+	TWeakObjectPtr<USpeakerComponent> SpeakerComponent;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FString Speaker;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TWeakObjectPtr<USceneComponent> SoundAttachmentComponent = nullptr;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FSlateFontInfo SubtitleFont;
 	
@@ -46,7 +46,8 @@ struct FSubtitledAudioQueueObject
 	bool IsValid() const
 	{
 		return SoundWaveAsset
-		&& TargetActor.IsValid();
+		&& TargetActor.IsValid()
+		&& TargetActor->GetComponentByClass(USpeakerComponent::StaticClass());
 	}
 
 	bool operator==(const FSubtitledAudioQueueObject& Other) const
@@ -74,6 +75,7 @@ public:
 
 	UFUNCTION(BlueprintPure)
 	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
+	
 	void PlaySubtitledAudioFromQueue();
 
 	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")

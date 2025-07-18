@@ -3,7 +3,6 @@
 
 #include "SubtitledAudio.h"
 #include "Components/AudioComponent.h"
-#include "Components/TextBlock.h"
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -16,7 +15,13 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 	}
 	if (!SubtitledAudioQueueObject.TargetActor.IsValid())
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "TargetActor invalid in SubtitledAudioQueueObject");
+		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "AttachmentActor is invalid in SubtitledAudioQueueObject");
+		return;
+	}
+	SubtitledAudioQueueObject.SpeakerComponent = Cast<USpeakerComponent>(SubtitledAudioQueueObject.TargetActor->GetComponentByClass(USpeakerComponent::StaticClass()));
+	if (!SubtitledAudioQueueObject.SpeakerComponent.IsValid())
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SpeakerComponent is invalid in SubtitledAudioQueueObject");
 		return;
 	}
 	if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
@@ -37,14 +42,16 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	if (!SubtitledAudioQueue.Dequeue(SubtitledAudioQueueObject)) return;
 	
 	// perform cursory validation
-	if (SubtitledAudioQueueObject.IsValid())
+	if (SubtitledAudioQueueObject.IsValid()
+		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
+		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 		
 		// play audio attached to actor
 		ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
 			ActiveSubtitledAudioQueueObject.SoundWaveAsset.Get(),
-			ActiveSubtitledAudioQueueObject.SoundAttachmentComponent.IsValid() ? ActiveSubtitledAudioQueueObject.SoundAttachmentComponent.Get() : ActiveSubtitledAudioQueueObject.TargetActor->GetRootComponent(),
+			ActiveSubtitledAudioQueueObject.SpeakerComponent.Get(),
 			NAME_None,
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
@@ -52,12 +59,14 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			1,
 			1,
 			0,
-			ActiveSubtitledAudioQueueObject.SoundAttenuationSettings);
+			ActiveSubtitledAudioQueueObject.SoundAttenuationSettings,
+			nullptr,
+			false);
 
-		if (ActiveSubtitledAudioQueueObject.TargetActor.IsValid()
-			&& ActiveSubtitledAudioQueueObject.TargetActor->Implements<UTalkable>())
+		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
+			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
 		{
-			ITalkable::Execute_StartTalking(ActiveSubtitledAudioQueueObject.TargetActor.Get());
+			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
 		SetSubtitleSection(SubtitledAudioQueueObject, 0);
 	}
@@ -76,6 +85,7 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 	if (SubtitleIndex >= NumSubtitles)
 	{
 		CancelActiveAudioAndSubtitles();
+		PlaySubtitledAudioFromQueue();
 		return;
 	}
 
@@ -117,10 +127,9 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 		ActiveAudioComponent = nullptr;
 	}
 
-	if (ActiveSubtitledAudioQueueObject.TargetActor.IsValid()
-			&& ActiveSubtitledAudioQueueObject.TargetActor->Implements<UTalkable>())
+	if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid())
 	{
-		ITalkable::Execute_StopTalking(ActiveSubtitledAudioQueueObject.TargetActor.Get());
+		if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StopTalking();
 	}
 	
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
