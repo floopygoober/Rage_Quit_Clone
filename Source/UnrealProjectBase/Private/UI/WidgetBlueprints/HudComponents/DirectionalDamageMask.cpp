@@ -59,7 +59,8 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* PlayerActor, AActo
 	//now get the magnitude of each vector and multiply them together
 	float BottomMagnitudeResult = PlayerForward.Size() * InstigatorForward.Size(); // the bottom divisor of the formula
 
-	float AngleInRadians  = FMath::Acos(ForwardDot / BottomMagnitudeResult) + PI/2; // answer in radians 
+	// its not a magic number if you use a library to get it :)
+	float AngleInRadians  = FMath::Acos(ForwardDot / BottomMagnitudeResult) + PI/2;
 
 	// pass it off to be converted to screenspace coordinates. 
 	ConvertToScreenSpaceDirection(AngleInRadians);	
