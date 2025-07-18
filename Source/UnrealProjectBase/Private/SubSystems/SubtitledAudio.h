@@ -86,10 +86,12 @@ public:
 private:
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
-	
 	TWeakObjectPtr<UAudioComponent> ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
 	FTimerHandle SubtitleTimerHandle;
+
+	// FIXME: link to actual settings
+	bool bSubtitlesEnabled = false;
 };

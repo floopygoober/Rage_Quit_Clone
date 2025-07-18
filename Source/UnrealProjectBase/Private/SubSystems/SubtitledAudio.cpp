@@ -8,6 +8,8 @@
 
 void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
 {
+	if (!bSubtitlesEnabled) return;
+	
 	if (!SubtitledAudioQueueObject.SoundWaveAsset)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundWaveAsset invalid in SubtitledAudioQueueObject");
