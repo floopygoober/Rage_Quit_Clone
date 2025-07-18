@@ -4,6 +4,7 @@
 #include "SubtitledAudio.h"
 #include "Components/AudioComponent.h"
 #include "Components/TextBlock.h"
+#include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
 
 void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
@@ -38,10 +39,12 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid())
 	{
+		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
+		
 		// play audio attached to actor
 		ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
-			SubtitledAudioQueueObject.SoundWaveAsset.Get(),
-			SubtitledAudioQueueObject.SoundAttachmentComponent.IsValid() ? SubtitledAudioQueueObject.SoundAttachmentComponent.Get() : SubtitledAudioQueueObject.TargetActor->GetRootComponent(),
+			ActiveSubtitledAudioQueueObject.SoundWaveAsset.Get(),
+			ActiveSubtitledAudioQueueObject.SoundAttachmentComponent.IsValid() ? ActiveSubtitledAudioQueueObject.SoundAttachmentComponent.Get() : ActiveSubtitledAudioQueueObject.TargetActor->GetRootComponent(),
 			NAME_None,
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
@@ -49,9 +52,13 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			1,
 			1,
 			0,
-			SubtitledAudioQueueObject.SoundAttenuationSettings);
+			ActiveSubtitledAudioQueueObject.SoundAttenuationSettings);
 
-		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
+		if (ActiveSubtitledAudioQueueObject.TargetActor.IsValid()
+			&& ActiveSubtitledAudioQueueObject.TargetActor->Implements<UTalkable>())
+		{
+			ITalkable::Execute_StartTalking(ActiveSubtitledAudioQueueObject.TargetActor.Get());
+		}
 		SetSubtitleSection(SubtitledAudioQueueObject, 0);
 	}
 }
@@ -110,9 +117,10 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 		ActiveAudioComponent = nullptr;
 	}
 
-	if (ActiveSubtitledAudioQueueObject.TargetActor.IsValid())
+	if (ActiveSubtitledAudioQueueObject.TargetActor.IsValid()
+			&& ActiveSubtitledAudioQueueObject.TargetActor->Implements<UTalkable>())
 	{
-		
+		ITalkable::Execute_StopTalking(ActiveSubtitledAudioQueueObject.TargetActor.Get());
 	}
 	
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
