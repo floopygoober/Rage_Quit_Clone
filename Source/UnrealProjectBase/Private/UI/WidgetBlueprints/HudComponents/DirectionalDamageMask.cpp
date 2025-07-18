@@ -71,7 +71,7 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* PlayerActor, AActo
 void UDirectionalDamageMask::ConvertToScreenSpaceDirection(float AngleInRads)
 {
 	/*	 MY BEAUTIFUL DRAWING TO SHOW THE GOAL
-	 *	315*			0 / 360				45*
+	 *	315*			 0 / 360			45*
 	 *   0,0 ------------------------------ 1,0
 	 *       |							  |
 	 *       |							  |
@@ -121,8 +121,6 @@ void UDirectionalDamageMask::UpdateDamageMask()
 	CurrentMaskAlpha = FMath::Max(MinAlpha, CurrentMaskAlpha - AlphaDecreaseRate);
 	DamageTaken = FMath::Max(0.0f, DamageTaken - (TimerUpdateFrequency * 100)); // alpha decrease rate is for a 0-1 val, damage taken can scale to 100.
 	CurrentMaskIntensity = FMath::Clamp(CurrentMaskIntensity - IntensityDecreaseRate, MinMaskIntensity, MaxMaskIntensity);
-
-	// check the players current health and change the minimum alpha based on that.
 	
 	// update the material
 	DamageMaskMaterial->SetScalarParameterValue(DamageMaskIntensityName, CurrentMaskIntensity);
@@ -140,6 +138,7 @@ void UDirectionalDamageMask::OnPlayerHealthBroadcasted(float CurrentPlayerHealth
 {
 	if (CurrentPlayerHealth <= PlayerLowHealthThreshold)
 	{
+		// find a variable that makes sense to replace the 2 if we have time for super polish. 
 		MinAlpha = (PlayerLowHealthThreshold - (CurrentPlayerHealth / 2)) / PlayerLowHealthThreshold; // turn it into the min alpha value
 	} else
 	{
