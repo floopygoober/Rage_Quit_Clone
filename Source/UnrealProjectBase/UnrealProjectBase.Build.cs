@@ -20,7 +20,8 @@ public class UnrealProjectBase : ModuleRules
 			"Niagara",
 			"UMG",
 			"AIModule",
-			"SlateCore"
+			"SlateCore",
+			"CommonUI"
 		});
 	}
 }
