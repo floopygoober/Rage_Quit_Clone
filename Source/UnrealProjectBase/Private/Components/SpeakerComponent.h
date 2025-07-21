@@ -17,7 +17,7 @@ class UNREALPROJECTBASE_API USpeakerComponent : public UNiagaraComponent, public
 public:
 	USpeakerComponent();
 
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Speaker")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Default")
 	bool bCanSpeak = true;
 
 	virtual void StartTalking() override;
