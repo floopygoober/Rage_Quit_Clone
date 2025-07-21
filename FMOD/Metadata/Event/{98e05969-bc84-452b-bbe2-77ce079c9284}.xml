@@ -242,6 +242,7 @@
 		<property name="length">
 			<value>1.2061041666666668</value>
 		</property>
+		<property name="name" />
 		<relationship name="sounds">
 			<destination>{ba7040a7-a388-44cc-aa57-44aaa30756dc}</destination>
 			<destination>{908b4752-23d6-4d89-b24d-e9a9740722d5}</destination>
