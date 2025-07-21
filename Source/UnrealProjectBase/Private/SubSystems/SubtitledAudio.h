@@ -93,5 +93,5 @@ private:
 	FTimerHandle SubtitleTimerHandle;
 
 	// FIXME: link to actual settings
-	bool bSubtitlesEnabled = false;
+	bool bSubtitlesEnabled = true;
 };
