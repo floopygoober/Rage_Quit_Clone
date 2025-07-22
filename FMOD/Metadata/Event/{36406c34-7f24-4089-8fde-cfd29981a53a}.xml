@@ -642,6 +642,9 @@
 		<property name="position">
 			<value>208.84793750000003</value>
 		</property>
+		<property name="tempo">
+			<value>155</value>
+		</property>
 		<property name="timeSignatureNumerator">
 			<value>5</value>
 		</property>
