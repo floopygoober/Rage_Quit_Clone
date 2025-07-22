@@ -57,7 +57,11 @@
 			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{aee28eba-7990-4aff-b69c-3f533269eae4}" />
+	<object class="EventAutomatableProperties" id="{aee28eba-7990-4aff-b69c-3f533269eae4}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{0a5dbeea-17c6-4fd8-aba1-8277ddeef5ec}" />
 	<object class="GroupTrack" id="{5a6f2111-7cbb-46fd-881f-e932f03779c2}">
 		<relationship name="modules">
