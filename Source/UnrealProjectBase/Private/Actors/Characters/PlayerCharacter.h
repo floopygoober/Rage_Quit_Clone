@@ -111,9 +111,6 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
 
-	// UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
-	// TSubclassOf<UCameraShakeBase> AttackCameraShake;
-
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UMaterialParameterCollection* MPC_Main;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
