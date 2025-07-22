@@ -503,11 +503,8 @@ void APlayerCharacter::EndRage()
 void APlayerCharacter::KillPlayer()
 {
 	Shover->EndShover();
-	DetachFromControllerPendingDestroy();
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(true);
+	Camera->bUsePawnControlRotation = false;
 	UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 0.0f);
-
-	// GetMesh()->AttachToComponent()
 }
 
 #pragma endregion
