@@ -442,7 +442,7 @@ void APlayerCharacter::TryUseRage()
 		GetCharacterMovement()->MaxWalkSpeed *= PlayerStats->RageMoveSpeedMult;
 		HealthComponent->SetDamageReductionRate(PlayerStats->RageDamageReductionRate);
 		
-		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
+		UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 1.0f);
 		
 		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
 			GetWorld(),
@@ -481,8 +481,8 @@ void APlayerCharacter::EndRage()
 	AttackSpeed = PlayerStats->AttackSpeed;
 	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
 	HealthComponent->SetDamageReductionRate(0.0f);
-	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
 	
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 0.0f);
 
 	RageFlameSFX->Stop();
 	
@@ -503,11 +503,8 @@ void APlayerCharacter::EndRage()
 void APlayerCharacter::KillPlayer()
 {
 	Shover->EndShover();
-	DetachFromControllerPendingDestroy();
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(true);
-	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
-
-	// GetMesh()->AttachToComponent()
+	Camera->bUsePawnControlRotation = false;
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 0.0f);
 }
 
 #pragma endregion
