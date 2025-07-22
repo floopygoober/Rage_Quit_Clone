@@ -48,6 +48,9 @@ public:
 	UFUNCTION(BlueprintNativeEvent)
 	void EnableRageWidgets();
 
+	UFUNCTION(BlueprintNativeEvent)
+	void DisableRageWidgets();
+
 #pragma region OldLayout
 
 
