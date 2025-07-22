@@ -6,6 +6,8 @@
 #include "Blueprint/UserWidget.h"
 #include "PlayerHUD.generated.h"
 
+class URageBanner;
+class UHorizontalBox;
 class UCrosshairWidgetBase;
 class UHealthBar;
 class URageBar;
@@ -35,10 +37,16 @@ public:
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	UDirectionalDamageMask* DamageMask;
+
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UHorizontalBox* RageInfo;
 	
 	// like a transfer for our bus. some fuckass transit system we have here at GMS
 	UFUNCTION(BlueprintCallable)
 	void NotifyBotDied();
+
+	UFUNCTION(BlueprintNativeEvent)
+	void EnableRageWidgets();
 
 #pragma region OldLayout
 
