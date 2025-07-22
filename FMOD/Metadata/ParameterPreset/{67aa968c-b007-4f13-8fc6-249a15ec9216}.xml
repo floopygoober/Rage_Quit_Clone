@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{67aa968c-b007-4f13-8fc6-249a15ec9216}">
+		<property name="name">
+			<value>Combat</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{d08e5ba4-aae4-480f-9891-24a9badcf53e}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{d08e5ba4-aae4-480f-9891-24a9badcf53e}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
