@@ -125,6 +125,7 @@ void APushable::OnTimelineFinished()
 	{
 		TravelTrailComponent->Deactivate();
 	}
+	Swoosh->Stop();
 }
 
 void APushable::OnHit(AActor* HitActor,
@@ -173,14 +174,13 @@ void APushable::Explode()
 	
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
-
 	
-
 	// basically disable printer as much as possible
 	Mesh->SetVisibility(false);
 	Mesh->SetSimulatePhysics(false);
 	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Swoosh->Stop();
 
 	// wait a bit to actually destroy it
 	FTimerHandle DestroyPrinterTimer;

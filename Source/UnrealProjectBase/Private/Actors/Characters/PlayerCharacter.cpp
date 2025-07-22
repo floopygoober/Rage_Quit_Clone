@@ -444,11 +444,11 @@ void APlayerCharacter::TryUseRage()
 		
 		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
 		
-		// FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
-		// 	GetWorld(),
-		// 	PlayerStats->RageStartedFMODEvent,
-		// 	true);
-		// UsedRage.Instance->release();
+		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
+			GetWorld(),
+			PlayerStats->RageStartedFMODEvent,
+			true);
+		UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
 		
