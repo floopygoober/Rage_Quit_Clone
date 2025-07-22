@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{572a7418-a72f-4bbd-9089-f4b314e72f93}">
+		<property name="name">
+			<value>Secratery hit</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{47f03fa8-3557-4440-9b02-9f4b4d66f302}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{47f03fa8-3557-4440-9b02-9f4b4d66f302}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

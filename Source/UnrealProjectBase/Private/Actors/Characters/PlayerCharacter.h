@@ -13,12 +13,14 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+struct FFMODEventInstance;
 class UFMODAudioComponent;
 class UNiagaraComponent;
 class AHammer;
 class UDecalComponent;
 class UCapsuleComponent;
 class USphereComponent;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
