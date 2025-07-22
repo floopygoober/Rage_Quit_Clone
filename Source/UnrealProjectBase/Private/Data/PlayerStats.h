@@ -59,7 +59,7 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Shockwave")
 	UShockwaveAttack* RageShockwaveAttackParams;
-	
+
     // Movement
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float MoveSpeed = 700.0f;
