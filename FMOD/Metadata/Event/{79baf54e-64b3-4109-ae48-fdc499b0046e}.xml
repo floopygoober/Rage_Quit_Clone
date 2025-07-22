@@ -58,7 +58,7 @@
 	</object>
 	<object class="EventAutomatableProperties" id="{2fc02c4f-660d-440f-b346-928f8b306cfe}">
 		<property name="maxVoices">
-			<value>2</value>
+			<value>1</value>
 		</property>
 	</object>
 	<object class="MarkerTrack" id="{15c04054-f180-4352-840a-e7d2f4c9fd83}" />
