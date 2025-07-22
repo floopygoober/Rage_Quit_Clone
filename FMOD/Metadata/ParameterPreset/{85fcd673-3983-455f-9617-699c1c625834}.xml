@@ -23,9 +23,6 @@
 			<value>Metal</value>
 			<value>Wood</value>
 		</property>
-		<property name="isGlobal">
-			<value>true</value>
-		</property>
 		<property name="initialValue">
 			<value>2</value>
 		</property>
