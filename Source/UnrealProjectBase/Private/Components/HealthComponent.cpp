@@ -67,11 +67,13 @@ void UHealthComponent::HandleTakeDamage(AActor *DamagedActor, float Damage, cons
 	
 	CurHealth = FMath::Clamp(CurHealth - Damage * (1.0f - DamageReductionRate), 0.0f, MaxHealth);
 
-	if (Damage >= 999)
+	if (Damage >= 999 && !bInvincible)
 	{
 		Kill();
 		return;
 	}
+
+	if (bInvincible) CurHealth = FMath::Clamp(CurHealth, 1.0f, MaxHealth);
 	
 	if (OneSaveActive && CurHealth <= 1)
 	{

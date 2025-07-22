@@ -25,14 +25,17 @@ protected:
 	// Sets default values for this component's properties
 	UHealthComponent();
 
-	UPROPERTY(BlueprintReadWrite, Category = "Health")
+	UPROPERTY(BlueprintReadOnly, Category = "Health")
 	float CurHealth;
 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Health")
+	bool bInvincible = false;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	float MaxHealth = 100;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	float LowHealthBarrier = 30;
+	float LowHealthBarrier = 30.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta=(ClampMin = "0.0", ClampMax = "1.0"))
 	float DamageReductionRate = 0.0f;

@@ -53,12 +53,12 @@
 			<destination>{d72403c1-0fba-4dbe-9af4-07906ea0eede}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{2fc02c4f-660d-440f-b346-928f8b306cfe}">
 		<property name="maxVoices">
-			<value>3</value>
+			<value>1</value>
 		</property>
 	</object>
 	<object class="MarkerTrack" id="{15c04054-f180-4352-840a-e7d2f4c9fd83}" />

@@ -28,7 +28,7 @@ private:
 	class UImage* RageImage;
 
 	UPROPERTY(Transient, EditAnywhere, Category = "Delegate Responses | Rage Gained", meta = (BindWidgetAnim))
-	class UWidgetAnimation* RageAnimation;
+	UWidgetAnimation* RageAnimation;
 #pragma endregion
 	
 #pragma region FUNCTIONS

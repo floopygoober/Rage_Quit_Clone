@@ -3,10 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/SubtitleRenderComponent.h"
+#include "Components/SpeakerComponent.h"
+#include "Fonts/SlateFontInfo.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
+class UTextBlock;
 class UFMODEvent;
 class UTextRenderComponent;
 
@@ -25,37 +27,40 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<AActor> TargetActor;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TWeakObjectPtr<USceneComponent> SoundAttachmentComponent = nullptr;
+	TWeakObjectPtr<USpeakerComponent> SpeakerComponent;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	FString Speaker;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	FSlateFontInfo SubtitleFont;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	bool bInstantType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	USoundAttenuation* SoundAttenuationSettings = nullptr;
 
-	TWeakObjectPtr<USubtitleRenderComponent> SubtitleRenderComponent = nullptr;
-	
 	FSubtitledAudioQueueObject() = default;
 
 	bool IsValid() const
 	{
 		return SoundWaveAsset
 		&& TargetActor.IsValid()
-		&& SubtitleRenderComponent.IsValid();
+		&& TargetActor->GetComponentByClass(USpeakerComponent::StaticClass());
 	}
 
-	bool operator==(const FSubtitledAudioQueueObject& other) const
+	bool operator==(const FSubtitledAudioQueueObject& Other) const
 	{
-		return SoundWaveAsset == other.SoundWaveAsset
-		&& TargetActor == other.TargetActor
-		&& Priority == other.Priority
-		&& bInstantType == other.bInstantType;
+		return SoundWaveAsset == Other.SoundWaveAsset
+		&& Speaker == Other.Speaker
+		&& TargetActor == Other.TargetActor
+		&& Priority == Other.Priority;
 	}
 };
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSubtitleEvent);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FSubtitlePlayed, FString, SubtitleString, const FSubtitledAudioQueueObject&, SubtitledAudioObject);
 
 UCLASS()
 class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
@@ -70,15 +75,23 @@ public:
 
 	UFUNCTION(BlueprintPure)
 	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
+	
 	void PlaySubtitledAudioFromQueue();
+
+	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")
+	FSubtitlePlayed SubtitlePlayed;
+	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")
+	FSubtitleEvent SubtitleStopped;
 	
 private:
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
-	
-	UAudioComponent* ActiveAudioComponent;
+	TWeakObjectPtr<UAudioComponent> ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
 	FTimerHandle SubtitleTimerHandle;
+
+	// FIXME: link to actual settings
+	bool bSubtitlesEnabled = true;
 };

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="ParameterPreset" id="{3afcf77d-0aaa-4756-970d-ab600815c2ef}">
 		<property name="name">
-			<value>RWasPressed</value>
+			<value>RageTutorial</value>
 		</property>
 		<relationship name="folder">
 			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>

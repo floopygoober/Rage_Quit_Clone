@@ -43,15 +43,25 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement")
 	float MoveSpeed = 650.0f;
 
-	// --- Chaos Explosion ---
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chaos")
+	// --- Hitting things after death ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostDeathHit")
 	UImpactData* OnDeathCollisionImpactData;
-	
-	// --- Sounds ---	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostDeathHit")
+	float StickToWallsChance = 0.8f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostDeathHit")
+	float DecalSize = 100.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostDeathHit")
+	float DecalLifespan = 10.0f;
+
+	// --- Sounds --- 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds")
 	UFMODEvent* DeathSound;
-
+	
 	// --- Voice ---
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sounds")
+	FString RobotName;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	FSlateFontInfo RobotFont;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	float DeathLineAttemptChance = 0.1f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")

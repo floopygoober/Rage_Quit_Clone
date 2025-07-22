@@ -62,7 +62,7 @@ void APushable::SendIt(AActor* Sender,
                        UImpactData* HitImpactData,
                        const bool RageSend = false)
 {
-	if (!Sender || bIsSent) return;
+	if (!Sender | bIsSent) return;
 	
 	bIsSent = true;
 	HitImpactParams = HitImpactData;
@@ -71,16 +71,13 @@ void APushable::SendIt(AActor* Sender,
 	Swoosh->Play();
 
 	// activate the travel trail particle effects
-	if (RageSend)
+	TArray<UNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	
+	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
 	{
-		TArray<UNiagaraComponent*> TravelTrailComponents = {};
-		GetComponents<UNiagaraComponent>(TravelTrailComponents);
-		
-		for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
-		{
-			TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
-			TravelTrailComponent->Activate();
-		}
+		TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
+		TravelTrailComponent->Activate();
 	}
 
 	// calculate the cardinal direction of the launch from the owners ~~position~~ look direction
@@ -128,6 +125,7 @@ void APushable::OnTimelineFinished()
 	{
 		TravelTrailComponent->Deactivate();
 	}
+	Swoosh->Stop();
 }
 
 void APushable::OnHit(AActor* HitActor,
@@ -176,14 +174,13 @@ void APushable::Explode()
 	
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
-
 	
-
 	// basically disable printer as much as possible
 	Mesh->SetVisibility(false);
 	Mesh->SetSimulatePhysics(false);
 	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Swoosh->Stop();
 
 	// wait a bit to actually destroy it
 	FTimerHandle DestroyPrinterTimer;

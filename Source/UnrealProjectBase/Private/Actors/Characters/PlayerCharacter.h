@@ -13,12 +13,14 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
 
+struct FFMODEventInstance;
 class UFMODAudioComponent;
 class UNiagaraComponent;
 class AHammer;
 class UDecalComponent;
 class UCapsuleComponent;
 class USphereComponent;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageUsed);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageFilled);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRageEmptied);
@@ -105,13 +107,15 @@ public:
 	float ForwardFacingImpactThreshold = 0.8f;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category= "Attack", meta=(ClampMin=0f, ClampMax=1.0f))
 	float DownwardImpactThreshold = 0;
-
+	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake;
 
 	// UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Camera Shakes")
 	// TSubclassOf<UCameraShakeBase> AttackCameraShake;
 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UMaterialParameterCollection* MPC_Main;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
 	float CurrentRage = 0;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Rage")
@@ -128,11 +132,14 @@ public:
 	float MaxDashCooldown = 0.0f;
 	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
 	float CurDashCooldown = 0.0f;
+	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
+	float RageSampleTime = 0.0f;
 
 private:
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle HasRageTimerHandle;
 	FTimerHandle JitterTimerHandle;
+	TObjectPtr<UMaterialParameterCollectionInstance> MPC_MainInstance;
 
 #pragma endregion
 

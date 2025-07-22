@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{de7dbbb4-71ef-4ad9-ba11-e3d97028a0fe}">
+		<property name="name">
+			<value>HammerSwingType</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{76f2f02b-774a-4a49-b40e-829bbb6b2329}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{76f2f02b-774a-4a49-b40e-829bbb6b2329}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Light</value>
+			<value>Heavy</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

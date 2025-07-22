@@ -17,7 +17,10 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
 #include "Microsoft/AllowMicrosoftPlatformTypes.h"
+#include "UI/WidgetBlueprints/HudComponents/DirectionalDamageMask.h"
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 #include "UI/WidgetBlueprints/HudComponents/RageBar.h"
 
@@ -94,11 +97,24 @@ void APlayerCharacter::BeginPlay()
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
+
+	AttackSpeed = PlayerStats->AttackSpeed;
+
+	if (MPC_Main) MPC_MainInstance = GetWorld()->GetParameterCollectionInstance(MPC_Main);
+	else UE_LOG(LogTemp, Warning, TEXT("MPC_Main not set in player!"));
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (bIsEnraged)
+	{
+		RageSampleTime = RageSampleTime - DeltaTime / PlayerStats->RageTime;
+		CurrentRage = PlayerStats->MaxRage * RageSampleTime;
+
+		if (CurrentRage <= 0.0f) EndRage();
+	}
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -347,6 +363,11 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 			{
 				PlayerHUD->RageProgressBar->InitWithPlayerCharacter(this);
 			}
+
+			if (PlayerHUD->DamageMask)
+			{
+				PlayerHUD->DamageMask->PlayerCharacter = this;
+			}
 		}
 	}
 }
@@ -361,6 +382,7 @@ void APlayerCharacter::AddRage(float AddedRage)
 	CurrentRage += AddedRage;
 	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
 
+	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", CurrentRage / PlayerStats->MaxRage);
 	RageAdded.Broadcast();
 	CheckRageFull();
 }
@@ -422,13 +444,14 @@ void APlayerCharacter::TryUseRage()
 		
 		UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 1.0f);
 		
-		// FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
-		// 	GetWorld(),
-		// 	PlayerStats->RageStartedFMODEvent,
-		// 	true);
-		// UsedRage.Instance->release();
+		FFMODEventInstance UsedRage = UFMODBlueprintStatics::PlayEvent2D(
+			GetWorld(),
+			PlayerStats->RageStartedFMODEvent,
+			true);
+		UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
+		
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), PlayerStats->OnUseRageTimeSlowFactor);
 		FTimerHandle OnUseRageTimeSlowHandle;
 		GetWorldTimerManager().SetTimer(
@@ -459,6 +482,7 @@ void APlayerCharacter::EndRage()
 	GetCharacterMovement()->MaxWalkSpeed /= PlayerStats->RageMoveSpeedMult;
 	HealthComponent->SetDamageReductionRate(0.0f);
 	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
+	
 
 	RageFlameSFX->Stop();
 	
@@ -469,6 +493,8 @@ void APlayerCharacter::EndRage()
 	
 	RageEmptied.Instance->release();
 
+	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", 0.0f);
+	
 	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
@@ -478,7 +504,10 @@ void APlayerCharacter::KillPlayer()
 {
 	Shover->EndShover();
 	DetachFromControllerPendingDestroy();
-	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(false);
+	UGameplayStatics::GetPlayerController(GetWorld(), 0)->SetShowMouseCursor(true);
+	UFMODBlueprintStatics::SetGlobalParameterByName(FName("Rage"), 0.0f);
+
+	// GetMesh()->AttachToComponent()
 }
 
 #pragma endregion

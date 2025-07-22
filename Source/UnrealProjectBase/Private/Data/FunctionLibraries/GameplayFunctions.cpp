@@ -21,3 +21,8 @@ TArray<FVector> UGameplayFunctions::GetPointsOnCircle(const FVector& Center, flo
 
 	return Points;
 }
+
+int32 UGameplayFunctions::HashStringToInt(const FString& Input)
+{
+	return static_cast<int32>(GetTypeHash(Input));
+}

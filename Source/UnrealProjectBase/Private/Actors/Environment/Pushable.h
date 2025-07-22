@@ -8,13 +8,12 @@
 #include "NiagaraComponent.h"
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
-#include "Interfaces/TargettableForDashSmash.h"
 #include "Pushable.generated.h"
 
 class UHealthComponent;
 
 UCLASS()
-class APushable : public AActor, public ITargettableForDashSmash
+class APushable : public AActor
 {
 	GENERATED_BODY()
 	
