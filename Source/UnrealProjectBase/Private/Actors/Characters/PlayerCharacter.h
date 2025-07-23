@@ -131,6 +131,8 @@ public:
 	float CurDashCooldown = 0.0f;
 	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
 	float RageSampleTime = 0.0f;
+	UPROPERTY(BlueprintReadWrite, VisibleAnywhere, Category = "Rage")
+	bool bHasRageBar = true;
 
 private:
 	bool bDoShockwaveOnLand = false;
