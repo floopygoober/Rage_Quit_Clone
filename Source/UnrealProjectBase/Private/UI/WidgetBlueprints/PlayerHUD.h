@@ -45,10 +45,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void NotifyBotDied();
 
-	UFUNCTION(BlueprintNativeEvent)
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void EnableRageWidgets();
 
-	UFUNCTION(BlueprintNativeEvent)
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void DisableRageWidgets();
 
 #pragma region OldLayout
