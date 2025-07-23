@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{2e6ec325-8405-487b-a217-b3f72b0ddd30}">
+		<property name="name">
+			<value>RageTutorial1</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{fdc46025-f6a0-40ad-becd-f298e556eba9}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{fdc46025-f6a0-40ad-becd-f298e556eba9}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>
