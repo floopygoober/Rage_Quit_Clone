@@ -34,7 +34,7 @@ private:
 #pragma region FUNCTIONS
 	UFUNCTION()
 	void RageAdded();
-
+	
 public:
 	void InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter);
 

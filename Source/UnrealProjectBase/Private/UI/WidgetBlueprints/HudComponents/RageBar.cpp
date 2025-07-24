@@ -11,6 +11,7 @@ void URageBar::RageAdded()
 	{
 		PlayAnimation(RageAnimation);
 	}
+	RageBar->SetPercent(GetRageBarPercent());
 }
 
 
