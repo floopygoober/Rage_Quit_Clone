@@ -36,10 +36,10 @@ private:
 	void RageAdded();
 
 public:
-	void InitWithPlayerCharacter(APlayerCharacter* inPlayerCharacter);
+	void InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter);
 
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Getters")
-	const float GetRageBarPercent();
+	float GetRageBarPercent();
 
 #pragma endregion
 };

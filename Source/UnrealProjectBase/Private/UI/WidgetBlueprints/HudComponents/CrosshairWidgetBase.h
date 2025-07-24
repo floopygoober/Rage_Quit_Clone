@@ -18,11 +18,11 @@ public:
 	// called in bp at the moment to "charge up" the crosshair. used for a lerp or smth, calls tied to players on death.
 	// default value of 15% 
 	UFUNCTION(BlueprintCallable)
-	void AddCrosshairProgression(float Amount = -1.0f); // use the default value. 
+	void AddCrosshairProgression(float Amount = -1.0); // use the default value. 
 
 protected:
 	// need to use native tick to handle the lerping of scale and color with each frame
-	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+	//virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 	//the crosshiar img
 	UPROPERTY(meta = (BindWidget))
@@ -43,4 +43,11 @@ protected:
 	// internal tracking values 
 	float CrosshairCharge = 0.0f;
 	float TimeSinceLastCharge = 0.0f;
+
+	virtual void BeginDestroy() override;
+
+private:
+	FTimerHandle DecayTimerHandle;
+	void UpdateCrosshairDecay();
+	void UpdateCrosshairVisuals() const;
 };

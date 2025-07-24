@@ -14,27 +14,22 @@ void URageBar::RageAdded()
 }
 
 
-void URageBar::InitWithPlayerCharacter(APlayerCharacter* inPlayerCharacter)
+void URageBar::InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter)
 {
-	if (!inPlayerCharacter)
+	if (!InPlayerCharacter)
 	{
 		return; // just leave. get out. 
 	}
 	
-	PlayerCharacter = inPlayerCharacter;
+	PlayerCharacter = InPlayerCharacter;
 
 	if (PlayerCharacter)
 	{
 		PlayerCharacter->RageAdded.AddDynamic(this, &URageBar::RageAdded);
 	}
-	// set value once initialized
-	// if (PlayerCharacter->PlayerStats->MaxRage != 0 && RageBar)
-	// {
-	// 	RageBar->SetPercent(PlayerCharacter->CurrentRage / PlayerCharacter->PlayerStats->MaxRage);
-	// }
 }
 
-const float URageBar::GetRageBarPercent()
+float URageBar::GetRageBarPercent()
 {
 	if (PlayerCharacter)
 	{
@@ -43,6 +38,3 @@ const float URageBar::GetRageBarPercent()
 	
 	return 0.0f;
 }
-
-// TODO: add any special fx to this so that the ui is smexi :)
-// on rage used / on rage emptied and ready etc
