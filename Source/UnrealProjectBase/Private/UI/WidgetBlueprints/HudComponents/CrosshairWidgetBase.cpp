@@ -65,7 +65,7 @@ void UCrosshairWidgetBase::UpdateCrosshairVisuals() const
 void UCrosshairWidgetBase::BeginDestroy()
 {
 	// clean up your mess you filthy animal
-	if (DecayTimerHandle.IsValid())
+	if (DecayTimerHandle.IsValid() && GetWorld())
 	{
 		GetWorld()->GetTimerManager().ClearTimer(DecayTimerHandle);
 	}
