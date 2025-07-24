@@ -81,7 +81,7 @@ public:
     float MaxRage = 100.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
-	float RageTime = 20.0f;
+	float RageReductionRate = 5.0f;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
     float RageDamageReductionRate = 0.8f;
