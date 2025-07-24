@@ -7,6 +7,11 @@
 #include "Blueprint/UserWidget.h"
 #include "RageBar.generated.h"
 
+#pragma region FORWARD_DECLARATIONS
+class APlayerCharacter;
+class UImage;
+class UWidgetAnimation;
+#pragma endregion
 /**
  * basically a health bar that uses the player character instead of its health component
  */
@@ -19,13 +24,13 @@ private:
 #pragma region PROPERTIES
 	// set the value of the rage bar using the rage stats of the player from a pointer to our first person character. 
 	UPROPERTY()
-	class APlayerCharacter* PlayerCharacter;
+	APlayerCharacter* PlayerCharacter;
 
 	UPROPERTY(meta = (BindWidget))
 	UProgressBar* RageBar;
 
 	UPROPERTY(EditInstanceOnly, Category = "Supporting Image")
-	class UImage* RageImage;
+	UImage* RageImage;
 
 	UPROPERTY(Transient, EditAnywhere, Category = "Delegate Responses | Rage Gained", meta = (BindWidgetAnim))
 	UWidgetAnimation* RageAnimation;

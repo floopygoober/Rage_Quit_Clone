@@ -3,11 +3,12 @@
 
 #include "UI/WidgetBlueprints/HudComponents/RageBar.h"
 #include "Actors/Characters/PlayerCharacter.h"
+#include "Animation/WidgetAnimation.h"
 #include "Components/ProgressBar.h"
 
 void URageBar::RageAdded()
 {
-	if (RageAnimation)
+	if (RageAnimation && !this->IsAnimationPlaying(RageAnimation))
 	{
 		PlayAnimation(RageAnimation);
 	}
