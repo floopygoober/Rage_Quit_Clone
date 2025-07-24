@@ -110,9 +110,8 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	if (bIsEnraged)
 	{
-		RageSampleTime = RageSampleTime - DeltaTime / PlayerStats->RageTime;
-		CurrentRage = PlayerStats->MaxRage * RageSampleTime;
-
+		AddRage(-PlayerStats->RageReductionRate * DeltaTime);
+		
 		if (CurrentRage <= 0.0f) EndRage();
 	}
 }
@@ -377,7 +376,8 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 void APlayerCharacter::AddRage(float AddedRage)
 {
 	// if (bIsEnraged) return;
-	if (FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+	if (AddedRage > 0 && FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+	if (AddedRage < 0 && FMath::IsNearlyEqual(0.0f, CurrentRage)) return;
 
 	CurrentRage += AddedRage;
 	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
