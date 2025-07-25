@@ -10,5 +10,13 @@
 		<relationship name="folder">
 			<destination>{818463da-8403-4cf4-b124-5ed2aa653b05}</destination>
 		</relationship>
+		<relationship name="audioTable">
+			<destination>{65bced9f-7a38-4c06-bd91-5d6692a340dd}</destination>
+		</relationship>
+	</object>
+	<object class="AudioTable" id="{65bced9f-7a38-4c06-bd91-5d6692a340dd}">
+		<property name="name">
+			<value>VoiceLines</value>
+		</property>
 	</object>
 </objects>

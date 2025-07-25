@@ -1,0 +1,15 @@
+james_01,james_01_raw.wav
+james_02,james_02_raw.wav
+james_03,james_03_raw.wav
+james_04,james_04_raw.wav
+james_05,james_05_raw.wav
+james_06,james_06_raw.wav
+james_07,james_07_raw.wav
+james_08,james_08_raw.wav
+james_09,james_09_raw.wav
+james_10,james_10_raw.wav
+james_11,james_11_raw.wav
+james_12,james_12_raw.wav
+james_13,james_13_raw.wav
+james_14,james_14_raw.wav
+james_15,james_15_raw.wav
