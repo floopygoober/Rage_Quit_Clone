@@ -40,7 +40,6 @@ public:
 	UWidgetAnimation* DamageAnimation;
 	UPROPERTY(Transient, BlueprintReadWrite, Category = "Delegate Responses | Heal", meta = (BindWidgetAnim))
 	UWidgetAnimation* HealAnimation;
-
 #pragma endregion
 	
 #pragma region FUNCTIONS 
