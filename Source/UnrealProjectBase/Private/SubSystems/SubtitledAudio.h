@@ -22,7 +22,10 @@ struct FSubtitledAudioQueueObject
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TObjectPtr<USoundWave> SoundWaveAsset;
+	TObjectPtr<UDataTable> SoundDataTable;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	FName LineName;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<AActor> TargetActor;
@@ -45,14 +48,16 @@ struct FSubtitledAudioQueueObject
 
 	bool IsValid() const
 	{
-		return SoundWaveAsset
+		return SoundDataTable
+		&& LineName.IsNone()
 		&& TargetActor.IsValid()
 		&& TargetActor->GetComponentByClass(USpeakerComponent::StaticClass());
 	}
 
 	bool operator==(const FSubtitledAudioQueueObject& Other) const
 	{
-		return SoundWaveAsset == Other.SoundWaveAsset
+		return SoundDataTable == Other.SoundDataTable
+		&& LineName == Other.LineName
 		&& Speaker == Other.Speaker
 		&& TargetActor == Other.TargetActor
 		&& Priority == Other.Priority;

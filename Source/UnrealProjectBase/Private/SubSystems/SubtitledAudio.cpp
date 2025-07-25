@@ -3,6 +3,7 @@
 
 #include "SubtitledAudio.h"
 #include "Components/AudioComponent.h"
+#include "Data/SubtitleTableRow.h"
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -10,9 +11,14 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 {
 	if (!bSubtitlesEnabled) return;
 	
-	if (!SubtitledAudioQueueObject.SoundWaveAsset)
+	if (!SubtitledAudioQueueObject.SoundDataTable)
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundWaveAsset invalid in SubtitledAudioQueueObject");
+		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundDataTable invalid in SubtitledAudioQueueObject");
+		return;
+	}
+	if (!SubtitledAudioQueueObject.LineName.IsNone())
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "LineName empty in SubtitledAudioQueueObject");
 		return;
 	}
 	if (!SubtitledAudioQueueObject.TargetActor.IsValid())
@@ -38,85 +44,98 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 
 void USubtitledAudio::PlaySubtitledAudioFromQueue()
 {
-	if (ActiveSubtitledAudioQueueObject.IsValid()) return;
-	
-	FSubtitledAudioQueueObject SubtitledAudioQueueObject;
-	if (!SubtitledAudioQueue.Dequeue(SubtitledAudioQueueObject)) return;
-	
-	// perform cursory validation
-	if (SubtitledAudioQueueObject.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
-	{
-		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
-		
-		// play audio attached to actor
-		ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
-			ActiveSubtitledAudioQueueObject.SoundWaveAsset.Get(),
-			ActiveSubtitledAudioQueueObject.SpeakerComponent.Get(),
-			NAME_None,
-			FVector::ZeroVector,
-			EAttachLocation::Type::SnapToTarget,
-			true,
-			1,
-			1,
-			0,
-			ActiveSubtitledAudioQueueObject.SoundAttenuationSettings,
-			nullptr,
-			false);
-
-		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
-			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
-		{
-			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
-		}
-		SetSubtitleSection(SubtitledAudioQueueObject, 0);
-	}
+	// if (ActiveSubtitledAudioQueueObject.IsValid()) return;
+	//
+	// FSubtitledAudioQueueObject SubtitledAudioQueueObject;
+	// if (!SubtitledAudioQueue.Dequeue(SubtitledAudioQueueObject)) return;
+	//
+	// // perform cursory validation
+	// if (SubtitledAudioQueueObject.IsValid()
+	// 	&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
+	// 	&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+	// {
+	// 	ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
+	// 	
+	// 	// play audio attached to actor
+	// 	ActiveAudioComponent = UGameplayStatics::SpawnSoundAttached(
+	// 		ActiveSubtitledAudioQueueObject.SoundWaveAsset.Get(),
+	// 		ActiveSubtitledAudioQueueObject.SpeakerComponent.Get(),
+	// 		NAME_None,
+	// 		FVector::ZeroVector,
+	// 		EAttachLocation::Type::SnapToTarget,
+	// 		true,
+	// 		1,
+	// 		1,
+	// 		0,
+	// 		ActiveSubtitledAudioQueueObject.SoundAttenuationSettings,
+	// 		nullptr,
+	// 		false);
+	//
+	// 	if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
+	// 		&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+	// 	{
+	// 		if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
+	// 	}
+	// 	
+	// 	SetSubtitleSection(SubtitledAudioQueueObject, 0);
+	// }
 }
 
 void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const int SubtitleIndex)
 {
-	if (!SubtitledAudioQueueObject.IsValid())
-	{
-		return;
-	}
-
-	const TArray<FSubtitleCue>& Subtitles = SubtitledAudioQueueObject.SoundWaveAsset->Subtitles;
-	const int32 NumSubtitles = Subtitles.Num();
-
-	if (SubtitleIndex >= NumSubtitles)
-	{
-		CancelActiveAudioAndSubtitles();
-		PlaySubtitledAudioFromQueue();
-		return;
-	}
-
-	// get current and next cue times
-	const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
-		? Subtitles[SubtitleIndex + 1].Time - Subtitles[SubtitleIndex].Time
-		: SubtitledAudioQueueObject.SoundWaveAsset->GetDuration() - Subtitles[SubtitleIndex].Time;
-
-	// get subtitle text
-	const FText& SubtitleText = Subtitles[SubtitleIndex].Text;
-
-	// display the subtitle
-	FString SubtitleString = SubtitleText.ToString();
-	
-	SubtitlePlayed.Broadcast(SubtitleString, SubtitledAudioQueueObject);
-
-	// schedule next subtitle
-	GetWorld()->GetTimerManager().SetTimer(
-		SubtitleTimerHandle,
-		FTimerDelegate::CreateLambda([=, this]()
-		{
-			if (IsValid(this))
-			{
-				SetSubtitleSection(SubtitledAudioQueueObject, SubtitleIndex + 1);
-			}
-		}),
-		TimeForSubtitle,
-		false
-	);
+	// if (!SubtitledAudioQueueObject.IsValid())
+	// {
+	// 	return;
+	// }
+	//
+	// const FSubtitleTableRow* SubtitleRow = SubtitledAudioQueueObject.SoundDataTable->FindRow<FSubtitleTableRow>(SubtitledAudioQueueObject.LineName, "");
+	//
+	// const int32 NumSubtitles = SubtitleRow->Subtitle.Num();
+	// const int32 NumTimings = SubtitleRow->SubtitleTiming.Num();
+	//
+	// if (NumSubtitles != NumTimings)
+	// {
+	// 	GEngine->AddOnScreenDebugMessage(-1,
+	// 		999.9f,
+	// 		FColor::Red,
+	// 		FString::Printf(TEXT("Number of subtitles and number of subtitle timings don't match in %s"), *SubtitleRow->FMODKey));
+	//
+	// 	return;
+	// }
+	//
+	// if (SubtitleIndex >= NumSubtitles)
+	// {
+	// 	CancelActiveAudioAndSubtitles();
+	// 	PlaySubtitledAudioFromQueue();
+	// 	return;
+	// }
+	//
+	// // get current and next cue times
+	// const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
+	// 	? SubtitleRow->SubtitleTiming[SubtitleIndex + 1] - SubtitleRow->SubtitleTiming[SubtitleIndex]
+	// 	: SubtitledAudioQueueObject.SoundWaveAsset->GetDuration() - Subtitles[SubtitleIndex].Time;
+	//
+	// // get subtitle text
+	// const FText& SubtitleText = Subtitles[SubtitleIndex].Text;
+	//
+	// // display the subtitle
+	// FString SubtitleString = SubtitleText.ToString();
+	//
+	// SubtitlePlayed.Broadcast(SubtitleString, SubtitledAudioQueueObject);
+	//
+	// // schedule next subtitle
+	// GetWorld()->GetTimerManager().SetTimer(
+	// 	SubtitleTimerHandle,
+	// 	FTimerDelegate::CreateLambda([=, this]()
+	// 	{
+	// 		if (IsValid(this))
+	// 		{
+	// 			SetSubtitleSection(SubtitledAudioQueueObject, SubtitleIndex + 1);
+	// 		}
+	// 	}),
+	// 	TimeForSubtitle,
+	// 	false
+	// );
 }
 
 void USubtitledAudio::CancelActiveAudioAndSubtitles()
