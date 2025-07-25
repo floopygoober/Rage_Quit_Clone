@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODAudioComponent.h"
 #include "NiagaraComponent.h"
 #include "Components/SceneComponent.h"
 #include "Interfaces/Talkable.h"
