@@ -11,6 +11,7 @@
 class UTextBlock;
 class UFMODEvent;
 class UTextRenderComponent;
+class UFMODAudioComponent;
 
 /**
  * 
@@ -23,6 +24,9 @@ struct FSubtitledAudioQueueObject
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TObjectPtr<UDataTable> SoundDataTable;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
+	TObjectPtr<UFMODEvent> Event;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FName LineName;
@@ -33,7 +37,7 @@ struct FSubtitledAudioQueueObject
 	TWeakObjectPtr<USpeakerComponent> SpeakerComponent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	FString Speaker;
+	FString NameOfSpeaker;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FSlateFontInfo SubtitleFont;
@@ -58,7 +62,7 @@ struct FSubtitledAudioQueueObject
 	{
 		return SoundDataTable == Other.SoundDataTable
 		&& LineName == Other.LineName
-		&& Speaker == Other.Speaker
+		&& NameOfSpeaker == Other.NameOfSpeaker
 		&& TargetActor == Other.TargetActor
 		&& Priority == Other.Priority;
 	}
@@ -91,7 +95,7 @@ public:
 private:
 	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
-	TWeakObjectPtr<UAudioComponent> ActiveAudioComponent;
+	TWeakObjectPtr<UFMODAudioComponent> ActiveAudioComponent;
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
