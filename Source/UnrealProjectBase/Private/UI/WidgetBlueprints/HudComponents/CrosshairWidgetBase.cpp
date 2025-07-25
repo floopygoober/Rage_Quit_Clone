@@ -17,14 +17,10 @@ void UCrosshairWidgetBase::AddCrosshairProgression(float Amount)
 	// double check we have any actual charge to decay before starting the timer, otherwise dont run the timer
 	if (CrosshairCharge > 0.0f)
 	{
-		// set a single use timer for the delay so its more consistent.
-		GetWorld()->GetTimerManager().SetTimer(DecayTimerHandle, [this]()
-		{
-			//set the decay timer after delay
-			GetWorld()->GetTimerManager().SetTimer(DecayTimerHandle,
-				this, &UCrosshairWidgetBase::UpdateCrosshairDecay,
-				0.016f, true); // -> end of looping timer
-		}, ChargeDecayDelay, false); // dont loop this one -> closing the initial one shot timer.
+		//set the decay timer after delay - if this gives errors remember you had it nested before and that was stable but stupid
+		GetWorld()->GetTimerManager().SetTimer(DecayTimerHandle,
+			this, &UCrosshairWidgetBase::UpdateCrosshairDecay,
+			0.016f, true, ChargeDecayDelay); // -> end of looping timer
 	}
 }
 
