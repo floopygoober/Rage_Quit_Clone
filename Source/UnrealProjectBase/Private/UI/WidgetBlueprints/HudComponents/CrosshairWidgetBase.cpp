@@ -7,25 +7,48 @@ void UCrosshairWidgetBase::AddCrosshairProgression(float Amount)
 	
 	CrosshairCharge = FMath::Clamp(CrosshairCharge + Amount, 0.0f, 1.0f);
 	TimeSinceLastCharge = 0.0f;
+
+	// set the visuals first
+	UpdateCrosshairVisuals();
+
+	// clear the timer so it resets based on most recent damage.
+	GetWorld()->GetTimerManager().ClearTimer(DecayTimerHandle);
+
+	// double check we have any actual charge to decay before starting the timer, otherwise dont run the timer
+	if (CrosshairCharge > 0.0f)
+	{
+		//set the decay timer after delay - if this gives errors remember you had it nested before and that was stable but stupid
+		GetWorld()->GetTimerManager().SetTimer(DecayTimerHandle,
+			this, &UCrosshairWidgetBase::UpdateCrosshairDecay,
+			0.016f, true, ChargeDecayDelay); // -> end of looping timer
+	}
 }
 
-void UCrosshairWidgetBase::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
+void UCrosshairWidgetBase::UpdateCrosshairDecay()
 {
-	Super::NativeTick(MyGeometry, InDeltaTime);
-
-	TimeSinceLastCharge += InDeltaTime;
-
-	// After the delay, decay the charge
-	if (TimeSinceLastCharge > ChargeDecayDelay && CrosshairCharge > 0.0f)
+	if (CrosshairCharge > 0.0f)
 	{
-		CrosshairCharge = FMath::FInterpTo(CrosshairCharge, 0.0f, InDeltaTime, DecaySpeed);
-		if (CrosshairCharge < 0.001f)
+		// grab the last charge so it doesnt wipe immediately
+		float LastCharge = CrosshairCharge;
+		// set the interp (lerp) to go from current charge to 0.0, using decay speed to set the lerp speed. 
+		CrosshairCharge = FMath::FInterpTo(CrosshairCharge, 0.0f, 0.016f, DecaySpeed); 
+		if (CrosshairCharge < 0.001f || FMath::IsNearlyEqual(LastCharge, CrosshairCharge, 0.0001f))
 		{
 			CrosshairCharge = 0.0f;
+			// Clear the timer now that we are done
+			GetWorld()->GetTimerManager().ClearTimer(DecayTimerHandle);
 		}
+		UpdateCrosshairVisuals();
 	}
+	else
+	{
+		// Sanity check safety cleanup
+		GetWorld()->GetTimerManager().ClearTimer(DecayTimerHandle);
+	}
+}
 
-	// Visuals - i just wanna say i love that i can just use the linear color name instead of building structs each time. big fan.
+void UCrosshairWidgetBase::UpdateCrosshairVisuals() const
+{
 	if (CrosshairImage)
 	{
 		float Scale = FMath::Lerp(1.0f, MaxScale, CrosshairCharge);
@@ -35,4 +58,13 @@ void UCrosshairWidgetBase::NativeTick(const FGeometry& MyGeometry, float InDelta
 	}
 }
 
+void UCrosshairWidgetBase::BeginDestroy()
+{
+	// clean up your mess you filthy animal
+	if (DecayTimerHandle.IsValid() && GetWorld())
+	{
+		GetWorld()->GetTimerManager().ClearTimer(DecayTimerHandle);
+	}
+	Super::BeginDestroy();
+}
 

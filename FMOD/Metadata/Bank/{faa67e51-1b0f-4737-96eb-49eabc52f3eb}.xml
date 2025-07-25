@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Bank" id="{faa67e51-1b0f-4737-96eb-49eabc52f3eb}">
+		<property name="name">
+			<value>Synthia</value>
+		</property>
+		<relationship name="folder">
+			<destination>{818463da-8403-4cf4-b124-5ed2aa653b05}</destination>
+		</relationship>
+		<relationship name="audioTable">
+			<destination>{d5198f4b-9b32-4df2-b3cc-79022e2c9b91}</destination>
+		</relationship>
+	</object>
+	<object class="AudioTable" id="{d5198f4b-9b32-4df2-b3cc-79022e2c9b91}">
+		<property name="name">
+			<value>Synthia</value>
+		</property>
+		<property name="sourceDirectory">
+			<value>Assets/VoiceLines/Synthia</value>
+		</property>
+	</object>
+</objects>

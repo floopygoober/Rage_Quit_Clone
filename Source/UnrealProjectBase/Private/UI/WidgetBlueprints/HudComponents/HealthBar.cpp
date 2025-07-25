@@ -20,7 +20,8 @@
  		HealthComp->OnDamage.AddDynamic(this, &UHealthBar::OnDamageTaken);
  		HealthComp->OnHeal.AddDynamic(this, &UHealthBar::OnHealthGain);
  		
- 		MaxPlayerHealth = HealthComp->GetMaxHealth(); 		
+ 		MaxPlayerHealth = HealthComp->GetMaxHealth();
+ 		HealthProgressBar->SetPercent(HealthComp->GetHealth() / MaxPlayerHealth);
  	}
  }
 
