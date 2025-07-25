@@ -8,13 +8,29 @@
 
 void URageBar::RageAdded()
 {
-	if (RageAnimation && !this->IsAnimationPlaying(RageAnimation))
+	if (RageAnimation && !this->IsAnimationPlaying(RageActivated))
 	{
 		PlayAnimation(RageAnimation);
 	}
 	RageBar->SetPercent(GetRageBarPercent());
 }
 
+void URageBar::RageActive()
+{
+	if (RageAnimation && !this->IsAnimationPlaying(RageActivated))
+	{
+		PlayAnimation(RageActivated, 0.0f, 0);
+	}
+}
+
+
+void URageBar::RageFinished()
+{
+	if (RageAnimation && this->IsAnimationPlaying(RageActivated))
+	{
+		StopAnimation(RageActivated);
+	}
+}
 
 void URageBar::InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter)
 {
@@ -28,6 +44,8 @@ void URageBar::InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter)
 	if (PlayerCharacter)
 	{
 		PlayerCharacter->RageAdded.AddDynamic(this, &URageBar::RageAdded);
+		PlayerCharacter->OnRageUsed.AddDynamic(this, &URageBar::RageActive);
+		PlayerCharacter->OnRageEmptied.AddDynamic(this, &URageBar::RageFinished);
 	}
 }
 
