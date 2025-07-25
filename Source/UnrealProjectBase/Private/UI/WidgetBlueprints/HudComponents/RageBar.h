@@ -34,11 +34,20 @@ private:
 
 	UPROPERTY(Transient, EditAnywhere, Category = "Delegate Responses | Rage Gained", meta = (BindWidgetAnim))
 	UWidgetAnimation* RageAnimation;
+
+	UPROPERTY(Transient, EditAnywhere, Category = "Delegate Responses | Rage Activated", meta = (BindWidgetAnim))
+	UWidgetAnimation* RageActivated;
 #pragma endregion
 	
 #pragma region FUNCTIONS
 	UFUNCTION()
 	void RageAdded();
+
+	UFUNCTION()
+	void RageActive();
+
+	UFUNCTION()
+	void RageFinished();
 	
 public:
 	void InitWithPlayerCharacter(APlayerCharacter* InPlayerCharacter);
