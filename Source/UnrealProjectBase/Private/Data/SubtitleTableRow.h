@@ -11,7 +11,7 @@ struct UNREALPROJECTBASE_API FSubtitleTableRow : public FTableRowBase
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
-	FString FMODTableEntryName;
+	FString FMODKey;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
 	TArray<FString> Subtitle;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
