@@ -13,7 +13,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
 	FString FMODKey;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
-	UFMODEvent* FMODEvent;
+	UFMODEvent* FMODEvent = nullptr;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
 	TArray<FString> Subtitle;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
