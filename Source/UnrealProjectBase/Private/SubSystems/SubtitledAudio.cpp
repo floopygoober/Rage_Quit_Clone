@@ -5,6 +5,7 @@
 #include "FMODAudioComponent.h"
 #include "FMODBlueprintStatics.h"
 #include "fmod_errors.h"
+#include "NiagaraScript.h"
 #include "Data/SubtitleTableRow.h"
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
@@ -130,13 +131,14 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 	{
 	case FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND:
 		{
-			const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL | FMOD_CREATECOMPRESSEDSAMPLE | FMOD_NONBLOCKING;
+			// const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL | FMOD_CREATECOMPRESSEDSAMPLE | FMOD_NONBLOCKING;
+			const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL;
 			FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES* Props = static_cast<FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES*>(Parameters);
 
 			// Changing key from FString to const char*
 			if (Context->SubtitledAudioSystem.IsValid())
 			{
-				const char* CharKey = TCHAR_TO_ANSI(*Context->SubtitledAudioSystem->GetActiveSubtitledAudioQueueObject().SubtitleTableRow->FMODKey);
+				const char* CharKey = StringCast<ANSICHAR>(*Context->SubtitledAudioSystem->GetActiveSubtitledAudioQueueObject().SubtitleTableRow->FMODKey).Get();
 				
 				FMOD_STUDIO_SOUND_INFO Info;
 				FMOD_RESULT Result = Context->StudioSystem->getSoundInfo(CharKey, &Info);
@@ -154,7 +156,12 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Sound->getLength(&Context->DurationMS, FMOD_TIMEUNIT_MS);
 					
 					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
-					Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+
+					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
+					AsyncTask(ENamedThreads::Type::GameThread, [=]()
+						{
+							Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+						});
 				}
 			}
 			else
@@ -169,7 +176,11 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 			FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES* Props = static_cast<FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES*>(Parameters);
 			FMOD::Sound* Sound = reinterpret_cast<FMOD::Sound*>(Props->sound);
 			Sound->release();
-			Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+			// send this task to the game thread to cancel the active audio
+			AsyncTask(ENamedThreads::Type::GameThread, [=]()
+				{
+					Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+				});
 
 			break;
 		}
