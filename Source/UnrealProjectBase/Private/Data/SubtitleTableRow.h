@@ -18,4 +18,12 @@ public:
 	TArray<FString> Subtitle;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SubtitleTableRow")
 	TArray<float> SubtitleTiming = {0.0f};
+
+	bool IsValid() const
+	{
+		return !FMODKey.IsEmpty()
+		&& FMODEvent
+		&& !Subtitle.IsEmpty()
+		&& Subtitle.Num() == SubtitleTiming.Num();
+	}
 };

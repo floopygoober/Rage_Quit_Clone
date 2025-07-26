@@ -58,8 +58,10 @@ public:
 	UFMODEvent* DeathSound;
 	
 	// --- Voice ---
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sounds")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	FString RobotName;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
+	TObjectPtr<UDataTable> DataTable;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	FSlateFontInfo RobotFont;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
@@ -69,13 +71,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	float AggroLineAttemptChance = 0.1f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
-	TArray<USoundWave*> DeathLines;
+	TArray<FName> DeathLines;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
-	TArray<USoundWave*> AttackLines;
+	TArray<FName> AttackLines;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
-	TArray<USoundWave*> AggroLines;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
-	USoundAttenuation* SoundAttenuation;
+	TArray<FName> AggroLines;
 	
 	// --- Animations ---
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animations")

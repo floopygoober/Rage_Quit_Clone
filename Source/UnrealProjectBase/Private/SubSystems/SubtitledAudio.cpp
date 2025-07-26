@@ -9,6 +9,17 @@
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
 
+struct FFMODUserData
+{
+	FMOD::System* CoreSystem = nullptr;
+	FMOD::Studio::System* StudioSystem = nullptr;
+	TWeakObjectPtr<USubtitledAudio> SubtitledAudioSystem = nullptr;
+	FMOD::Sound* Sound = nullptr;
+	unsigned DurationMS = 0;
+};
+
+FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
+
 void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
 {
 	if (!bSubtitlesEnabled) return;
@@ -18,7 +29,7 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundDataTable invalid in SubtitledAudioQueueObject");
 		return;
 	}
-	if (!SubtitledAudioQueueObject.LineName.IsNone())
+	if (SubtitledAudioQueueObject.LineName.IsNone())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "LineName empty in SubtitledAudioQueueObject");
 		return;
@@ -58,9 +69,36 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 
+		// try get subtitle table row
+		ActiveSubtitledAudioQueueObject.SubtitleTableRow = ActiveSubtitledAudioQueueObject.SoundDataTable->FindRow<FSubtitleTableRow>(ActiveSubtitledAudioQueueObject.LineName, "");
+		if (!ActiveSubtitledAudioQueueObject.SubtitleTableRow || !ActiveSubtitledAudioQueueObject.SubtitleTableRow->IsValid())
+		{
+			UE_LOG(LogTemp, Error, TEXT("SubtitleTableRow is invalid"));
+			return;
+		}
+
+		// construct the instance
+		FMOD::Studio::EventDescription* DialogueDescription =  IFMODStudioModule::Get().GetEventDescription(ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODEvent, EFMODSystemContext::Runtime);
+		FMOD::Studio::EventInstance* DialogueInstance = nullptr;
+		DialogueDescription->createInstance(&DialogueInstance);
+
+		// construct & set instance metadata
+		FFMODUserData* UserData = new FFMODUserData();
+		UserData->StudioSystem = IFMODStudioModule::Get().GetStudioSystem(EFMODSystemContext::Runtime);
+		UserData->StudioSystem->getCoreSystem(&UserData->CoreSystem);
+		UserData->SubtitledAudioSystem = this;
+		DialogueInstance->setUserData(UserData);
+
+		// bind to callback
+		DialogueInstance->setCallback(StaticDialogueEventCallback, FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND | FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND);
+
+		// play instance
+		DialogueInstance->start();
+		DialogueInstance->release();
+		
 		// spawn fmodaudiocomponent attached to actor
 		ActiveAudioComponent = UFMODBlueprintStatics::PlayEventAttached(
-			ActiveSubtitledAudioQueueObject.Event,
+			ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODEvent,
 			ActiveSubtitledAudioQueueObject.SpeakerComponent.Get(),
 			NAME_None,
 			FVector::ZeroVector,
@@ -69,41 +107,93 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			false,
 			true);
 
-		// set audiocomponent programmer sound
-		ActiveAudioComponent->SetProgrammerSoundName(ActiveSubtitledAudioQueueObject.LineName.ToString());
-		
-		// play audio component
-		ActiveAudioComponent->Play();
-
 		// start speakable
 		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
 			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
-		
-		SetSubtitleSection(SubtitledAudioQueueObject, 0);
 	}
 }
 
-void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, const int SubtitleIndex)
+FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters)
 {
-	if (!SubtitledAudioQueueObject.IsValid())
+	// retrieving the instance
+	FMOD::Studio::EventInstance* Instance = reinterpret_cast<FMOD::Studio::EventInstance*>(Event);
+
+	// retrieve the user data from the instance
+	FFMODUserData* Context = nullptr;
+	Instance->getUserData(reinterpret_cast<void**>(&Context));
+
+	// Switch on the current type of the callback
+	switch (Type)
+	{
+	case FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND:
+		{
+			const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL | FMOD_CREATECOMPRESSEDSAMPLE | FMOD_NONBLOCKING;
+			FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES* Props = static_cast<FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES*>(Parameters);
+
+			// Changing key from FString to const char*
+			if (Context->SubtitledAudioSystem.IsValid())
+			{
+				const char* CharKey = TCHAR_TO_ANSI(*Context->SubtitledAudioSystem->GetActiveSubtitledAudioQueueObject().SubtitleTableRow->FMODKey);
+				
+				FMOD_STUDIO_SOUND_INFO Info;
+				FMOD_RESULT Result = Context->StudioSystem->getSoundInfo(CharKey, &Info);
+				if (Result != FMOD_OK)
+				{
+					break;
+				}
+
+				FMOD::Sound* Sound = nullptr;
+				Result = Context->CoreSystem->createSound(Info.name_or_data, SoundMode, &Info.exinfo, &Sound);
+				if (Result == FMOD_OK)
+				{
+					Props->sound = reinterpret_cast<FMOD_SOUND*>(Sound);
+					Props->subsoundIndex = Info.subsoundindex;
+					Sound->getLength(&Context->DurationMS, FMOD_TIMEUNIT_MS);
+					
+					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
+					Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+				}
+			}
+			else
+			{
+				UE_LOG(LogTemp, Warning, TEXT("AAAHHH"));
+			}
+
+			break;
+		}
+	case FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND:
+		{
+			FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES* Props = static_cast<FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES*>(Parameters);
+			FMOD::Sound* Sound = reinterpret_cast<FMOD::Sound*>(Props->sound);
+			Sound->release();
+			Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+
+			break;
+		}
+	}
+	return FMOD_OK;
+}
+
+
+void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData* ActiveInstanceUserData)
+{
+	if (!ActiveSubtitledAudioQueueObject.IsValid())
 	{
 		return;
 	}
 	
-	const FSubtitleTableRow* SubtitleRow = SubtitledAudioQueueObject.SoundDataTable->FindRow<FSubtitleTableRow>(SubtitledAudioQueueObject.LineName, "");
-	
-	const int32 NumSubtitles = SubtitleRow->Subtitle.Num();
-	const int32 NumTimings = SubtitleRow->SubtitleTiming.Num();
+	const int32 NumSubtitles = ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle.Num();
+	const int32 NumTimings = ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming.Num();
 	
 	if (NumSubtitles != NumTimings)
 	{
 		GEngine->AddOnScreenDebugMessage(-1,
 			999.9f,
 			FColor::Red,
-			FString::Printf(TEXT("Number of subtitles and number of subtitle timings don't match in %s"), *SubtitleRow->FMODKey));
+			FString::Printf(TEXT("Number of subtitles and number of subtitle timings don't match in %s"), *ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODKey));
 	
 		return;
 	}
@@ -115,40 +205,17 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 		return;
 	}
 	
-	// get current and next cue times
-	int LengthMs = 0;
-	if (ActiveAudioComponent.IsValid() && ActiveAudioComponent->IsActive())
-	{
-		FMOD::Studio::EventInstance* EventInstance = ActiveAudioComponent->StudioInstance;
-
-		if (EventInstance)
-		{
-			FMOD::Studio::EventDescription* EventDesc = nullptr;
-			FMOD_RESULT Result = EventInstance->getDescription(&EventDesc);
-
-			if (Result == FMOD_OK && EventDesc)
-			{
-				Result = EventDesc->getLength(&LengthMs);
-
-				if (Result != FMOD_OK)
-				{
-					UE_LOG(LogTemp, Warning, TEXT("Failed to get event length: %s"), *FString(FMOD_ErrorString(Result)));
-				}
-			}
-		}
-	}
-
 	const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
-		? SubtitleRow->SubtitleTiming[SubtitleIndex + 1] - SubtitleRow->SubtitleTiming[SubtitleIndex]
-		: LengthMs / 1000.0f - SubtitleRow->SubtitleTiming[SubtitleIndex];
+		? ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex + 1] - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex]
+		: ActiveInstanceUserData->DurationMS / 1000.0f - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex];
 	
 	// get subtitle text
-	const FText SubtitleText = FText::FromString(SubtitleRow->Subtitle[SubtitleIndex]);
+	const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
 	
 	// display the subtitle
 	FString SubtitleString = SubtitleText.ToString();
 	
-	SubtitlePlayed.Broadcast(SubtitleString, SubtitledAudioQueueObject);
+	SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
 	
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(
@@ -157,7 +224,7 @@ void USubtitledAudio::SetSubtitleSection(const FSubtitledAudioQueueObject& Subti
 		{
 			if (IsValid(this))
 			{
-				SetSubtitleSection(SubtitledAudioQueueObject, SubtitleIndex + 1);
+				SetSubtitleSection(SubtitleIndex + 1, ActiveInstanceUserData);
 			}
 		}),
 		TimeForSubtitle,

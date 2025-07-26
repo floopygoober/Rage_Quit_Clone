@@ -4,10 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "Components/SpeakerComponent.h"
+#include "Data/SubtitleTableRow.h"
 #include "Fonts/SlateFontInfo.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
 
+struct FFMODUserData;
+struct FSubtitleTableRow;
 class UTextBlock;
 class UFMODEvent;
 class UTextRenderComponent;
@@ -23,19 +26,18 @@ struct FSubtitledAudioQueueObject
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TObjectPtr<UDataTable> SoundDataTable;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	TObjectPtr<UFMODEvent> Event;
+	FName LineName;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	FName LineName;
+	TObjectPtr<UDataTable> SoundDataTable;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	TWeakObjectPtr<AActor> TargetActor;
 
 	TWeakObjectPtr<USpeakerComponent> SpeakerComponent;
-
+	FSubtitleTableRow* SubtitleTableRow;
+	FMOD::Sound* Sound;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FString NameOfSpeaker;
 	
@@ -45,15 +47,12 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	USoundAttenuation* SoundAttenuationSettings = nullptr;
-
 	FSubtitledAudioQueueObject() = default;
 
 	bool IsValid() const
 	{
 		return SoundDataTable
-		&& LineName.IsNone()
+		&& !LineName.IsNone()
 		&& TargetActor.IsValid()
 		&& TargetActor->GetComponentByClass(USpeakerComponent::StaticClass());
 	}
@@ -85,18 +84,18 @@ public:
 	UFUNCTION(BlueprintPure)
 	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
 	
+	void SetSubtitleSection(int SubtitleIndex, FFMODUserData* ActiveInstanceUserData);
 	void PlaySubtitledAudioFromQueue();
 
 	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")
 	FSubtitlePlayed SubtitlePlayed;
 	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")
 	FSubtitleEvent SubtitleStopped;
+	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	
 private:
-	void SetSubtitleSection(const FSubtitledAudioQueueObject& SubtitledAudioQueueObject, int SubtitleIndex);
 
 	TWeakObjectPtr<UFMODAudioComponent> ActiveAudioComponent;
-	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
 	
 	FTimerHandle SubtitleTimerHandle;
