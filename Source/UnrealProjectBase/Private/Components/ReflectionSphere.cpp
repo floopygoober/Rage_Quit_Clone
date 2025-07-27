@@ -47,7 +47,7 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 			TraceCollisionSphere);
 
 		FRotator ReflectRotation = DidHit
-		? UKismetMathLibrary::FindLookAtRotation(ReflectedActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation())
+		? UKismetMathLibrary::FindLookAtRotation(ReflectedActor->GetActorLocation(), HitResult.GetActor()->GetActorLocation() + ParryTargetOffset)
 		: UKismetMathLibrary::FindLookAtRotation(Camera->GetComponentLocation(), Camera->GetComponentLocation() + Camera->GetForwardVector());
 
 		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);

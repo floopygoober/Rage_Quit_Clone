@@ -14,6 +14,9 @@ class UNREALPROJECTBASE_API UReflectionSphere : public USphereComponent
 public:
 	// Sets default values for this component's properties
 	UReflectionSphere();
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Parry")
+	FVector ParryTargetOffset = FVector(0.0f, 0.0f, 60.0f);
 
 	UFUNCTION(BlueprintCallable)
 	void TryReflectActor(AActor* ReflectedActor);
