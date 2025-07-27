@@ -375,16 +375,19 @@ void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
 
 void APlayerCharacter::AddRage(float AddedRage)
 {
-	// if (bIsEnraged) return;
-	if (AddedRage > 0 && FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
-	if (AddedRage < 0 && FMath::IsNearlyEqual(0.0f, CurrentRage)) return;
+	if (bHasRageBar)
+	{
+		// if (bIsEnraged) return;
+		if (AddedRage > 0 && FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage)) return;
+		if (AddedRage < 0 && FMath::IsNearlyEqual(0.0f, CurrentRage)) return;
 
-	CurrentRage += AddedRage;
-	CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
+		CurrentRage += AddedRage;
+		CurrentRage = FMath::Clamp(CurrentRage, 0.0f, PlayerStats->MaxRage);
 
-	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", CurrentRage / PlayerStats->MaxRage);
-	RageAdded.Broadcast();
-	CheckRageFull();
+		if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", CurrentRage / PlayerStats->MaxRage);
+		RageAdded.Broadcast();
+		CheckRageFull();
+	}
 }
 
 void APlayerCharacter::CheckRageFull()
