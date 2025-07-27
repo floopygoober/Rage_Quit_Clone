@@ -10,6 +10,7 @@
 #include "GameFramework/Actor.h"
 #include "Pushable.generated.h"
 
+class UMultiNiagaraComponent;
 class UHealthComponent;
 
 UCLASS()
@@ -31,7 +32,7 @@ public:
 	UFMODAudioComponent* Swoosh;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
-	UNiagaraComponent* TravelTrail;
+	UMultiNiagaraComponent* TravelTrail;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
 	UTimelineComponent* TravelTimeline;
@@ -49,11 +50,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Tunables")
 	int PushableHealth = 1;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups")
-	UNiagaraSystem* RageTravelTrail;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Hookups")
-	UNiagaraSystem* RegularTravelTrail;
-
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "DONT TOUCH FOR NOW")
 	UClass* ImpactClass;
 	

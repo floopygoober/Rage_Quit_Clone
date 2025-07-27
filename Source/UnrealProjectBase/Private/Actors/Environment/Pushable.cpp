@@ -4,6 +4,7 @@
 #include "Actors/Environment/Pushable.h"
 
 #include "FMODBlueprintStatics.h"
+#include "Components/MultiNiagaraComponent.h"
 #include "Controllers/CustomPlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -17,7 +18,7 @@ APushable::APushable()
 	// create components
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 	Swoosh = CreateDefaultSubobject<UFMODAudioComponent>("Swoosh");
-	TravelTrail = CreateDefaultSubobject<UNiagaraComponent>("Travel Trail");
+	TravelTrail = CreateDefaultSubobject<UMultiNiagaraComponent>("Travel Trail");
 	TravelTrail->SetAutoActivate(false);
 	TravelTimeline = CreateDefaultSubobject<UTimelineComponent>("Travel Timeline");
 	ExplosionSpawnPoint = CreateDefaultSubobject<USceneComponent>("Explosion Spawn Point");
@@ -71,13 +72,12 @@ void APushable::SendIt(AActor* Sender,
 	Swoosh->Play();
 
 	// activate the travel trail particle effects
-	TArray<UNiagaraComponent*> TravelTrailComponents = {};
-	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	TArray<UMultiNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UMultiNiagaraComponent>(TravelTrailComponents);
 	
-	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	for (UMultiNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
 	{
-		TravelTrailComponent->SetAsset(RageSend ? RageTravelTrail : RegularTravelTrail);
-		TravelTrailComponent->Activate();
+		TravelTrailComponent->ActivateWithSystem(bIsRageSend);
 	}
 
 	// calculate the cardinal direction of the launch from the owners ~~position~~ look direction
@@ -118,13 +118,14 @@ void APushable::OnTimelineFinished()
 {
 	bIsSent = false;
 	// DEactivate the travel trail particle effects
-	TArray<UNiagaraComponent*> TravelTrailComponents = {};
-	GetComponents<UNiagaraComponent>(TravelTrailComponents);
+	TArray<UMultiNiagaraComponent*> TravelTrailComponents = {};
+	GetComponents<UMultiNiagaraComponent>(TravelTrailComponents);
 	
-	for (UNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
+	for (UMultiNiagaraComponent* TravelTrailComponent : TravelTrailComponents)
 	{
 		TravelTrailComponent->Deactivate();
 	}
+	
 	Swoosh->Stop();
 }
 
@@ -191,6 +192,7 @@ void APushable::Explode()
 		{
 			if (WeakThis.IsValid())
 			{
+				GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, "Destroyed printer!");
 				WeakThis->Destroy();
 			}
 		}),
