@@ -179,7 +179,7 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 			// send this task to the game thread to cancel the active audio
 			AsyncTask(ENamedThreads::Type::GameThread, [=]()
 				{
-					Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+					if (Context && Context->SubtitledAudioSystem.IsValid()) Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
 				});
 
 			break;
@@ -233,7 +233,7 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 		SubtitleTimerHandle,
 		FTimerDelegate::CreateLambda([=, this]()
 		{
-			if (IsValid(this))
+			if (IsValid(this) && SubtitlePlayed.IsBound())
 			{
 				SetSubtitleSection(SubtitleIndex + 1, ActiveInstanceUserData);
 			}
@@ -245,7 +245,7 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 
 void USubtitledAudio::CancelActiveAudioAndSubtitles()
 {
-	SubtitleStopped.Broadcast();
+	if (SubtitleStopped.IsBound()) SubtitleStopped.Broadcast();
 
 	if (ActiveAudioComponent.IsValid())
 	{
