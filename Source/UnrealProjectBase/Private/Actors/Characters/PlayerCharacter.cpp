@@ -233,7 +233,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	{
 		GetMesh()->GetAnimInstance()->RequestTransitionEvent(
 			FName("DoShockwaveTransition"),
-			0.2f,
+			0.5f,
 			ETransitionRequestQueueMode::Shared,
 			ETransitionRequestOverwriteMode::Overwrite);
 	}
