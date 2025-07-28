@@ -46,6 +46,7 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SpeakerComponent is invalid in SubtitledAudioQueueObject");
 		return;
 	}
+	
 	if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
 	{
 		SubtitledAudioQueue.Empty();
@@ -131,8 +132,9 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 	{
 	case FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND:
 		{
-			// const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL | FMOD_CREATECOMPRESSEDSAMPLE | FMOD_NONBLOCKING;
-			const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL;
+			const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL | FMOD_CREATECOMPRESSEDSAMPLE | FMOD_NONBLOCKING;
+			// const FMOD_MODE SoundMode = FMOD_LOOP_NORMAL;
+			
 			FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES* Props = static_cast<FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES*>(Parameters);
 
 			// Changing key from FString to const char*
@@ -179,7 +181,13 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 			// send this task to the game thread to cancel the active audio
 			AsyncTask(ENamedThreads::Type::GameThread, [=]()
 				{
-					if (Context && Context->SubtitledAudioSystem.IsValid()) Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+					if (Context
+						&& Context->SubtitledAudioSystem.IsValid()
+						&& Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound == Sound)
+					{
+						Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
+						Context->SubtitledAudioSystem->PlaySubtitledAudioFromQueue();
+					}
 				});
 
 			break;
@@ -209,16 +217,9 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 		return;
 	}
 	
-	if (SubtitleIndex >= NumSubtitles)
-	{
-		CancelActiveAudioAndSubtitles();
-		PlaySubtitledAudioFromQueue();
-		return;
-	}
-	
 	const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
 		? ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex + 1] - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex]
-		: ActiveInstanceUserData->DurationMS / 1000.0f - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex];
+		: 1000.0f;
 	
 	// get subtitle text
 	const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
@@ -245,14 +246,13 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 
 void USubtitledAudio::CancelActiveAudioAndSubtitles()
 {
+	// lets WBP know to clear subtitle
 	if (SubtitleStopped.IsBound()) SubtitleStopped.Broadcast();
 
-	if (ActiveAudioComponent.IsValid())
-	{
-		ActiveAudioComponent->Deactivate();
-		ActiveAudioComponent = nullptr;
-	}
+	// cancel sound
+	if (ActiveSubtitledAudioQueueObject.Sound) ActiveSubtitledAudioQueueObject.Sound->release();
 
+	// disable speaker vfx
 	if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid())
 	{
 		if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StopTalking();
