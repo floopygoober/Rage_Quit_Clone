@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="ParameterPreset" id="{5a74251e-d588-4a34-a179-50865b4069cb}">
 		<property name="name">
-			<value>Leve3LoopPlayedOnce</value>
+			<value>LeveLoopPlayedOnce</value>
 		</property>
 		<relationship name="folder">
 			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
