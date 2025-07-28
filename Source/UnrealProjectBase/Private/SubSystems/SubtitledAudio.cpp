@@ -260,5 +260,5 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 	
 	ActiveSubtitledAudioQueueObject = FSubtitledAudioQueueObject();
 
-	if (GetWorld() && GetWorld()->GetTimerManager()) GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
+	if (GetWorld()) GetWorld()->GetTimerManager().ClearTimer(SubtitleTimerHandle);
 }
