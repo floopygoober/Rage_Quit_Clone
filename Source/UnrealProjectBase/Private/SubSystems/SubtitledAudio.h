@@ -97,7 +97,7 @@ private:
 
 	TWeakObjectPtr<UFMODAudioComponent> ActiveAudioComponent;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
-	
+	FMOD::Studio::EventInstance* DialogueInstance = nullptr;
 	FTimerHandle SubtitleTimerHandle;
 
 	// FIXME: link to actual settings
