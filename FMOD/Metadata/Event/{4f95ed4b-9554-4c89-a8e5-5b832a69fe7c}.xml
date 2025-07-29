@@ -5,7 +5,7 @@
 			<value>SynthiaVoice</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -97,6 +97,7 @@
 		<relationship name="effects">
 			<destination>{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}</destination>
 			<destination>{1f8cb742-b7c4-45a4-86fd-d34de69256b4}</destination>
+			<destination>{df0fc04d-5038-43a4-a079-bb0a46d8c7ed}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5224941b-4804-4379-8739-e55f2491201f}" />
@@ -118,4 +119,5 @@
 			<value>212.238968</value>
 		</property>
 	</object>
+	<object class="SpatialiserEffect" id="{df0fc04d-5038-43a4-a079-bb0a46d8c7ed}" />
 </objects>

@@ -21,7 +21,7 @@ struct FFMODUserData
 
 FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
 
-void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
+void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue)
 {
 	if (!bVoiceLinesEnabled) return;
 	
@@ -52,6 +52,8 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		SubtitledAudioQueue.Empty();
 		CancelActiveAudioAndSubtitles();
 	}
+
+	if (!bAddsToQueue && !SubtitledAudioQueue.IsEmpty()) return;
 	
 	SubtitledAudioQueue.Enqueue(SubtitledAudioQueueObject);
 	PlaySubtitledAudioFromQueue();
@@ -67,7 +69,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid()
 		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+		&& SubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 
@@ -111,7 +113,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 
 		// start speakable
 		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
-			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
