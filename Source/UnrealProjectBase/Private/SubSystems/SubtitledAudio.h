@@ -77,7 +77,7 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 
 public:
 	UFUNCTION(BlueprintCallable)
-	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject);
+	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue = true);
 	UFUNCTION(BlueprintCallable)
 	void CancelActiveAudioAndSubtitles();
 
