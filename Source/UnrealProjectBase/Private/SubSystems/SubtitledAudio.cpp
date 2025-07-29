@@ -69,7 +69,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid()
 		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+		&& SubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 
@@ -113,7 +113,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 
 		// start speakable
 		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
-			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}

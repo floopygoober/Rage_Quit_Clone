@@ -19,7 +19,7 @@ public:
 	USpeakerComponent();
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Default")
-	bool bCanSpeak = true;
+	bool bSpeakerActive = true;
 
 	virtual void StartTalking() override;
 	virtual void StopTalking() override;
