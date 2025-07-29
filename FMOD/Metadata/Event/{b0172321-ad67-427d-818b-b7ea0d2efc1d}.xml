@@ -5,7 +5,7 @@
 			<value>JamesVoice</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -96,6 +96,7 @@
 	<object class="MixerBusEffectChain" id="{17ba8de5-b88a-4e94-ab9e-392f0b1999ea}">
 		<relationship name="effects">
 			<destination>{d4d03015-6e09-4f99-baa9-b963d215e2ca}</destination>
+			<destination>{c065a394-7940-4688-99ce-8287026774a3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{73d15769-d72b-4f20-9d8f-b146bd1bf3a0}" />
@@ -106,4 +107,5 @@
 	</object>
 	<object class="MixerBusFader" id="{c7d57f5e-4bed-44e2-bf50-fafce4248334}" />
 	<object class="MixerBusFader" id="{d4d03015-6e09-4f99-baa9-b963d215e2ca}" />
+	<object class="SpatialiserEffect" id="{c065a394-7940-4688-99ce-8287026774a3}" />
 </objects>
