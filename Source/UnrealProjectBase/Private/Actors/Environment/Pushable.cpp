@@ -170,7 +170,7 @@ void APushable::Explode()
 	}
 	else
 	{
-		Destroy();
+		return;
 	}
 	
 	Impact->Initialize(HitImpactParams, {});
@@ -182,6 +182,7 @@ void APushable::Explode()
 	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Swoosh->Stop();
+	ExplodeEvent.Broadcast();
 
 	// wait a bit to actually destroy it
 	FTimerHandle DestroyPrinterTimer;
@@ -192,7 +193,7 @@ void APushable::Explode()
 		{
 			if (WeakThis.IsValid())
 			{
-				GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, "Destroyed printer!");
+				WeakThis->DestroyEvent.Broadcast();
 				WeakThis->Destroy();
 			}
 		}),
