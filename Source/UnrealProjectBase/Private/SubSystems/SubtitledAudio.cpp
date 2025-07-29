@@ -23,7 +23,7 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 
 void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
 {
-	if (!bSubtitlesEnabled) return;
+	if (!bVoiceLinesEnabled) return;
 	
 	if (!SubtitledAudioQueueObject.SoundDataTable)
 	{
@@ -220,14 +220,18 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 	const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
 		? ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex + 1] - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex]
 		: 1000.0f;
-	
-	// get subtitle text
-	const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
-	
-	// display the subtitle
-	FString SubtitleString = SubtitleText.ToString();
-	
-	SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
+
+	if (bSubtitlesEnabled)
+	{
+		// get subtitle text
+		const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
+		
+		// display the subtitle
+		FString SubtitleString = SubtitleText.ToString();
+		
+		SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
+		
+	}
 	
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(

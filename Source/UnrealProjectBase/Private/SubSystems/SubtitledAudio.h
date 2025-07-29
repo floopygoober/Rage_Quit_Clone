@@ -81,6 +81,15 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void CancelActiveAudioAndSubtitles();
 
+	UFUNCTION(BlueprintCallable, Category = "Subtitled Audio")
+	void SetSubtitlesEnabled(const bool bEnabled) { bSubtitlesEnabled = bEnabled; }
+	UFUNCTION(BlueprintPure, Category = "Subtitled Audio")
+	bool GetSubtitlesEnabled() const { return bSubtitlesEnabled; }
+	UFUNCTION(BlueprintCallable, Category = "Subtitled Audio")
+	void SetVoiceLinesEnabled(const bool bEnabled) { bVoiceLinesEnabled = bEnabled; }
+	UFUNCTION(BlueprintPure, Category = "Subtitled Audio")
+	bool GetVoiceLinesEnabled() const { return bVoiceLinesEnabled; }
+
 	UFUNCTION(BlueprintPure)
 	FSubtitledAudioQueueObject GetActiveSubtitledAudioQueueObject() const { return ActiveSubtitledAudioQueueObject; }
 	
@@ -102,4 +111,5 @@ private:
 
 	// FIXME: link to actual settings
 	bool bSubtitlesEnabled = true;
+	bool bVoiceLinesEnabled = true;
 };
