@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{7d7f854f-f6b4-489b-b1d1-6a51e9bad4bd}">
 		<property name="name">
-			<value>BulletTravel</value>
+			<value>RQ_EnemyAttacks_EnergyBulletTravel</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
