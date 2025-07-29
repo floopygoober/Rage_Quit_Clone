@@ -143,6 +143,7 @@ void UDirectionalDamageMask::OnPlayerHealthBroadcasted(float CurrentPlayerHealth
 	} else
 	{
 		MinAlpha = 0.0f; // turn off the min alpha change;
+		DamageMaskImage->SetOpacity(0.0f); // reset the alpha to hide the mask.
 	}
 }
 
