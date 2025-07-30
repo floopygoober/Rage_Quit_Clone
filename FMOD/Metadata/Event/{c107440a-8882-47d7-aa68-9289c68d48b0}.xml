@@ -407,7 +407,7 @@
 	</object>
 	<object class="AutomationCurve" id="{0568c63d-c386-40a2-b113-f8f4dfc47910}">
 		<relationship name="parameter">
-			<destination>{a7b0398f-3470-4a5e-b14a-deb808f9b22e}</destination>
+			<destination>{fe0261f1-bd51-40d3-8377-ba06e98fb855}</destination>
 		</relationship>
 		<relationship name="automationPoints">
 			<destination>{9f0a7411-6d6f-402e-aa90-a2aa82e01f1b}</destination>
@@ -426,7 +426,7 @@
 	</object>
 	<object class="AutomationPoint" id="{2d671801-df62-4693-901a-271eeda5d5a3}">
 		<property name="position">
-			<value>1</value>
+			<value>0.5</value>
 		</property>
 		<property name="value">
 			<value>0</value>

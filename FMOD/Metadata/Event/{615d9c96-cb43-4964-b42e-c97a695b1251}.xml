@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{615d9c96-cb43-4964-b42e-c97a695b1251}">
 		<property name="name">
-			<value>Footsteps</value>
+			<value>RQ_EnemyMovement_Footsteps</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
@@ -92,7 +92,6 @@
 		<property name="length">
 			<value>0.22167487684729065</value>
 		</property>
-		<property name="name" />
 		<property name="pitch">
 			<value>1.39999998</value>
 		</property>
