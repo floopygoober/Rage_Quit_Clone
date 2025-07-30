@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{1b8c82fa-8b3b-4510-a85c-cf06de0d8a3c}">
 		<property name="name">
-			<value>CoworkerAttack</value>
+			<value>RQ_EnemyAttacks_CoworkerAttack</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>

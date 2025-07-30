@@ -162,7 +162,7 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
 
 					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
-					AsyncTask(ENamedThreads::Type::GameThread, [=]()
+					AsyncTask(ENamedThreads::Type::GameThread, [Context]()
 						{
 							Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
 						});

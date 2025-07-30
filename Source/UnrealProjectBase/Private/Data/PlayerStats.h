@@ -33,7 +33,7 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
-	
+
 	// Dash Smash Travelling
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float LightAttackStepForce = 500.0f;
@@ -49,6 +49,7 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	float VelocitySlowOnFirstHit = 0.05;
+	
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	TSubclassOf<UCameraShakeBase> FirstHitCameraShake;

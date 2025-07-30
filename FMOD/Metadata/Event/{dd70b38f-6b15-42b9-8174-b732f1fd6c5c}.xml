@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{dd70b38f-6b15-42b9-8174-b732f1fd6c5c}">
 		<property name="name">
-			<value>SFX_RangedAttackCharge</value>
+			<value>RQ_EnemyAttacks_RangedAttackCharge</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
