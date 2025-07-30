@@ -24,6 +24,10 @@ class UPlayerHUD : public UUserWidget
 {
 	GENERATED_BODY()
 
+protected:
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	UWidgetAnimation* HUDAnimation;
+	
 public:
 	// Reference to the crosshair widget (assign in BP - port to cpp later)
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
@@ -40,7 +44,7 @@ public:
 
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	UHorizontalBox* RageInfo;
-	
+
 	// like a transfer for our bus. some fuckass transit system we have here at GMS
 	UFUNCTION(BlueprintCallable)
 	void NotifyBotDied();
@@ -50,5 +54,11 @@ public:
 
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void DisableRageWidgets();
-	
+
+	UFUNCTION(BlueprintCallable)
+	void EnableHUD();
+
+	UFUNCTION(BlueprintCallable)
+	void DisableHUD();
+
 };
