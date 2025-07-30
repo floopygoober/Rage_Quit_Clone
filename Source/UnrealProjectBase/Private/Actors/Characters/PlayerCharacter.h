@@ -74,6 +74,10 @@ protected:
 	UPlayerHUD* PlayerHUD;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
 	UNiagaraComponent* RageHammerFlamesVFX;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
+	UNiagaraComponent* HammerChargeVFX;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
+	UNiagaraComponent* RageReadyVFX;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VFX")
 	TObjectPtr<UCameraShakeSourceComponent> WindUpCameraShakeSource;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SFX")
