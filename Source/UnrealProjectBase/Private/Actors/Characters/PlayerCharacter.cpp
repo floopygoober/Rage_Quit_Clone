@@ -61,12 +61,18 @@ APlayerCharacter::APlayerCharacter()
 	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
 	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	RageHammerFlamesVFX->SetAutoActivate(false);
+	// setup hammer charge vfx
+	// attachment set up in beginplay
+	HammerChargeVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("HammerChargeVFX"));
+	HammerChargeVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	HammerChargeVFX->SetAutoActivate(false);
 	// setup windup camera shake base
 	WindUpCameraShakeSource = CreateDefaultSubobject<UCameraShakeSourceComponent>(TEXT("WindUpCameraShakeSourceComponent"));
 	WindUpCameraShakeSource->SetupAttachment(RootComponent);
 	// setup windup camera shake base
 	RageFlameSFX = CreateDefaultSubobject<UFMODAudioComponent>(TEXT("RageFlameSFX"));
 	RageFlameSFX->SetAutoActivate(false);
+	
 	if (PlayerStats && PlayerStats->EnragedFMODEvent) RageFlameSFX->SetEvent(PlayerStats->EnragedFMODEvent);
 }
 
@@ -89,6 +95,11 @@ void APlayerCharacter::BeginPlay()
 	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
 
 	RageHammerFlamesVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
+	
+	HammerChargeVFX->AttachToComponent(
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
@@ -274,6 +285,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 		ExplosionSound.Instance->release();
 	}
 
+
 	// spawn huge decal
 	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 		GetWorld(),
@@ -285,8 +297,6 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 
 	// rotate the decal randomly
 	ImpactDecal->AddRelativeRotation(FRotator(0.0f, 0.0f, FMath::FRandRange(0.0f, 360.0f)));
-
-	// TODO: play impact sound of hitactor
 }
 
 void APlayerCharacter::QueueShockwave()
@@ -451,6 +461,7 @@ void APlayerCharacter::TryUseRage()
 			GetWorld(),
 			PlayerStats->RageStartedFMODEvent,
 			true);
+		
 		UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
