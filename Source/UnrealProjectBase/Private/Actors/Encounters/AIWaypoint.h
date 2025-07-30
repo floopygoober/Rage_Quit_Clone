@@ -8,6 +8,7 @@
 #include "AIWaypoint.generated.h"
 
 class AEncounter;
+class UBillboardComponent;
 
 UCLASS()
 class UNREALPROJECTBASE_API AAIWaypoint : public AActor
@@ -25,29 +26,24 @@ public:
 	TSet<TObjectPtr<ACharacter>> Occupants;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	AEncounter* EncounterManagerRef;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bMakeAutomaticConnection = true;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TObjectPtr<USphereComponent> PlacementSphere;
+	TObjectPtr<USphereComponent> ConnectionSphere;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TObjectPtr<USphereComponent> ConnectionSphere;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bIsAvailable = true;
+
+#if WITH_EDITORONLY_DATA
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TObjectPtr<UBillboardComponent> PlacementBillboard;
+#endif
 	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-	virtual void PostInitializeComponents() override;
-
+	
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
-	UFUNCTION(BlueprintCallable)
-	AAIWaypoint* GetBestWaypoint();
 };
