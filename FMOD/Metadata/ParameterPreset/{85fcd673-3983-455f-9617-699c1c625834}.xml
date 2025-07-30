@@ -16,7 +16,7 @@
 			<value>2</value>
 		</property>
 		<property name="maximum">
-			<value>5</value>
+			<value>7</value>
 		</property>
 		<property name="enumerationLabels">
 			<value>Drywall</value>
@@ -24,6 +24,8 @@
 			<value>Wood</value>
 			<value>Glass</value>
 			<value>Paper</value>
+			<value>Electric</value>
+			<value>VendingMachine</value>
 		</property>
 		<property name="initialValue">
 			<value>2</value>
