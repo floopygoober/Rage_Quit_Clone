@@ -66,6 +66,11 @@ APlayerCharacter::APlayerCharacter()
 	HammerChargeVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("HammerChargeVFX"));
 	HammerChargeVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	HammerChargeVFX->SetAutoActivate(false);
+	// setup rage ready hammer vfx
+	// attachment set up in beginplay
+	RageReadyVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageReadyVFX"));
+	RageReadyVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageReadyVFX->SetAutoActivate(false);
 	// setup windup camera shake base
 	WindUpCameraShakeSource = CreateDefaultSubobject<UCameraShakeSourceComponent>(TEXT("WindUpCameraShakeSourceComponent"));
 	WindUpCameraShakeSource->SetupAttachment(RootComponent);
@@ -100,6 +105,11 @@ void APlayerCharacter::BeginPlay()
 		FName(TEXT("HammerHead")));
 	
 	HammerChargeVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
+	
+	RageReadyVFX->AttachToComponent(
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
@@ -413,6 +423,8 @@ void APlayerCharacter::CheckRageFull()
 		this, &APlayerCharacter::EnableRageJitter,
 		RageFullIndicatorFrequency,
 		true);
+
+	RageReadyVFX->Activate();
 }
 
 void APlayerCharacter::EnableRageJitter()
@@ -483,6 +495,7 @@ void APlayerCharacter::TryUseRage()
 		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
 
 		RageHammerFlamesVFX->Activate(true);
+		RageReadyVFX->Deactivate();
 		RageFlameSFX->Play();
 
 		OnRageUsed.Broadcast();
