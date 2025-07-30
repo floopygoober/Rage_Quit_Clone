@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{9a9ae56f-e261-44a6-9c0e-0e86321274f2}">
 		<property name="name">
-			<value>ChargerBotFootsteps</value>
+			<value>RQ_EnemyMovement_ChargerBotFootsteps</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>

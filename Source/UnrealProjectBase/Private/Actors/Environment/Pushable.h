@@ -13,6 +13,8 @@
 class UMultiNiagaraComponent;
 class UHealthComponent;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FPrinterEvent);
+
 UCLASS()
 class APushable : public AActor
 {
@@ -58,6 +60,12 @@ public:
 
 	UFUNCTION()
 	void Explode();
+
+	// callbacks
+	UPROPERTY(BlueprintAssignable)
+	FPrinterEvent ExplodeEvent;
+	UPROPERTY(BlueprintAssignable)
+	FPrinterEvent DestroyEvent;
 	
 protected:
 	virtual void BeginPlay() override;

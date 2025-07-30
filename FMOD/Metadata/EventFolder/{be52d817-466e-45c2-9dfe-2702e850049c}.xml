@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EventFolder" id="{be52d817-466e-45c2-9dfe-2702e850049c}">
+		<property name="name">
+			<value>RoomSplit</value>
+		</property>
+		<relationship name="folder">
+			<destination>{aa6b7e7b-d2ee-4450-ad8e-318b55f23c94}</destination>
+		</relationship>
+	</object>
+</objects>

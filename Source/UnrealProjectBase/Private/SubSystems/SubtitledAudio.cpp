@@ -21,9 +21,9 @@ struct FFMODUserData
 
 FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
 
-void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
+void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue)
 {
-	if (!bSubtitlesEnabled) return;
+	if (!bVoiceLinesEnabled) return;
 	
 	if (!SubtitledAudioQueueObject.SoundDataTable)
 	{
@@ -52,6 +52,8 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		SubtitledAudioQueue.Empty();
 		CancelActiveAudioAndSubtitles();
 	}
+
+	if (!bAddsToQueue && !SubtitledAudioQueue.IsEmpty()) return;
 	
 	SubtitledAudioQueue.Enqueue(SubtitledAudioQueueObject);
 	PlaySubtitledAudioFromQueue();
@@ -67,7 +69,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid()
 		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+		&& SubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 
@@ -111,7 +113,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 
 		// start speakable
 		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
-			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
@@ -160,7 +162,7 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
 
 					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
-					AsyncTask(ENamedThreads::Type::GameThread, [=]()
+					AsyncTask(ENamedThreads::Type::GameThread, [Context]()
 						{
 							Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
 						});
@@ -220,14 +222,18 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 	const float TimeForSubtitle = SubtitleIndex + 1 < NumSubtitles
 		? ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex + 1] - ActiveSubtitledAudioQueueObject.SubtitleTableRow->SubtitleTiming[SubtitleIndex]
 		: 1000.0f;
-	
-	// get subtitle text
-	const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
-	
-	// display the subtitle
-	FString SubtitleString = SubtitleText.ToString();
-	
-	SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
+
+	if (bSubtitlesEnabled)
+	{
+		// get subtitle text
+		const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
+		
+		// display the subtitle
+		FString SubtitleString = SubtitleText.ToString();
+		
+		SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
+		
+	}
 	
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(
