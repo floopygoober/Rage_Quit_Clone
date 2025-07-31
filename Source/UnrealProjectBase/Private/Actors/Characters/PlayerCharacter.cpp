@@ -421,16 +421,9 @@ void APlayerCharacter::CheckRageFull()
 {
 	bIsRageFull = FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage);
 	if (!bIsRageFull) return;
-	// if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
 	if (bIsEnraged) return;
 	
 	OnRageFilled.Broadcast();
-	
-	// GetWorldTimerManager().SetTimer(
-	// 	HasRageTimerHandle,
-	// 	this, &APlayerCharacter::EnableRageJitter,
-	// 	RageFullIndicatorFrequency,
-	// 	true);
 
 	RageReadyVFX->Activate();
 	
