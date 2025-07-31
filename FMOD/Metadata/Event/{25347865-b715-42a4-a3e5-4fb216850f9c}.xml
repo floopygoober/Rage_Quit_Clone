@@ -102,6 +102,7 @@
 		<property name="length">
 			<value>1.1627291666666666</value>
 		</property>
+		<property name="name" />
 		<relationship name="sounds">
 			<destination>{8f2ac8b9-23d4-484d-98f0-76780aa6bde6}</destination>
 			<destination>{e84ec08c-4e04-4702-91f8-26d1e31a2310}</destination>
@@ -125,11 +126,12 @@
 	</object>
 	<object class="SingleSound" id="{ed27b8f1-2d5d-4301-a6bc-ab72c5f2fe92}">
 		<property name="length">
-			<value>1.1627291666666666</value>
+			<value>1.1227291666666666</value>
 		</property>
 		<property name="timelockedOffset">
-			<value>0.38</value>
+			<value>0.42000000000000004</value>
 		</property>
+		<property name="name" />
 		<relationship name="audioFile">
 			<destination>{d133b639-0ed7-4a2c-adc3-acc21741af27}</destination>
 		</relationship>

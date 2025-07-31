@@ -158,6 +158,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_High = nullptr;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
+	UFMODEvent* RageFilledHeartbeatEvent;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	UFMODEvent* HurtFMODEvent;

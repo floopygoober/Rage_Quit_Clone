@@ -97,12 +97,9 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
 			true,
-			false,
+			true,
 			true);
 
-		// play, creating instance
-		ActiveAudioComponent->Play();
-		
 		// construct & set instance metadata
 		FFMODUserData* UserData = new FFMODUserData();
 		UserData->StudioSystem = IFMODStudioModule::Get().GetStudioSystem(EFMODSystemContext::Runtime);
@@ -236,12 +233,13 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 	{
 		// get subtitle text
 		const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
-		
+
+		// empty safety for the conversion below
+		if (SubtitleText.IsEmpty()) return;
 		// display the subtitle
 		FString SubtitleString = SubtitleText.ToString();
 		
 		SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
-		
 	}
 
 	TWeakObjectPtr WeakThis = this;
