@@ -24,6 +24,13 @@
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 #include "UI/WidgetBlueprints/HudComponents/RageBar.h"
 
+FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
+
+struct FFMODSelfRefData
+{
+	TWeakObjectPtr<APlayerCharacter> PlayerPtr;
+};
+
 // Sets default values
 APlayerCharacter::APlayerCharacter()
 {
@@ -414,26 +421,86 @@ void APlayerCharacter::CheckRageFull()
 {
 	bIsRageFull = FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage);
 	if (!bIsRageFull) return;
-	if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
+	// if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
 	if (bIsEnraged) return;
 	
 	OnRageFilled.Broadcast();
-	GetWorldTimerManager().SetTimer(
-		HasRageTimerHandle,
-		this, &APlayerCharacter::EnableRageJitter,
-		RageFullIndicatorFrequency,
-		true);
+	
+	// GetWorldTimerManager().SetTimer(
+	// 	HasRageTimerHandle,
+	// 	this, &APlayerCharacter::EnableRageJitter,
+	// 	RageFullIndicatorFrequency,
+	// 	true);
 
 	RageReadyVFX->Activate();
+	
+	HeartbeatEvent = UFMODBlueprintStatics::PlayEvent2D(
+		GetWorld(),
+		PlayerStats->RageFilledHeartbeatEvent,
+		false);
+	
+	HeartbeatEvent.Instance->start();
+	
+	FFMODSelfRefData* SelfRefData = new FFMODSelfRefData();
+	SelfRefData->PlayerPtr = this;
+	HeartbeatEvent.Instance->setUserData(SelfRefData);
+ 
+	HeartbeatEvent.Instance->setCallback(HeartbeatCallback, FMOD_STUDIO_EVENT_CALLBACK_TIMELINE_MARKER | FMOD_STUDIO_EVENT_CALLBACK_DESTROYED);
 }
 
-void APlayerCharacter::EnableRageJitter()
+FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters)
 {
+	switch (Type)
+	{
+	case FMOD_STUDIO_EVENT_CALLBACK_TIMELINE_MARKER:
+		{
+			FMOD::Studio::EventInstance* Instance = reinterpret_cast<FMOD::Studio::EventInstance*>(Event);
+			FFMODSelfRefData* SelfRefInContext = nullptr;
+			Instance->getUserData(reinterpret_cast<void**>(&SelfRefInContext));
+			
+			FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES* Marker = static_cast<FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES*>(Parameters);
+			FString MarkerName = StringCast<TCHAR>(Marker->name).Get();
+
+			if (MarkerName == "Heartbeat")
+			{
+				TWeakObjectPtr<APlayerCharacter> CopyPlayerPtr = SelfRefInContext->PlayerPtr;
+				
+				AsyncTask(ENamedThreads::Type::GameThread, [SelfRefInContext, CopyPlayerPtr]()
+				{
+					if (CopyPlayerPtr.IsValid())
+					{
+						CopyPlayerPtr->DoHeartbeat();
+					}
+				});
+			}
+			else return FMOD_ERR_DSP_NOTFOUND;
+
+			return FMOD_OK;
+			break;
+		}
+		
+	case FMOD_STUDIO_EVENT_CALLBACK_DESTROYED:
+		{
+			FMOD::Studio::EventInstance* Instance = reinterpret_cast<FMOD::Studio::EventInstance*>(Event);
+			FFMODSelfRefData* SelfRefInContext = nullptr;
+			Instance->getUserData(reinterpret_cast<void**>(&SelfRefInContext));
+
+			delete SelfRefInContext;
+			return FMOD_OK;
+			break;
+		}
+	}
+
+	return FMOD_ERR_INTERNAL;
+}
+
+void APlayerCharacter::DoHeartbeat()
+{
+	GEngine->AddOnScreenDebugMessage(-1, 0.1f, FColor::Red, "Heartbeat");
+
 	// FIXME: am lazy, this is listened to only by self blueprint
 	RageIndicatorFadeIn.Broadcast();
-
-	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
-
+	
 	GetWorldTimerManager().SetTimer(
 		JitterTimerHandle,
 		FTimerDelegate::CreateLambda([this]()
@@ -443,6 +510,24 @@ void APlayerCharacter::EnableRageJitter()
 		}),
 		RageFullIndicatorLength,
 		false);
+	
+	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
+}
+
+void APlayerCharacter::EnableRageJitter()
+{
+	// // FIXME: am lazy, this is listened to only by self blueprint
+	// RageIndicatorFadeIn.Broadcast();
+	//
+	// GetWorldTimerManager().SetTimer(
+	// 	JitterTimerHandle,
+	// 	FTimerDelegate::CreateLambda([this]()
+	// 	{
+	// 		// FIXME: am lazy, this is listened to only by self blueprint
+	// 		RageIndicatorFadeOut.Broadcast();
+	// 	}),
+	// 	RageFullIndicatorLength,
+	// 	false);
 }
 
 bool APlayerCharacter::TryDash()
@@ -497,6 +582,12 @@ void APlayerCharacter::TryUseRage()
 		RageHammerFlamesVFX->Activate(true);
 		RageReadyVFX->Deactivate();
 		RageFlameSFX->Play();
+		
+		if (HeartbeatEvent.Instance)
+		{
+			HeartbeatEvent.Instance->stop(FMOD_STUDIO_STOP_IMMEDIATE);
+			HeartbeatEvent.Instance->release();
+		}
 
 		OnRageUsed.Broadcast();
 	}
