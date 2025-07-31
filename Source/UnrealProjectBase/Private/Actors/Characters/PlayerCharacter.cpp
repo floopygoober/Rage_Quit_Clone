@@ -300,7 +300,7 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 		GetWorld(),
 		ShockwaveParams->ImpactDecalMaterial,
-		FVector(1.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
+		FVector(10.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
 		HitLocation,
 		UpDirection.ToOrientationRotator(),
 		10.0f);
