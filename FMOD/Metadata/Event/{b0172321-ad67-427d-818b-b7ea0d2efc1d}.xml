@@ -59,7 +59,11 @@
 			<destination>{cfe40f71-15c2-4acd-9c32-56c734a18af6}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{16a3c68a-e3e5-4ca0-a6cb-9738bd3154ab}" />
+	<object class="EventAutomatableProperties" id="{16a3c68a-e3e5-4ca0-a6cb-9738bd3154ab}">
+		<property name="maximumDistance">
+			<value>1000</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{fac082d2-b476-4b6a-be4b-91951a1eacce}" />
 	<object class="Timeline" id="{480e8342-2f4e-408d-9307-5189ffe168b5}">
 		<property name="isProxyEnabled">

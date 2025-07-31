@@ -1,0 +1,93 @@
+//Maya Preference 2025 (Release 1)
+//
+//
+
+//
+// The runtime commands referenced by the hotkeys
+//
+//
+// The name commands referenced by the hotkeys
+//
+nameCommand
+	-annotation "dR_viewXrayTGLNameCommand"
+	-sourceType "mel"
+	-command ("dR_viewXrayTGL")
+	dR_viewXrayTGLNameCommand;
+
+nameCommand
+	-annotation "UVOrientShellsNameCommand"
+	-sourceType "mel"
+	-command ("UVOrientShells")
+	UVOrientShellsNameCommand;
+
+nameCommand
+	-annotation "BridgeOrFillNameCommand"
+	-sourceType "mel"
+	-command ("BridgeOrFill")
+	BridgeOrFillNameCommand;
+
+nameCommand
+	-annotation "TogglePolyDisplayEdgesNameCommand"
+	-sourceType "mel"
+	-command ("TogglePolyDisplayEdges")
+	TogglePolyDisplayEdgesNameCommand;
+
+nameCommand
+	-annotation "TogglePolyDisplayHardEdgesColorNameCommand"
+	-sourceType "mel"
+	-command ("TogglePolyDisplayHardEdgesColor")
+	TogglePolyDisplayHardEdgesColorNameCommand;
+
+nameCommand
+	-annotation "TogglePolygonFaceCentersNameCommand"
+	-sourceType "mel"
+	-command ("TogglePolygonFaceCenters")
+	TogglePolygonFaceCentersNameCommand;
+
+nameCommand
+	-annotation "ExportSelectionNameCommand"
+	-sourceType "mel"
+	-command ("ExportSelection")
+	ExportSelectionNameCommand;
+
+//
+// The user hotkeys
+//
+//
+// The hotkey set
+//
+hotkeySet -source "Maya_Default" -current Maya_Hotkeys;
+//
+// The hotkey contexts and hotkeys
+//
+hotkey -keyShortcut "b" -sht -name ("BridgeOrFillNameCommand");
+hotkey -keyShortcut "F1" -name ("TogglePolyDisplayEdgesNameCommand");
+hotkey -keyShortcut "z" -alt -name ("dR_viewXrayTGLNameCommand");
+hotkey -keyShortcut "F2" -name ("TogglePolyDisplayHardEdgesColorNameCommand");
+hotkey -keyShortcut "b" -ctl -alt -name ("");
+hotkey -keyShortcut "k" -releaseName ("");
+hotkey -keyShortcut "b" -sht -releaseName ("");
+hotkey -keyShortcut "e" -ctl -sht -name ("ExportSelectionNameCommand");
+hotkey -keyShortcut "f" -alt -sht -name ("TogglePolygonFaceCentersNameCommand");
+hotkey -keyShortcut "k" -name ("MultiCutToolNameCommand");
+hotkeyCtx -type "Editor" -addClient "hyperGraphPanel";
+hotkeyCtx -type "Editor" -addClient "graphEditor";
+hotkeyCtx -type "Editor" -addClient "timeEditorPanel";
+hotkeyCtx -type "Editor" -addClient "hyperShadePanel";
+hotkeyCtx -type "Editor" -addClient "outlinerPanel";
+hotkeyCtx -type "Editor" -addClient "dopeSheetPanel";
+hotkeyCtx -type "Editor" -addClient "nodeEditorPanel";
+hotkeyCtx -type "Editor" -addClient "polyTexturePlacementPanel";
+hotkey -keyShortcut "o" -sht -name ("UVOrientShellsNameCommand");
+hotkey -keyShortcut "Return" -name ("") -ctxClient "polyTexturePlacementPanel";
+hotkeyCtx -type "Editor" -addClient "posePanel";
+hotkeyCtx -type "Editor" -addClient "profilerPanel";
+hotkeyCtx -type "Editor" -addClient "shapePanel";
+hotkeyCtx -type "Tool" -addClient "texCutContext";
+hotkeyCtx -type "Tool" -addClient "sculptMeshCache";
+hotkeyCtx -type "Tool" -addClient "SymmetrizeUVBrush";
+hotkeyCtx -type "Tool" -addClient "texSculptCacheContext";
+hotkeyCtx -type "Tool" -addClient "bpDraw";
+hotkeyCtx -type "Tool" -addClient "polyCutUV";
+hotkeyCtx -type "Tool" -addClient "xgmIGBrush";
+hotkeyCtx -type "Tool" -addClient "Unfold3DBrush";
