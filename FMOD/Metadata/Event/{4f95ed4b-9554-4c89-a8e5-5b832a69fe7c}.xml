@@ -109,14 +109,20 @@
 	<object class="MixerBusFader" id="{19e5076a-11e1-484c-9f1a-68d853157b8d}" />
 	<object class="MixerBusFader" id="{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}" />
 	<object class="MultibandEqEffect" id="{1f8cb742-b7c4-45a4-86fd-d34de69256b4}">
+		<property name="bypass">
+			<value>true</value>
+		</property>
 		<property name="filterTypeB">
 			<value>14</value>
 		</property>
 		<property name="frequencyA">
-			<value>1068.27954</value>
+			<value>12063.5361</value>
 		</property>
 		<property name="frequencyB">
-			<value>212.238968</value>
+			<value>72.2634354</value>
+		</property>
+		<property name="qualityA">
+			<value>2</value>
 		</property>
 	</object>
 	<object class="SpatialiserEffect" id="{df0fc04d-5038-43a4-a079-bb0a46d8c7ed}" />
