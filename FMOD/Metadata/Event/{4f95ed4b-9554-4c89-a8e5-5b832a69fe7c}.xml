@@ -5,7 +5,7 @@
 			<value>SynthiaVoice</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -59,7 +59,11 @@
 			<destination>{cfe40f71-15c2-4acd-9c32-56c734a18af6}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{6019dcde-ba0f-482c-9c95-a4a22dccf4e0}" />
+	<object class="EventAutomatableProperties" id="{6019dcde-ba0f-482c-9c95-a4a22dccf4e0}">
+		<property name="maximumDistance">
+			<value>10000</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{537d1078-2e12-4677-b1e8-a2d89435b9dc}" />
 	<object class="Timeline" id="{d4b2a9d8-6714-4d65-a56d-5a8453ac42d2}">
 		<property name="isProxyEnabled">
@@ -97,7 +101,6 @@
 		<relationship name="effects">
 			<destination>{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}</destination>
 			<destination>{1f8cb742-b7c4-45a4-86fd-d34de69256b4}</destination>
-			<destination>{df0fc04d-5038-43a4-a079-bb0a46d8c7ed}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5224941b-4804-4379-8739-e55f2491201f}" />
@@ -109,15 +112,20 @@
 	<object class="MixerBusFader" id="{19e5076a-11e1-484c-9f1a-68d853157b8d}" />
 	<object class="MixerBusFader" id="{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}" />
 	<object class="MultibandEqEffect" id="{1f8cb742-b7c4-45a4-86fd-d34de69256b4}">
+		<property name="bypass">
+			<value>true</value>
+		</property>
 		<property name="filterTypeB">
 			<value>14</value>
 		</property>
 		<property name="frequencyA">
-			<value>1068.27954</value>
+			<value>12063.5361</value>
 		</property>
 		<property name="frequencyB">
-			<value>212.238968</value>
+			<value>72.2634354</value>
+		</property>
+		<property name="qualityA">
+			<value>2</value>
 		</property>
 	</object>
-	<object class="SpatialiserEffect" id="{df0fc04d-5038-43a4-a079-bb0a46d8c7ed}" />
 </objects>
