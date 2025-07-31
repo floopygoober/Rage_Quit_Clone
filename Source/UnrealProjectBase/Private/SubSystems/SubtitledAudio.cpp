@@ -158,12 +158,11 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Props->sound = reinterpret_cast<FMOD_SOUND*>(Sound);
 					Props->subsoundIndex = Info.subsoundindex;
 					Sound->getLength(&Context->DurationMS, FMOD_TIMEUNIT_MS);
-					
-					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
 
 					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
-					AsyncTask(ENamedThreads::Type::GameThread, [Context]()
+					AsyncTask(ENamedThreads::Type::GameThread, [=]()
 						{
+							Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
 							Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
 						});
 				}
@@ -190,6 +189,8 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 						Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
 						Context->SubtitledAudioSystem->PlaySubtitledAudioFromQueue();
 					}
+
+					delete Context;
 				});
 
 			break;
@@ -234,13 +235,15 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 		SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
 		
 	}
+
+	TWeakObjectPtr WeakThis = this;
 	
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(
 		SubtitleTimerHandle,
-		FTimerDelegate::CreateLambda([=, this]()
+		FTimerDelegate::CreateLambda([WeakThis, =]()
 		{
-			if (IsValid(this) && SubtitlePlayed.IsBound())
+			if (WeakThis.IsValid() && SubtitlePlayed.IsBound())
 			{
 				SetSubtitleSection(SubtitleIndex + 1, ActiveInstanceUserData);
 			}
