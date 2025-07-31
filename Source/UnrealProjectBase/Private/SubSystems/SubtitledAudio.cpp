@@ -17,6 +17,14 @@ struct FFMODUserData
 	TWeakObjectPtr<USubtitledAudio> SubtitledAudioSystem = nullptr;
 	FMOD::Sound* Sound = nullptr;
 	unsigned DurationMS = 0;
+
+	bool IsValid()
+	{
+		return CoreSystem
+		&& StudioSystem
+		&& SubtitledAudioSystem.IsValid()
+		&& Sound;
+	}
 };
 
 FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
@@ -159,14 +167,13 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Props->subsoundIndex = Info.subsoundindex;
 					Sound->getLength(&Context->DurationMS, FMOD_TIMEUNIT_MS);
 
-					TWeakObjectPtr WeakContext = Context;
 					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
 					AsyncTask(ENamedThreads::Type::GameThread, [=]()
 						{
-							if (WeakContext.IsValid())
+							if (Context)
 							{
-								WeakContext->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
-								WeakContext->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+								Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
+								Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
 							}
 						});
 				}
