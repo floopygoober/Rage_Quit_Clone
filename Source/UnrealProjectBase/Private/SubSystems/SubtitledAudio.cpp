@@ -264,7 +264,11 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 	if (SubtitleStopped.IsBound()) SubtitleStopped.Broadcast();
 
 	// cancel sound
-	if (ActiveAudioComponent.IsValid()) ActiveAudioComponent->Release();
+	if (ActiveAudioComponent.IsValid())
+	{
+		ActiveAudioComponent->Stop();
+		ActiveAudioComponent->Release();
+	}
 	
 	// if (ActiveSubtitledAudioQueueObject.Sound) ActiveSubtitledAudioQueueObject.Sound->release();
 
