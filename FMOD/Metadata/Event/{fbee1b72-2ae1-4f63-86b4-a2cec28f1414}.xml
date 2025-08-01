@@ -103,7 +103,10 @@
 	<object class="MixerBusPanner" id="{c1fad055-102a-42dd-9df8-1c84c0a27fad}" />
 	<object class="SingleSound" id="{03e6b785-a741-4f90-8438-d923500a6d37}">
 		<property name="length">
-			<value>1.5</value>
+			<value>1.4399999999999999</value>
+		</property>
+		<property name="timelockedOffset">
+			<value>0.095244063118091971</value>
 		</property>
 		<property name="pitch">
 			<value>8</value>
