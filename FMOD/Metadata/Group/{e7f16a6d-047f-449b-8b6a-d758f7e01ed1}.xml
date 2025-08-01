@@ -28,6 +28,7 @@
 	<object class="MixerBusEffectChain" id="{cb17f602-df14-4f66-bbdb-39cd9c5686c7}">
 		<relationship name="effects">
 			<destination>{103c33f4-d032-4fc7-bb8e-1df089f2e5a0}</destination>
+			<destination>{c9e114fc-555b-4cc4-8ca6-3174d062672b}</destination>
 			<destination>{34abc085-d07a-4eef-a19d-dd8ca7ab07b7}</destination>
 		</relationship>
 	</object>
@@ -55,13 +56,26 @@
 			<value>2</value>
 		</property>
 	</object>
+	<object class="CompressorEffect" id="{c9e114fc-555b-4cc4-8ca6-3174d062672b}">
+		<property name="threshold">
+			<value>-15.5</value>
+		</property>
+		<relationship name="sidechains">
+			<destination>{87380673-65e8-431f-b30a-07ae77c4f124}</destination>
+			<destination>{0c4e3340-df51-403d-9815-b283cb53d86e}</destination>
+			<destination>{728ada78-f8ea-4165-824e-5aedec0b9885}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{34abc085-d07a-4eef-a19d-dd8ca7ab07b7}" />
 	<object class="AutomationPoint" id="{7942c299-eac1-4c7e-9e83-1bc92d4ca207}">
 		<property name="position">
 			<value>0</value>
 		</property>
 		<property name="value">
-			<value>-51.6666679</value>
+			<value>-80</value>
+		</property>
+		<property name="curveShape">
+			<value>-0.560069382</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{dc1eba78-5ebf-4e03-94d1-7f7464feeaa7}">
@@ -69,7 +83,7 @@
 			<value>1</value>
 		</property>
 		<property name="value">
-			<value>-8</value>
+			<value>0</value>
 		</property>
 	</object>
 </objects>

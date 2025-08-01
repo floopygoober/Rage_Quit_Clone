@@ -72,5 +72,8 @@
 		<property name="value">
 			<value>-80</value>
 		</property>
+		<property name="curveShape">
+			<value>-0.356008351</value>
+		</property>
 	</object>
 </objects>

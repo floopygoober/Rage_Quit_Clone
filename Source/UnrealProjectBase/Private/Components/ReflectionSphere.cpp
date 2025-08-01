@@ -30,15 +30,14 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 	if (APlayerCharacter* Player = Cast<APlayerCharacter>(GetOwner()))
 	{
 		// setup for sphere trace
-		bool DidHit = false;
 		FHitResult HitResult;
-		FCollisionShape TraceCollisionSphere = FCollisionShape::MakeSphere(Player->PlayerStats->ReflectionTraceRadius);
+		const FCollisionShape TraceCollisionSphere = FCollisionShape::MakeSphere(Player->PlayerStats->ReflectionTraceRadius);
 		FCollisionObjectQueryParams ObjQueryParams;
 		ObjQueryParams.AddObjectTypesToQuery(ECC_GameTraceChannel4);
 
-		UCameraComponent* Camera = Player->GetCameraComponent();
-	
-		DidHit = World->SweepSingleByObjectType(
+		const UCameraComponent* Camera = Player->GetCameraComponent();
+
+		const bool DidHit = World->SweepSingleByObjectType(
 			HitResult,
 			Camera->GetComponentLocation(),
 			Camera->GetForwardVector() * 10000 + Camera->GetComponentLocation(),
@@ -52,6 +51,16 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 
 		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);
 
+		// play successful parry sound
+		UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			SuccessfulParrySFX,
+			FTransform(ReflectedActor->GetActorLocation()),
+			true);
+		
+		// broadcast successful parry
+		OnSuccessfulReflect.Broadcast(ReflectedActor->GetActorLocation());
+		
 		// hit pause & vfx
 		Player->GetMesh()->bPauseAnims = true;
 		UGameplayStatics::SetGlobalTimeDilation(World, Player->PlayerStats->ReflectionTimeSlowFactor);
@@ -84,7 +93,7 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 	}
 	else
 	{
-		FRotator ReflectRotation = ReflectedActor->GetActorRotation().GetInverse();
+		const FRotator ReflectRotation = ReflectedActor->GetActorRotation().GetInverse();
 		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);
 	}
 }
