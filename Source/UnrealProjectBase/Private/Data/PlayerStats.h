@@ -77,7 +77,7 @@ public:
     float DefaultBreakingFrictionFactor = 0.8f;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
-    float FootstepIncrementTime = 0.5f;
+    float FootstepIncrementDistSqr = 20000000.0f;
 	
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
