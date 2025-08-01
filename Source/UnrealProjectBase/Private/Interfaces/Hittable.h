@@ -24,4 +24,9 @@ class IHittable
 public:
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
 	void OnHit(FVector HitLocation);
+	virtual void OnHit_Implementation(FVector HitLocation);
 };
+
+inline void IHittable::OnHit_Implementation(FVector HitLocation)
+{
+}

@@ -4,7 +4,6 @@
 #include "ShieldComponent.h"
 
 #include "FMODBlueprintStatics.h"
-#include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
@@ -26,7 +25,6 @@ UShieldComponent::UShieldComponent()
 
 	//link onhit to launchplayer
 	OnComponentHit.AddUniqueDynamic(this, &UShieldComponent::LaunchPlayer);
-
 }
 
 void UShieldComponent::BeginPlay()
@@ -38,30 +36,17 @@ void UShieldComponent::BeginPlay()
 	{
 		if (UHealthComponent* ExistingHealth = Owner->FindComponentByClass<UHealthComponent>(); !ExistingHealth)
 		{
-			// Dynamically add UHealthComponent at runtime
+			// dynamically add UHealthComponent at runtime
 			if (UHealthComponent* NewHealth = NewObject<UHealthComponent>(Owner))
 			{
 				NewHealth->RegisterComponent();
-				Owner->AddInstanceComponent(NewHealth); // Optional: for editor/serialization visibility
+				Owner->AddInstanceComponent(NewHealth);
 			}
 		}
 		
 		Health = Cast<UHealthComponent>(GetOwner()->GetComponentByClass(UHealthComponent::StaticClass()));
 		Health->SetOneSave(true);
 
-		// if (UNiagaraComponent* ExistingShieldDownVFXComponent = Owner->FindComponentByClass<UNiagaraComponent>(); !ExistingShieldDownVFXComponent)
-		// {
-		// 	// Dynamically add UHealthComponent at runtime
-		// 	if (UNiagaraComponent* NewShieldDownVFXComponent = NewObject<UNiagaraComponent>(Owner))
-		// 	{
-		// 		NewShieldDownVFXComponent->RegisterComponent();
-		// 		Owner->AddInstanceComponent(NewShieldDownVFXComponent); // Optional: for editor/serialization visibility
-		// 	}
-		// }
-		//
-		// ShieldDownVFXComponent = Cast<UNiagaraComponent>(GetOwner()->GetComponentByClass(UNiagaraComponent::StaticClass()));
-		// ShieldDownVFXComponent->SetAutoActivate(false);
-		
 		// Create dynamic material instance, set
 		if (!ShieldMaterialDynamicInstance)
 		{
@@ -79,7 +64,21 @@ void UShieldComponent::BeginPlay()
 
 void UShieldComponent::UpdateShieldValue(const float NewHealth)
 {
-	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("IsFlashing"), NewHealth != Health->GetMaxHealth());
+	const bool bIsMaxHP = NewHealth == Health->GetMaxHealth();
+	
+	ShieldMaterialDynamicInstance->SetScalarParameterValue(FName("IsFlashing"), !bIsMaxHP);
+
+	if (!bIsMaxHP)
+	{
+		if (ShieldDamageSound)
+		{
+			UFMODBlueprintStatics::PlayEventAtLocation(
+				GetWorld(),
+				ShieldDamageSound,
+				FTransform(GetComponentLocation()),
+				true);
+		}
+	}
 }
 
 void UShieldComponent::BreakShield()
