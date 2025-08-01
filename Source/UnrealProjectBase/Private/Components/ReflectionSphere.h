@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODBlueprintStatics.h"
 #include "Components/SphereComponent.h"
 #include "ReflectionSphere.generated.h"
 
@@ -24,10 +25,25 @@ public:
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Parry")
 	TObjectPtr<UFMODEvent> SuccessfulParrySFX; 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Parry")
+	TObjectPtr<UFMODEvent> StartParrySFX; 
 	
 	UPROPERTY(BlueprintAssignable, Category = "Parry")
 	FOnSuccessfulReflect OnSuccessfulReflect;
+
+	UFUNCTION(BlueprintCallable, Category = "Parry")
+	void EnableParry()
+	{
+		SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		UFMODBlueprintStatics::PlayEvent2D(GetWorld(), StartParrySFX, true);
+	}
 	
+	UFUNCTION(BlueprintCallable, Category = "Parry")
+	void DisableParry()
+	{
+		SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+
 	UFUNCTION(BlueprintCallable)
 	void TryReflectActor(AActor* ReflectedActor);
 };
