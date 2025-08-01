@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{75c39ce4-7e80-471a-bf09-f3731a5e6338}">
+		<property name="name">
+			<value>EnemySFX</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{0f262f3b-572f-4268-8f91-1eb3caa69cc5}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{d1b57ff3-73ec-4929-93bb-21e0b672379e}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{0f262f3b-572f-4268-8f91-1eb3caa69cc5}">
+		<relationship name="effects">
+			<destination>{91774ee7-8d91-4291-bbb0-4ba1fff22966}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{d1b57ff3-73ec-4929-93bb-21e0b672379e}" />
+	<object class="MixerBusFader" id="{91774ee7-8d91-4291-bbb0-4ba1fff22966}" />
+</objects>

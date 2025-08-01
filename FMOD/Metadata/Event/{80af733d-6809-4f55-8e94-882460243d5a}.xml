@@ -56,7 +56,7 @@
 			<destination>{185a5ca4-23e0-4685-93c6-5302ddf75d46}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{544688c5-a056-470d-b842-53a663676a3e}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{a6e80c45-29bf-4b97-a582-c059401087f0}">
@@ -183,7 +183,6 @@
 		<property name="start">
 			<value>7</value>
 		</property>
-		<property name="name" />
 		<relationship name="audioFile">
 			<destination>{a39c63db-71f6-4aa4-bae1-6ca38ba5b705}</destination>
 		</relationship>
