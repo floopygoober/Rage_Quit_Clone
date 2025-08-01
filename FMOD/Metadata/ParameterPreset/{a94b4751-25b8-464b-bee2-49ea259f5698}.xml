@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{a94b4751-25b8-464b-bee2-49ea259f5698}">
+		<property name="name">
+			<value>PartyTime</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{add51001-0701-4827-b24e-a0023418c023}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{add51001-0701-4827-b24e-a0023418c023}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>
