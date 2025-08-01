@@ -49,7 +49,6 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	float VelocitySlowOnFirstHit = 0.05;
-	
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
 	TSubclassOf<UCameraShakeBase> FirstHitCameraShake;
@@ -76,6 +75,9 @@ public:
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DefaultBreakingFrictionFactor = 0.8f;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
+    float FootstepIncrementTime = 1.0f;
 	
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")

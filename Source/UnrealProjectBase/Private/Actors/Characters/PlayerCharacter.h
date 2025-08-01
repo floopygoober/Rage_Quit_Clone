@@ -189,8 +189,6 @@ protected:
 #pragma region FUNCTIONS
 	UFUNCTION()
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams);
-	UFUNCTION()
-	void EnableRageJitter();
 
 public:
 	UFUNCTION()
