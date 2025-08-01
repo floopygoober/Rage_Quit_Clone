@@ -5,7 +5,7 @@
 			<value>PartyMusic</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{b00347c0-da15-40be-b602-1a97847887a1}</destination>
@@ -56,7 +56,11 @@
 			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{91480cf8-9f95-4206-8bdd-f0604f199e22}" />
+	<object class="EventAutomatableProperties" id="{91480cf8-9f95-4206-8bdd-f0604f199e22}">
+		<property name="maximumDistance">
+			<value>40</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{a41dea08-64c2-43b2-9b18-53efa57044db}" />
 	<object class="GroupTrack" id="{dbcad01c-3c65-4908-9a40-3a957c141198}">
 		<relationship name="modules">
@@ -130,6 +134,7 @@
 	<object class="MixerBusEffectChain" id="{89e662a9-30ca-4f63-8858-141a425234d7}">
 		<relationship name="effects">
 			<destination>{ca5c82d5-d308-451f-bbe8-6354d148defc}</destination>
+			<destination>{b080bc39-15a0-48e3-b1b3-aa883fb0868c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{26f0afe7-5f56-458b-b710-92341a915c90}" />
@@ -141,5 +146,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{94c7bbda-9af3-4fdd-99b3-b97133faab0a}" />
 	<object class="MixerBusFader" id="{ca5c82d5-d308-451f-bbe8-6354d148defc}" />
+	<object class="SpatialiserEffect" id="{b080bc39-15a0-48e3-b1b3-aa883fb0868c}" />
 	<object class="MixerBusFader" id="{e3f7725d-9cce-42f0-9542-fc8b3e59ca55}" />
 </objects>
