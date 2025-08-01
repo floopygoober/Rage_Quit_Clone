@@ -54,7 +54,7 @@
 			<destination>{d4c3faab-01a0-4119-99eb-9f77ce7295a7}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{8a247111-205b-4d28-86a2-4e29e22d2faa}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{d2f3171a-5d82-4e45-a37a-130ae415195f}" />
@@ -140,7 +140,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{cdd5fb27-5dd2-414b-bfa4-fc0b66d8fff6}">
 		<property name="volume">
-			<value>-25</value>
+			<value>-80</value>
 		</property>
 		<property name="name">
 			<value>Audio 2</value>

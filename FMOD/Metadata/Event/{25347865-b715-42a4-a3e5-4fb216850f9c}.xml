@@ -54,7 +54,7 @@
 			<destination>{46a31f66-1bbb-4f23-a739-698c8b196f14}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{41da52fc-3601-4e8a-88a0-4c9df818a97d}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{d4f09cd6-f66d-4e6a-8ed1-faff506b06e7}" />
@@ -102,7 +102,6 @@
 		<property name="length">
 			<value>1.1627291666666666</value>
 		</property>
-		<property name="name" />
 		<relationship name="sounds">
 			<destination>{8f2ac8b9-23d4-484d-98f0-76780aa6bde6}</destination>
 			<destination>{e84ec08c-4e04-4702-91f8-26d1e31a2310}</destination>
@@ -131,7 +130,6 @@
 		<property name="timelockedOffset">
 			<value>0.42000000000000004</value>
 		</property>
-		<property name="name" />
 		<relationship name="audioFile">
 			<destination>{d133b639-0ed7-4a2c-adc3-acc21741af27}</destination>
 		</relationship>
