@@ -316,7 +316,7 @@
 	<object class="MixerBusFader" id="{eca9bcaa-ff91-4c93-9cc3-7bceab47b5b3}" />
 	<object class="AutomationCurve" id="{0942f360-a3fd-4373-acf1-afec2e30a3d9}">
 		<relationship name="parameter">
-			<destination>{a7b0398f-3470-4a5e-b14a-deb808f9b22e}</destination>
+			<destination>{fe0261f1-bd51-40d3-8377-ba06e98fb855}</destination>
 		</relationship>
 		<relationship name="automationPoints">
 			<destination>{67899c79-7967-4e62-9d2c-17c54f9e783a}</destination>
@@ -334,7 +334,7 @@
 	</object>
 	<object class="AutomationPoint" id="{81c1fab7-2471-405a-a291-401e58fed6f3}">
 		<property name="position">
-			<value>1</value>
+			<value>0.5</value>
 		</property>
 		<property name="value">
 			<value>0</value>
