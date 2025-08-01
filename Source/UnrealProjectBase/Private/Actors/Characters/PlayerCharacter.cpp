@@ -15,6 +15,7 @@
 #include "Controllers/CustomPlayerController.h"
 #include "Data/Attacks/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Interfaces/Hittable.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Materials/MaterialParameterCollection.h"
@@ -200,6 +201,11 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
 			DoShockwave(Hit.ImpactNormal, Hit.ImpactPoint, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
+
+			if (OtherActor->Implements<UHittable>())
+			{
+				IHittable::Execute_OnHit(OtherActor, Hit.ImpactPoint);
+			}
 		}
 	}
 }
@@ -458,7 +464,7 @@ FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_
 			{
 				TWeakObjectPtr<APlayerCharacter> CopyPlayerPtr = SelfRefInContext->PlayerPtr;
 				
-				AsyncTask(ENamedThreads::Type::GameThread, [SelfRefInContext, CopyPlayerPtr]()
+				AsyncTask(ENamedThreads::Type::GameThread, [CopyPlayerPtr]()
 				{
 					if (CopyPlayerPtr.IsValid())
 					{
@@ -505,22 +511,6 @@ void APlayerCharacter::DoHeartbeat()
 		false);
 	
 	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
-}
-
-void APlayerCharacter::EnableRageJitter()
-{
-	// // FIXME: am lazy, this is listened to only by self blueprint
-	// RageIndicatorFadeIn.Broadcast();
-	//
-	// GetWorldTimerManager().SetTimer(
-	// 	JitterTimerHandle,
-	// 	FTimerDelegate::CreateLambda([this]()
-	// 	{
-	// 		// FIXME: am lazy, this is listened to only by self blueprint
-	// 		RageIndicatorFadeOut.Broadcast();
-	// 	}),
-	// 	RageFullIndicatorLength,
-	// 	false);
 }
 
 bool APlayerCharacter::TryDash()
