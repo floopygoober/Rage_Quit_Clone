@@ -5,7 +5,7 @@
 			<value>PlayerFootsteps</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{cb39abc0-52bd-4fd0-bb56-83b88fe17a37}</destination>
@@ -41,6 +41,9 @@
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{44910e04-5b0e-4d18-b897-22b7811a420b}">
+		<relationship name="automationTracks">
+			<destination>{302d8748-e3d5-44db-8c6e-b71e41349f5f}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{9c7547b4-b2ce-4f09-b0f2-335b87a02e40}</destination>
 		</relationship>
@@ -80,6 +83,11 @@
 		</relationship>
 		<relationship name="mixer">
 			<destination>{6dda4b98-26f7-47b5-af18-81353d978f46}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationTrack" id="{302d8748-e3d5-44db-8c6e-b71e41349f5f}">
+		<relationship name="automator">
+			<destination>{f571ea2c-4ec2-48f7-bee9-4c632da75158}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{703f8333-67bd-4a4c-aa81-0a0afeab7293}">
@@ -123,9 +131,23 @@
 	<object class="MixerBusEffectChain" id="{ed96d295-f0fa-43ab-b2ff-19514f42f854}">
 		<relationship name="effects">
 			<destination>{cc09e54d-0cfd-4c59-8dfb-3e69170b6085}</destination>
+			<destination>{1b426545-f55c-4284-a7d0-b75d7b045441}</destination>
 		</relationship>
 	</object>
-	<object class="MixerBusPanner" id="{80916eef-4d2a-436b-bb9d-9d9dda42c7d0}" />
+	<object class="MixerBusPanner" id="{80916eef-4d2a-436b-bb9d-9d9dda42c7d0}">
+		<property name="surroundPanDirection">
+			<value>-34</value>
+		</property>
+		<property name="surroundPanExtent">
+			<value>88.6198044</value>
+		</property>
+		<property name="surroundLFELevel">
+			<value>-4</value>
+		</property>
+		<relationship name="automators">
+			<destination>{bbd6e30b-dc47-4906-b1c2-a5432dca1ff9}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{7c986156-a9a1-4fb4-8804-c693555ee0ab}" />
 	<object class="RandomizerModulator" id="{04339f3b-eb94-4fda-a0ad-e075b0cf7caa}">
 		<property name="nameOfPropertyBeingModulated">
@@ -197,5 +219,31 @@
 	</object>
 	<object class="MixerBusPanner" id="{17cc9457-efa3-4925-96fc-c4ed28b8f4f3}" />
 	<object class="MixerBusFader" id="{cc09e54d-0cfd-4c59-8dfb-3e69170b6085}" />
+	<object class="PannerEffect" id="{1b426545-f55c-4284-a7d0-b75d7b045441}">
+		<property name="overridingOutputFormat">
+			<value>1</value>
+		</property>
+		<relationship name="automators">
+			<destination>{f571ea2c-4ec2-48f7-bee9-4c632da75158}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{bbd6e30b-dc47-4906-b1c2-a5432dca1ff9}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>surroundPanDirection</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{6b479c38-f358-4fc4-85f8-8a135a49381f}" />
+	<object class="Automator" id="{f571ea2c-4ec2-48f7-bee9-4c632da75158}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>stereoPan</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{9b44c275-862c-4c61-aa56-4ab866689d88}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{9b44c275-862c-4c61-aa56-4ab866689d88}">
+		<relationship name="parameter">
+			<destination>{2c810167-3d93-4c59-8c30-24d17b7be7ca}</destination>
+		</relationship>
+	</object>
 </objects>
