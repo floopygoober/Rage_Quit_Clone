@@ -52,6 +52,16 @@ void UReflectionSphere::TryReflectActor(AActor* ReflectedActor)
 
 		if (GetOwner()) IReflectable::Execute_Reflect(ReflectedActor, GetOwner(), ReflectRotation);
 
+		// play successful parry sound
+		UFMODBlueprintStatics::PlayEventAtLocation(
+			GetWorld(),
+			SuccessfulParrySFX,
+			FTransform(ReflectedActor->GetActorLocation()),
+			true);
+		
+		// broadcast successful parry
+		OnSuccessfulReflect.Broadcast(ReflectedActor->GetActorLocation());
+		
 		// hit pause & vfx
 		Player->GetMesh()->bPauseAnims = true;
 		UGameplayStatics::SetGlobalTimeDilation(World, Player->PlayerStats->ReflectionTimeSlowFactor);
