@@ -5,7 +5,7 @@
 			<value>PlayerFootsteps</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{cb39abc0-52bd-4fd0-bb56-83b88fe17a37}</destination>
@@ -123,6 +123,7 @@
 	<object class="MixerBusEffectChain" id="{ed96d295-f0fa-43ab-b2ff-19514f42f854}">
 		<relationship name="effects">
 			<destination>{cc09e54d-0cfd-4c59-8dfb-3e69170b6085}</destination>
+			<destination>{959ef083-d21a-4497-bf11-eb34d956ab7f}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{80916eef-4d2a-436b-bb9d-9d9dda42c7d0}" />
@@ -197,5 +198,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{17cc9457-efa3-4925-96fc-c4ed28b8f4f3}" />
 	<object class="MixerBusFader" id="{cc09e54d-0cfd-4c59-8dfb-3e69170b6085}" />
+	<object class="SpatialiserEffect" id="{959ef083-d21a-4497-bf11-eb34d956ab7f}" />
 	<object class="MixerBusFader" id="{6b479c38-f358-4fc4-85f8-8a135a49381f}" />
 </objects>
