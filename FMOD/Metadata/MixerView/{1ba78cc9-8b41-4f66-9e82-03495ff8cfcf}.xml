@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{1ba78cc9-8b41-4f66-9e82-03495ff8cfcf}">
+		<property name="name">
+			<value>Voice</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{8a247111-205b-4d28-86a2-4e29e22d2faa}</destination>
+			<destination>{5a8c6497-1ec1-47bc-b7ce-a90136f0a95e}</destination>
+			<destination>{8e63ca59-17f1-404c-a992-bc3818a967db}</destination>
+			<destination>{65d90b18-480e-4503-b252-f2e18e9413db}</destination>
+			<destination>{624df206-3571-4de2-99d7-56b2d3fd6e9c}</destination>
+			<destination>{a74decb6-ff1d-4576-bdd9-c1fed1f13208}</destination>
+			<destination>{a504ffc0-3472-4882-a23d-21b0c61dcc59}</destination>
+			<destination>{f920ef7c-4178-4987-97d8-1002b42d73fd}</destination>
+			<destination>{e75025ad-3abf-452f-a082-38bffd889bb6}</destination>
+			<destination>{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}</destination>
+			<destination>{12f5ec94-cb6c-4bda-b429-29f11de77067}</destination>
+			<destination>{3bf59bde-78ae-4a26-8603-424378304b15}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+	</object>
+</objects>
