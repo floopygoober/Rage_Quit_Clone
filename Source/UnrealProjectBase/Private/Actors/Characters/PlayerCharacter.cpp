@@ -464,7 +464,7 @@ FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_
 			{
 				TWeakObjectPtr<APlayerCharacter> CopyPlayerPtr = SelfRefInContext->PlayerPtr;
 				
-				AsyncTask(ENamedThreads::Type::GameThread, [SelfRefInContext, CopyPlayerPtr]()
+				AsyncTask(ENamedThreads::Type::GameThread, [CopyPlayerPtr]()
 				{
 					if (CopyPlayerPtr.IsValid())
 					{
