@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{5910803a-f237-45b3-9561-38ed71da3614}">
+		<property name="name">
+			<value>EnemySFX</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{75c39ce4-7e80-471a-bf09-f3731a5e6338}</destination>
+			<destination>{f8f407db-2d7e-46b6-b2f8-d55ee6da5a11}</destination>
+			<destination>{46d66593-3261-4959-9b61-1b56c9b36a4f}</destination>
+			<destination>{eeecd9c6-5855-4c29-bdee-e53378b9a389}</destination>
+			<destination>{f153b2b0-f544-4b9e-8ca8-59b6b6cdda7b}</destination>
+			<destination>{38f8fac8-f709-4e96-a5b5-3f42ea4a8975}</destination>
+			<destination>{cb7e5f29-4bd1-4a18-8fdf-a0fff2eafec0}</destination>
+			<destination>{ce096f85-15ac-419f-a4f7-225b39b400b6}</destination>
+			<destination>{fa94a934-a947-4d3a-bf65-e478ad6ab7a7}</destination>
+			<destination>{62c61917-1b9c-4444-b73f-19759d5d3114}</destination>
+			<destination>{78980530-161e-4822-ad90-6c6aded28fa9}</destination>
+			<destination>{0add0ff8-edda-474b-a7e9-017071d03d99}</destination>
+			<destination>{48a7e815-638a-4ec6-9bad-45eea55f6e66}</destination>
+			<destination>{e6bbe35d-ab6d-4b9f-993c-42b340b1a25a}</destination>
+			<destination>{a4cc1fc9-ff6e-4c0e-b88a-a6fb4c99d241}</destination>
+			<destination>{f17b43a6-3a3d-46d3-b13f-dfd533955b75}</destination>
+			<destination>{3f6cea16-e7c6-4ac4-8159-af6d4e5311c2}</destination>
+			<destination>{60f439a5-dbda-465a-a82a-3c8d8fda6a3d}</destination>
+			<destination>{048553e4-daac-4edb-ba54-de046c2e2eb7}</destination>
+			<destination>{cc180632-1f7e-40dc-90c0-d69bd2376686}</destination>
+			<destination>{d98dc243-9853-489e-ba76-4ae9285142e9}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+	</object>
+</objects>

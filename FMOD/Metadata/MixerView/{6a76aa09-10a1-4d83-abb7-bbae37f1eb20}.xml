@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{6a76aa09-10a1-4d83-abb7-bbae37f1eb20}">
+		<property name="name">
+			<value>Music</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}</destination>
+			<destination>{6fe0f967-3fdc-461f-8b39-bb6b4984da1b}</destination>
+			<destination>{765bdddb-37e3-49ca-ba71-564c571f5644}</destination>
+			<destination>{fdf8ba58-5a1c-4a64-ae4e-9b44fc294522}</destination>
+			<destination>{6daefe6c-88e3-4c52-a853-1bfca2954b94}</destination>
+			<destination>{4aad18a4-7248-4f5e-b51c-c173bfd9410b}</destination>
+			<destination>{776cdcd3-9062-4853-a730-dc8c96142d88}</destination>
+			<destination>{5eefeb41-8d96-4bb3-826d-95d3030ea479}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+	</object>
+</objects>

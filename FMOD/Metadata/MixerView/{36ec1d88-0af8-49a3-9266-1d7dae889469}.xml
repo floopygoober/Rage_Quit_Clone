@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{36ec1d88-0af8-49a3-9266-1d7dae889469}">
+		<property name="name">
+			<value>Environment</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{fef1b0fb-a69d-423c-87be-43597398aa8c}</destination>
+			<destination>{bd0bddf2-f773-4e7f-a2ec-85b86206e443}</destination>
+			<destination>{a6f19094-d6da-4d09-974b-c699fa472f49}</destination>
+			<destination>{91912c7e-d74d-4a97-aaf4-09088657d19a}</destination>
+			<destination>{a35b27e3-6f6f-4360-91d5-35790b071bb2}</destination>
+			<destination>{98cd6c71-c76a-4f3a-8957-453236431d32}</destination>
+			<destination>{5b577843-ad85-4dcc-99fb-1d3bb7ad46b1}</destination>
+			<destination>{ecf7de52-4729-4d44-abd9-385ea762bcf2}</destination>
+			<destination>{322c4f10-5548-4faa-a3b8-353721143c46}</destination>
+			<destination>{d54c7ddd-10da-4d0c-9e71-809fe035a417}</destination>
+			<destination>{7a827c0c-cd05-406a-9cad-3d58a6ad9223}</destination>
+			<destination>{9558cd9f-d976-4dfc-bea9-2eed290659c6}</destination>
+			<destination>{e8356de0-c1fc-46e9-bf7d-4411475db9e1}</destination>
+			<destination>{24d9843c-0712-4f1f-ba5c-a6baeb3ff7a5}</destination>
+			<destination>{7361a5a1-f367-4bb2-9c46-418ea9dd22f5}</destination>
+			<destination>{3ca65fc3-96d7-4899-b1cf-4ebd3c24944c}</destination>
+			<destination>{ea669593-c55b-44f8-928a-07562e1bcb6d}</destination>
+			<destination>{8efb0ba3-ce78-4294-90c3-3ab4374c6b04}</destination>
+			<destination>{dde7a1e8-154c-40bf-8653-31d2d24a9156}</destination>
+			<destination>{c59f8d53-e291-4541-aaa8-a49830b3706e}</destination>
+			<destination>{2aed2217-e49f-4623-aa5b-9b8c0599b321}</destination>
+			<destination>{1c176bb9-c5b7-4c27-8b90-7484a88199b9}</destination>
+			<destination>{1b6355e2-24f2-4e11-b531-ae389b492b88}</destination>
+			<destination>{b53a5b0a-b5ec-4cc4-b58a-5f9e8b905fc3}</destination>
+			<destination>{5b0ce95b-37f9-4f43-a7b2-d6a0c2aa919b}</destination>
+			<destination>{6aa0f8a4-2985-42a5-aeeb-5b0f1be7a060}</destination>
+			<destination>{4f45206c-6726-41f3-a100-f2fe6416f891}</destination>
+			<destination>{1e7b4e6d-dfc0-47aa-9ce4-bd0179493d11}</destination>
+			<destination>{357091cb-20b7-4cad-a4b9-b16c63315b34}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -100,13 +100,14 @@ public:
 	FSubtitlePlayed SubtitlePlayed;
 	UPROPERTY(BlueprintAssignable, Category = "Subtitled Audio")
 	FSubtitleEvent SubtitleStopped;
+	
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	
 private:
 
 	TWeakObjectPtr<UFMODAudioComponent> ActiveAudioComponent;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
-	
+	TQueue<FSubtitleTableRow> RecentlySpokenLines;
 	FTimerHandle SubtitleTimerHandle;
 
 	// FIXME: link to actual settings
