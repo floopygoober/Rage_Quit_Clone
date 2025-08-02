@@ -70,14 +70,14 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float ChargingMoveSpeedMult = 0.5f;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float FootstepIncrementDistSqr = 150000.0f;
+	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DashVelocity = 2000.0f;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DefaultBreakingFrictionFactor = 0.8f;
-	
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
-    float FootstepIncrementDistSqr = 20000000.0f;
 	
     // Rage
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Rage")
