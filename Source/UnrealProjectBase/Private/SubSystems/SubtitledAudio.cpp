@@ -6,6 +6,7 @@
 #include "FMODBlueprintStatics.h"
 #include "fmod_errors.h"
 #include "NiagaraScript.h"
+#include "Data/SubtitleConfig.h"
 #include "Data/SubtitleTableRow.h"
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
@@ -18,7 +19,7 @@ struct FFMODUserData
 	FMOD::Sound* Sound = nullptr;
 	unsigned DurationMS = 0;
 
-	bool IsValid()
+	bool IsValid() const
 	{
 		return CoreSystem
 		&& StudioSystem
@@ -29,30 +30,45 @@ struct FFMODUserData
 
 FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
 
-void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue)
+USubtitledAudio::USubtitledAudio() : ActiveSubtitledAudioQueueObject()
 {
-	if (!bVoiceLinesEnabled) return;
+	// FIXME: set path
+	static ConstructorHelpers::FObjectFinder<USubtitleConfig> Config(TEXT("/Game/Game/Data/Configs/SubtitleConfig"));
+	if (Config.Succeeded())
+	{
+		SubtitleConfig = Config.Object;
+	}
+}
+
+bool USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue)
+{
+	if (!bVoiceLinesEnabled) return false;
 	
 	if (!SubtitledAudioQueueObject.SoundDataTable)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundDataTable invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	if (SubtitledAudioQueueObject.LineName.IsNone())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "LineName empty in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	if (!SubtitledAudioQueueObject.TargetActor.IsValid())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "AttachmentActor is invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	SubtitledAudioQueueObject.SpeakerComponent = Cast<USpeakerComponent>(SubtitledAudioQueueObject.TargetActor->GetComponentByClass(USpeakerComponent::StaticClass()));
 	if (!SubtitledAudioQueueObject.SpeakerComponent.IsValid())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SpeakerComponent is invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
+	}
+
+	if (RecentlySpokenLines.Contains(SubtitledAudioQueueObject.LineName))
+	{
+		return false;
 	}
 	
 	if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
@@ -61,10 +77,12 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		CancelActiveAudioAndSubtitles();
 	}
 
-	if (!bAddsToQueue && !SubtitledAudioQueue.IsEmpty()) return;
+	if (!bAddsToQueue && !SubtitledAudioQueue.IsEmpty()) return false;
 	
 	SubtitledAudioQueue.Enqueue(SubtitledAudioQueueObject);
 	PlaySubtitledAudioFromQueue();
+
+	return true;
 }
 
 void USubtitledAudio::PlaySubtitledAudioFromQueue()
@@ -119,6 +137,9 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
+
+		// add to recently spoken lines queue
+		RecentlySpokenLines.Enqueue(ActiveSubtitledAudioQueueObject.LineName);
 	}
 }
 
