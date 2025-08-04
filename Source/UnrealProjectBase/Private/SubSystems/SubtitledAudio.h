@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/RichTextBlock.h"
 #include "Components/SpeakerComponent.h"
 #include "Data/SubtitleConfig.h"
 #include "Data/SubtitleTableRow.h"
@@ -43,8 +44,8 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FString NameOfSpeaker;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	FSlateFontInfo SubtitleFont;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio", meta = (RowType="/Script/UMG.RichTextStyleRow"))
+	TObjectPtr<UDataTable> SubtitleFontStylesheet;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;

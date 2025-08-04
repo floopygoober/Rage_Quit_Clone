@@ -62,8 +62,8 @@ public:
 	FString RobotName;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	TObjectPtr<UDataTable> DataTable;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
-	FSlateFontInfo RobotFont;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice", meta = (RowType="/Script/UMG.RichTextStyleRow"))
+	TObjectPtr<UDataTable> RobotRichTextStylesheet;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
 	float DeathLineAttemptChance = 0.1f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Voice")
