@@ -500,8 +500,6 @@ FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_
 
 void APlayerCharacter::DoHeartbeat()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 0.1f, FColor::Red, "Heartbeat");
-
 	// FIXME: am lazy, this is listened to only by self blueprint
 	RageIndicatorFadeIn.Broadcast();
 	
@@ -576,6 +574,8 @@ void APlayerCharacter::TryUseRage()
 			HeartbeatEvent.Instance->stop(FMOD_STUDIO_STOP_IMMEDIATE);
 			HeartbeatEvent.Instance->release();
 		}
+
+		RageIndicatorFadeIn.Broadcast();
 
 		OnRageUsed.Broadcast();
 	}
