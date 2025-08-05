@@ -5,7 +5,7 @@
 			<value>RQ_UI_Volume_CheckPause_Music</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{8f860a03-837e-4e9b-8326-a16cbdc8caee}</destination>
@@ -60,7 +60,7 @@
 	<object class="MarkerTrack" id="{0d1f1ff2-68bb-4609-89fe-2b0d1e0711de}" />
 	<object class="GroupTrack" id="{14923fc0-80b0-4d4f-b5c2-78dac83c7db2}">
 		<relationship name="modules">
-			<destination>{98d2d25b-2751-42da-bdd2-2660f41a7918}</destination>
+			<destination>{4ea48af1-4cba-4e73-9f9c-01038598be72}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{46bfc055-80b3-4a8e-a47a-4c325573020e}</destination>
@@ -68,7 +68,7 @@
 	</object>
 	<object class="Timeline" id="{d3a4e30d-e36f-4b65-ba3a-679cdfbd1df2}">
 		<relationship name="modules">
-			<destination>{98d2d25b-2751-42da-bdd2-2660f41a7918}</destination>
+			<destination>{4ea48af1-4cba-4e73-9f9c-01038598be72}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{09258592-7b4e-4e40-867f-2546879eba72}">
@@ -88,12 +88,12 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{a534be58-1316-4c3a-ac9c-3b057dea16cc}" />
-	<object class="SingleSound" id="{98d2d25b-2751-42da-bdd2-2660f41a7918}">
+	<object class="SingleSound" id="{4ea48af1-4cba-4e73-9f9c-01038598be72}">
 		<property name="length">
-			<value>0.43266666666666664</value>
+			<value>0.90000000000000002</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{0ab7939b-f2f8-4e66-a92e-e34c6163caf6}</destination>
+			<destination>{25a41113-e7bc-4ad3-b736-b5721a762ce7}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{46bfc055-80b3-4a8e-a47a-4c325573020e}">
