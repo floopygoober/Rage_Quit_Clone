@@ -5,9 +5,9 @@
 #include "CoreMinimal.h"
 #include "Actors/BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
-#include "NiagaraComponent.h"
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
+#include "GeometryCollection/GeometryCollectionObject.h"
 #include "Pushable.generated.h"
 
 class UMultiNiagaraComponent;
@@ -51,6 +51,9 @@ public:
 	float MinDownAngleToHit = 10.0f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Tunables")
 	int PushableHealth = 1;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Tunables")
+	TSubclassOf<AActor> PrinterGC_BP;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "DONT TOUCH FOR NOW")
 	UClass* ImpactClass;
