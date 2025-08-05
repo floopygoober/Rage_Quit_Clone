@@ -339,13 +339,18 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchVelocity.Z = 0;
 		
 		LaunchCharacter(LaunchVelocity, true, true);
-		
+
+		TWeakObjectPtr WeakThis = this;
 		FTimerHandle TimerHandle;
 		GetWorldTimerManager().SetTimer(
 			TimerHandle,
-			FTimerDelegate::CreateLambda([this]()
+			FTimerDelegate::CreateLambda([WeakThis]()
 			{
-				if (GetCharacterMovement()) GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
+				if (WeakThis.IsValid()
+					&& WeakThis->GetCharacterMovement())
+				{
+					WeakThis->GetCharacterMovement()->BrakingFrictionFactor = WeakThis->PlayerStats->DefaultBreakingFrictionFactor;
+				}
 			}),
 			0.2f,
 			false);
