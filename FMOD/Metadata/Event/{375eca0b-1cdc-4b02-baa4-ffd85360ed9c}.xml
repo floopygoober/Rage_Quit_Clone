@@ -106,7 +106,7 @@
 	<object class="MixerBusPanner" id="{ee0dff3b-c8be-435d-9539-e9ebd3b22901}" />
 	<object class="SingleSound" id="{d7b13c1e-9b23-422f-90e3-ad68d807243b}">
 		<property name="start">
-			<value>5.1963054187192155</value>
+			<value>4.3463054187192185</value>
 		</property>
 		<property name="length">
 			<value>0.76800000000000002</value>
@@ -123,7 +123,7 @@
 	</object>
 	<object class="SingleSound" id="{95dfea14-c590-4f18-9c6d-0b6c47aa4676}">
 		<property name="start">
-			<value>5.6963054187192155</value>
+			<value>4.8463054187192185</value>
 		</property>
 		<property name="length">
 			<value>0.95999999999999996</value>
@@ -137,7 +137,7 @@
 	</object>
 	<object class="SingleSound" id="{ed23c5d3-06f5-41cb-b934-ed827a40940c}">
 		<property name="start">
-			<value>2.9500000000000002</value>
+			<value>2.1000000000000001</value>
 		</property>
 		<property name="length">
 			<value>1.4712698412698413</value>
@@ -151,7 +151,7 @@
 	</object>
 	<object class="SingleSound" id="{b9d8f3de-1e08-4707-a10d-210ce641eb93}">
 		<property name="start">
-			<value>4.1963054187192101</value>
+			<value>3.3463054187192105</value>
 		</property>
 		<property name="length">
 			<value>1.1368027210884353</value>
@@ -182,7 +182,10 @@
 	</object>
 	<object class="SingleSound" id="{949b5d92-e8a8-4e4a-ae43-bbac4f83f025}">
 		<property name="length">
-			<value>3.75</value>
+			<value>3.3499999999999996</value>
+		</property>
+		<property name="timelockedOffset">
+			<value>0.40000000000000002</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{0560b2d3-8925-4dd3-9932-b883ab68680b}</destination>
@@ -290,7 +293,7 @@
 	<object class="MixerBusFader" id="{5e6fca2c-d53b-4f69-8e07-609674fb9a8b}" />
 	<object class="AutomationPoint" id="{117bb851-1064-4265-acd9-61ad9611c6a9}">
 		<property name="position">
-			<value>5.1963054187192155</value>
+			<value>4.3463054187192185</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -301,7 +304,7 @@
 	</object>
 	<object class="AutomationPoint" id="{d7a4300c-564b-44d3-a6ee-4ae8cad0b634}">
 		<property name="position">
-			<value>5.3331081398076456</value>
+			<value>4.483108139807646</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -309,7 +312,7 @@
 	</object>
 	<object class="AutomationPoint" id="{1943ba2e-bd04-4859-b05a-f9e7dedbb42a}">
 		<property name="position">
-			<value>5.6963054187192155</value>
+			<value>4.8463054187192185</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -320,7 +323,7 @@
 	</object>
 	<object class="AutomationPoint" id="{6c2a4882-a127-494a-b5c0-eb11bdb8087b}">
 		<property name="position">
-			<value>5.9643054187192153</value>
+			<value>5.1143054187192183</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -328,7 +331,7 @@
 	</object>
 	<object class="AutomationPoint" id="{1ec62569-75c9-4c13-92cc-35485176fc34}">
 		<property name="position">
-			<value>5.6963054187192155</value>
+			<value>4.8463054187192185</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -339,7 +342,7 @@
 	</object>
 	<object class="AutomationPoint" id="{171ea469-d09e-4377-be72-ee0731e4c430}">
 		<property name="position">
-			<value>5.9643054187192153</value>
+			<value>5.1143054187192183</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -347,7 +350,7 @@
 	</object>
 	<object class="AutomationPoint" id="{99076fd3-0ea1-433c-ab20-80afacfb925a}">
 		<property name="position">
-			<value>4.1963054187192101</value>
+			<value>3.3463054187192105</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -358,7 +361,7 @@
 	</object>
 	<object class="AutomationPoint" id="{125e2db3-e987-43f2-bb9b-0655f0369dc4}">
 		<property name="position">
-			<value>4.4212698412698419</value>
+			<value>3.5712698412698414</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -366,7 +369,7 @@
 	</object>
 	<object class="AutomationPoint" id="{dedc8155-7723-453b-b6de-1b34cd094cc6}">
 		<property name="position">
-			<value>4.1963054187192101</value>
+			<value>3.3463054187192105</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -377,7 +380,7 @@
 	</object>
 	<object class="AutomationPoint" id="{6dcf8313-81ea-4359-85fd-fe0412ed0b28}">
 		<property name="position">
-			<value>4.4212698412698419</value>
+			<value>3.5712698412698414</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -385,7 +388,7 @@
 	</object>
 	<object class="AutomationPoint" id="{9a42c0bc-b6be-417c-a90d-cbf725c0b453}">
 		<property name="position">
-			<value>5.1963054187192155</value>
+			<value>4.3463054187192185</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -396,7 +399,7 @@
 	</object>
 	<object class="AutomationPoint" id="{a0a4e082-fcf4-453d-a5b7-a9a89d947bf9}">
 		<property name="position">
-			<value>5.3331081398076456</value>
+			<value>4.483108139807646</value>
 		</property>
 		<property name="value">
 			<value>0</value>
