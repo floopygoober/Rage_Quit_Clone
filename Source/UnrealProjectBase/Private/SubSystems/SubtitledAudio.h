@@ -3,8 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/RichTextBlock.h"
 #include "Components/SpeakerComponent.h"
+#include "Data/SubtitleConfig.h"
 #include "Data/SubtitleTableRow.h"
+#include "Data/TQueueLimitedLength.h"
 #include "Fonts/SlateFontInfo.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SubtitledAudio.generated.h"
@@ -41,8 +44,8 @@ struct FSubtitledAudioQueueObject
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	FString NameOfSpeaker;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
-	FSlateFontInfo SubtitleFont;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio", meta = (RowType="/Script/UMG.RichTextStyleRow"))
+	TObjectPtr<UDataTable> SubtitleFontStylesheet;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Subtitled Audio")
 	int Priority = -1;
@@ -75,9 +78,11 @@ class UNREALPROJECTBASE_API USubtitledAudio : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 
+	USubtitledAudio();
+
 public:
 	UFUNCTION(BlueprintCallable)
-	void TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue = true);
+	bool TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue = true);
 	UFUNCTION(BlueprintCallable)
 	void CancelActiveAudioAndSubtitles();
 
@@ -104,11 +109,12 @@ public:
 	FSubtitledAudioQueueObject ActiveSubtitledAudioQueueObject;
 	
 private:
-
 	TWeakObjectPtr<UFMODAudioComponent> ActiveAudioComponent;
 	TQueue<FSubtitledAudioQueueObject> SubtitledAudioQueue;
-	TQueue<FSubtitleTableRow> RecentlySpokenLines;
+	TLimitedQueue<FName> RecentlySpokenLines{5};
 	FTimerHandle SubtitleTimerHandle;
+	UPROPERTY()
+	TObjectPtr<USubtitleConfig> SubtitleConfig;
 
 	// FIXME: link to actual settings
 	bool bSubtitlesEnabled = true;
