@@ -6,6 +6,7 @@
 #include "FMODBlueprintStatics.h"
 #include "Components/MultiNiagaraComponent.h"
 #include "Controllers/CustomPlayerController.h"
+#include "GeometryCollection/GeometryCollectionComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -144,9 +145,10 @@ void APushable::OnHit(AActor* HitActor,
 			if (ActorsToAvoid.Contains(OtherActor) == false)
 			{
 				// protection for the case when printer A hit printer B, printer A destroys itself,
-				// pushesh printer B, which instantly collides with a currently null printer A
+				// pushes printer B, which instantly collides with a currently null printer A
 				// also generally good to have eh.
 				if (!OtherActor) return;
+				
 				Explode();
 			}
 		}
@@ -158,7 +160,6 @@ void APushable::Explode()
 	// spawn impact object
 	// set impact object location
 	// play sound
-	
 	const TObjectPtr<ABaseChaosImpact> Impact = GetWorld()->SpawnActor<ABaseChaosImpact>(
 		ExplosionSpawnPoint->GetComponentLocation(),
 		FRotator::ZeroRotator);
@@ -173,6 +174,13 @@ void APushable::Explode()
 		return;
 	}
 	
+	// spawn the gc!
+	GetWorld()->SpawnActor<AActor>(
+		PrinterGC_BP,
+		GetActorLocation(),
+		GetActorRotation());
+
+	// spawn the explosion!
 	Impact->Initialize(HitImpactParams, {});
 	Impact->DoAllActions();
 	
@@ -182,7 +190,6 @@ void APushable::Explode()
 	Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Swoosh->Stop();
-	ExplodeEvent.Broadcast();
 
 	// wait a bit to actually destroy it
 	FTimerHandle DestroyPrinterTimer;
@@ -200,6 +207,8 @@ void APushable::Explode()
 		5.0f,
 		false
 	);
+	
+	ExplodeEvent.Broadcast();
 }
 
 // Called every frame

@@ -21,7 +21,9 @@ public class UnrealProjectBase : ModuleRules
 			"UMG",
 			"AIModule",
 			"SlateCore",
-			"CommonUI"
+			"CommonUI",
+			"GeometryCollectionEngine",
+			"ChaosSolverEngine"
 		});
 	}
 }
