@@ -467,14 +467,9 @@ FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_
 
 			if (MarkerName == "Heartbeat")
 			{
-				TWeakObjectPtr<APlayerCharacter> CopyPlayerPtr = SelfRefInContext->PlayerPtr;
-				
-				AsyncTask(ENamedThreads::Type::GameThread, [CopyPlayerPtr]()
+				AsyncTask(ENamedThreads::Type::GameThread, [=]()
 				{
-					if (CopyPlayerPtr.IsValid())
-					{
-						CopyPlayerPtr->DoHeartbeat();
-					}
+					if (SelfRefInContext && SelfRefInContext->PlayerPtr.IsValid()) SelfRefInContext->PlayerPtr->DoHeartbeat();
 				});
 			}
 			else return FMOD_ERR_DSP_NOTFOUND;
