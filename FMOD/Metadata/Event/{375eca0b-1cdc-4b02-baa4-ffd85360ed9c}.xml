@@ -88,6 +88,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{1bb141cd-b1bd-468c-9787-e1c26737cd11}">
+		<property name="volume">
+			<value>-9.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{8d60b4a2-0394-4fed-b81d-a60085ccf655}</destination>
 		</relationship>
