@@ -772,6 +772,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{054dc064-7e00-4ac8-84a5-d3e6daff7aaf}">
+		<property name="volume">
+			<value>2.5</value>
+		</property>
 		<property name="name">
 			<value>Rage Music</value>
 		</property>
