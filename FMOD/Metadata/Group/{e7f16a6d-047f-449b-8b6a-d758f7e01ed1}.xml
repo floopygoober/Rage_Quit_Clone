@@ -4,6 +4,9 @@
 		<property name="name">
 			<value>Music</value>
 		</property>
+		<property name="maxInstances">
+			<value>1</value>
+		</property>
 		<relationship name="automators">
 			<destination>{23b8356a-f659-4b10-8a55-d46a7223dfa9}</destination>
 		</relationship>
