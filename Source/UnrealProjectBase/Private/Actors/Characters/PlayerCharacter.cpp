@@ -593,19 +593,25 @@ void APlayerCharacter::EndRage()
 			true);
 	
 	RageEmptied.Instance->release();
-
+	
 	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", 0.0f);
 	
 	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
+	
+	if (HeartbeatEvent.Instance)
+	{
+		HeartbeatEvent.Instance->stop(FMOD_STUDIO_STOP_IMMEDIATE);
+		HeartbeatEvent.Instance->release();
+	}
 }
 
 void APlayerCharacter::KillPlayer()
 {
+	EndRage();
 	Shover->EndShover();
 	Camera->bUsePawnControlRotation = false;
-	UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 0.0f);
 }
 
 #pragma endregion

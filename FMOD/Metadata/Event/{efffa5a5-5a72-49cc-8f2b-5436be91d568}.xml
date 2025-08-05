@@ -108,6 +108,7 @@
 	</object>
 	<object class="MixerBusPanner" id="{97b69aac-d8ff-4eca-86c9-6ca8926f541c}" />
 	<object class="ProgrammerSound" id="{89407b3f-bb06-4650-86d5-e8abd3b5bfc5}">
+		<property name="name" />
 		<relationship name="placeholder">
 			<destination>{1f53da87-0f82-4480-9a30-a44dd83cffeb}</destination>
 		</relationship>
