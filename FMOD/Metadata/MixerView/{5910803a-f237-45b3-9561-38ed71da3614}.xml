@@ -26,6 +26,7 @@
 			<destination>{048553e4-daac-4edb-ba54-de046c2e2eb7}</destination>
 			<destination>{cc180632-1f7e-40dc-90c0-d69bd2376686}</destination>
 			<destination>{d98dc243-9853-489e-ba76-4ae9285142e9}</destination>
+			<destination>{30c0d223-c58e-4676-b4d2-30ec392997cf}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
