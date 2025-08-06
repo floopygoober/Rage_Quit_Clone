@@ -5,7 +5,7 @@
 			<value>Printhia</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -205,6 +205,7 @@
 	<object class="MixerBusEffectChain" id="{8d60b4a2-0394-4fed-b81d-a60085ccf655}">
 		<relationship name="effects">
 			<destination>{5e6fca2c-d53b-4f69-8e07-609674fb9a8b}</destination>
+			<destination>{ead37ce4-37ee-4c4f-b136-593f0b577639}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5ca44eca-c1d4-4651-b192-3b76de83a7f9}" />
@@ -266,6 +267,7 @@
 	</object>
 	<object class="MixerBusPanner" id="{986530dd-6074-4511-81d2-901b5817671d}" />
 	<object class="MixerBusFader" id="{5e6fca2c-d53b-4f69-8e07-609674fb9a8b}" />
+	<object class="SpatialiserEffect" id="{ead37ce4-37ee-4c4f-b136-593f0b577639}" />
 	<object class="AutomationPoint" id="{90c5291d-a006-411d-b08f-2476312fe548}">
 		<property name="position">
 			<value>3.9999999999999982</value>
