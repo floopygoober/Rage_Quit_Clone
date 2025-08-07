@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{21732447-5ab0-45d8-920f-9787b4ec9110}">
 		<property name="name">
-			<value>PaperFlutter</value>
+			<value>RQ_Printer_hit_First</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
-			<destination>{aa6b7e7b-d2ee-4450-ad8e-318b55f23c94}</destination>
+			<destination>{fa971713-21ac-4bea-ab10-87bf283e8bd3}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{f0dd073d-4de9-409a-b649-9a8a03925567}</destination>
@@ -53,7 +53,7 @@
 			<destination>{51c9888c-3b8d-49b8-8e38-32c7caa6b7f5}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{fef1b0fb-a69d-423c-87be-43597398aa8c}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{292d72f3-a600-4fee-a7dd-ae6529144808}">
@@ -120,6 +120,7 @@
 	<object class="MixerBusEffectChain" id="{866ba3ba-1f39-4387-9a59-97349172792b}">
 		<relationship name="effects">
 			<destination>{67e2600d-160e-4088-ba35-4a1518fa52d7}</destination>
+			<destination>{cf3e058a-c621-4081-ae89-dce949fe57ba}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0319f127-efc6-478f-a190-6c919e6dda6f}" />
@@ -151,5 +152,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{8cbcd330-b418-49bd-a573-c1c1cc1cc3c1}" />
 	<object class="MixerBusFader" id="{67e2600d-160e-4088-ba35-4a1518fa52d7}" />
+	<object class="SpatialiserEffect" id="{cf3e058a-c621-4081-ae89-dce949fe57ba}" />
 	<object class="MixerBusFader" id="{14f6249c-a178-4866-95ac-9b744331f4f3}" />
 </objects>

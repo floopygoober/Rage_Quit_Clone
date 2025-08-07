@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{79baf54e-64b3-4109-ae48-fdc499b0046e}">
 		<property name="name">
-			<value>RangedBotFootsteps</value>
+			<value>RQ_EnemyMovement_RangedBotFootsteps</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
@@ -53,7 +53,7 @@
 			<destination>{d72403c1-0fba-4dbe-9af4-07906ea0eede}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{f8f407db-2d7e-46b6-b2f8-d55ee6da5a11}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{2fc02c4f-660d-440f-b346-928f8b306cfe}">
@@ -76,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{9c7269d7-3155-4488-b994-84f198aa66db}">
+		<property name="volume">
+			<value>-3.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{5908d38c-e509-415a-9e43-c6e24036cd1e}</destination>
 		</relationship>

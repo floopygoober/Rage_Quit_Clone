@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{bf0d2106-d40b-4192-8f84-68917b2645d9}">
+		<property name="assetPath">
+			<value>SFX/Enemy/RangedEnemy/GunFu/96 Sci Fi_Quick Garbled Flutter_Fast Garbled Flutter by_Fast Flutter Flurry_Fast Flutter Sweep By.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>14.199999999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0007398a-8526-4222-84a0-9fc057cc09e5}</destination>
+		</relationship>
+	</object>
+</objects>

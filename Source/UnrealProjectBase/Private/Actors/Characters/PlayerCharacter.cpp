@@ -15,6 +15,7 @@
 #include "Controllers/CustomPlayerController.h"
 #include "Data/Attacks/ShockwaveAttack.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Interfaces/Hittable.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Materials/MaterialParameterCollection.h"
@@ -23,6 +24,13 @@
 #include "UI/WidgetBlueprints/HudComponents/DirectionalDamageMask.h"
 #include "UI/WidgetBlueprints/HudComponents/HealthBar.h"
 #include "UI/WidgetBlueprints/HudComponents/RageBar.h"
+
+FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
+
+struct FFMODSelfRefData
+{
+	TWeakObjectPtr<APlayerCharacter> PlayerPtr;
+};
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -61,12 +69,23 @@ APlayerCharacter::APlayerCharacter()
 	RageHammerFlamesVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageHammerFlamesVFX"));
 	RageHammerFlamesVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
 	RageHammerFlamesVFX->SetAutoActivate(false);
+	// setup hammer charge vfx
+	// attachment set up in beginplay
+	HammerChargeVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("HammerChargeVFX"));
+	HammerChargeVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	HammerChargeVFX->SetAutoActivate(false);
+	// setup rage ready hammer vfx
+	// attachment set up in beginplay
+	RageReadyVFX = CreateDefaultSubobject<UNiagaraComponent>(TEXT("RageReadyVFX"));
+	RageReadyVFX->SetFirstPersonPrimitiveType(EFirstPersonPrimitiveType::FirstPerson);
+	RageReadyVFX->SetAutoActivate(false);
 	// setup windup camera shake base
 	WindUpCameraShakeSource = CreateDefaultSubobject<UCameraShakeSourceComponent>(TEXT("WindUpCameraShakeSourceComponent"));
 	WindUpCameraShakeSource->SetupAttachment(RootComponent);
 	// setup windup camera shake base
 	RageFlameSFX = CreateDefaultSubobject<UFMODAudioComponent>(TEXT("RageFlameSFX"));
 	RageFlameSFX->SetAutoActivate(false);
+	
 	if (PlayerStats && PlayerStats->EnragedFMODEvent) RageFlameSFX->SetEvent(PlayerStats->EnragedFMODEvent);
 }
 
@@ -89,6 +108,16 @@ void APlayerCharacter::BeginPlay()
 	Shover->OnShoverFirstHit.AddDynamic(this, &APlayerCharacter::OnFirstShoverHit);
 
 	RageHammerFlamesVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
+	
+	HammerChargeVFX->AttachToComponent(
+		GetMesh(),
+		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
+		FName(TEXT("HammerHead")));
+	
+	RageReadyVFX->AttachToComponent(
 		GetMesh(),
 		FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false),
 		FName(TEXT("HammerHead")));
@@ -172,6 +201,11 @@ void APlayerCharacter::OnCapsuleComponentHit(UPrimitiveComponent* HitComponent, 
 			|| -1 * Normal2D.Dot(Forward2D) > ForwardFacingImpactThreshold)
 		{
 			DoShockwave(Hit.ImpactNormal, Hit.ImpactPoint, bIsEnraged ? PlayerStats->RageShockwaveAttackParams : PlayerStats->RegularShockwaveAttackParams);
+
+			if (OtherActor->Implements<UHittable>())
+			{
+				IHittable::Execute_OnHit(OtherActor, Hit.ImpactPoint);
+			}
 		}
 	}
 }
@@ -274,19 +308,18 @@ void APlayerCharacter::DoShockwave(const FVector& UpDirection, const FVector& Hi
 		ExplosionSound.Instance->release();
 	}
 
+
 	// spawn huge decal
 	UDecalComponent* ImpactDecal = UGameplayStatics::SpawnDecalAtLocation(
 		GetWorld(),
 		ShockwaveParams->ImpactDecalMaterial,
-		FVector(1.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
+		FVector(10.0f, ShockwaveParams->InitialRadius, ShockwaveParams->InitialRadius),
 		HitLocation,
 		UpDirection.ToOrientationRotator(),
 		10.0f);
 
 	// rotate the decal randomly
 	ImpactDecal->AddRelativeRotation(FRotator(0.0f, 0.0f, FMath::FRandRange(0.0f, 360.0f)));
-
-	// TODO: play impact sound of hitactor
 }
 
 void APlayerCharacter::QueueShockwave()
@@ -306,13 +339,18 @@ void APlayerCharacter::LaunchForAttack(bool bLightOrHeavy)
 		LaunchVelocity.Z = 0;
 		
 		LaunchCharacter(LaunchVelocity, true, true);
-		
+
+		TWeakObjectPtr WeakThis = this;
 		FTimerHandle TimerHandle;
 		GetWorldTimerManager().SetTimer(
 			TimerHandle,
-			FTimerDelegate::CreateLambda([this]()
+			FTimerDelegate::CreateLambda([WeakThis]()
 			{
-				if (GetCharacterMovement()) GetCharacterMovement()->BrakingFrictionFactor = PlayerStats->DefaultBreakingFrictionFactor;
+				if (WeakThis.IsValid()
+					&& WeakThis->GetCharacterMovement())
+				{
+					WeakThis->GetCharacterMovement()->BrakingFrictionFactor = WeakThis->PlayerStats->DefaultBreakingFrictionFactor;
+				}
 			}),
 			0.2f,
 			false);
@@ -394,24 +432,72 @@ void APlayerCharacter::CheckRageFull()
 {
 	bIsRageFull = FMath::IsNearlyEqual(PlayerStats->MaxRage, CurrentRage);
 	if (!bIsRageFull) return;
-	if (GetWorldTimerManager().IsTimerActive(HasRageTimerHandle)) return;
 	if (bIsEnraged) return;
 	
 	OnRageFilled.Broadcast();
-	GetWorldTimerManager().SetTimer(
-		HasRageTimerHandle,
-		this, &APlayerCharacter::EnableRageJitter,
-		RageFullIndicatorFrequency,
-		true);
+
+	RageReadyVFX->Activate();
+	
+	HeartbeatEvent = UFMODBlueprintStatics::PlayEvent2D(
+		GetWorld(),
+		PlayerStats->RageFilledHeartbeatEvent,
+		false);
+	
+	HeartbeatEvent.Instance->start();
+	
+	FFMODSelfRefData* SelfRefData = new FFMODSelfRefData();
+	SelfRefData->PlayerPtr = this;
+	HeartbeatEvent.Instance->setUserData(SelfRefData);
+ 
+	HeartbeatEvent.Instance->setCallback(HeartbeatCallback, FMOD_STUDIO_EVENT_CALLBACK_TIMELINE_MARKER | FMOD_STUDIO_EVENT_CALLBACK_DESTROYED);
 }
 
-void APlayerCharacter::EnableRageJitter()
+FMOD_RESULT F_CALL HeartbeatCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters)
+{
+	switch (Type)
+	{
+	case FMOD_STUDIO_EVENT_CALLBACK_TIMELINE_MARKER:
+		{
+			FMOD::Studio::EventInstance* Instance = reinterpret_cast<FMOD::Studio::EventInstance*>(Event);
+			FFMODSelfRefData* SelfRefInContext = nullptr;
+			Instance->getUserData(reinterpret_cast<void**>(&SelfRefInContext));
+			
+			FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES* Marker = static_cast<FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES*>(Parameters);
+			FString MarkerName = StringCast<TCHAR>(Marker->name).Get();
+
+			if (MarkerName == "Heartbeat")
+			{
+				AsyncTask(ENamedThreads::Type::GameThread, [=]()
+				{
+					if (SelfRefInContext && SelfRefInContext->PlayerPtr.IsValid()) SelfRefInContext->PlayerPtr->DoHeartbeat();
+				});
+			}
+			else return FMOD_ERR_DSP_NOTFOUND;
+
+			return FMOD_OK;
+			break;
+		}
+		
+	case FMOD_STUDIO_EVENT_CALLBACK_DESTROYED:
+		{
+			FMOD::Studio::EventInstance* Instance = reinterpret_cast<FMOD::Studio::EventInstance*>(Event);
+			FFMODSelfRefData* SelfRefInContext = nullptr;
+			Instance->getUserData(reinterpret_cast<void**>(&SelfRefInContext));
+
+			delete SelfRefInContext;
+			return FMOD_OK;
+			break;
+		}
+	}
+
+	return FMOD_ERR_INTERNAL;
+}
+
+void APlayerCharacter::DoHeartbeat()
 {
 	// FIXME: am lazy, this is listened to only by self blueprint
 	RageIndicatorFadeIn.Broadcast();
-
-	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
-
+	
 	GetWorldTimerManager().SetTimer(
 		JitterTimerHandle,
 		FTimerDelegate::CreateLambda([this]()
@@ -421,6 +507,8 @@ void APlayerCharacter::EnableRageJitter()
 		}),
 		RageFullIndicatorLength,
 		false);
+	
+	UGameplayStatics::GetPlayerCameraManager(GetWorld(), 0)->StartCameraShake(PlayerStats->RageFilledCameraShake);
 }
 
 bool APlayerCharacter::TryDash()
@@ -451,6 +539,7 @@ void APlayerCharacter::TryUseRage()
 			GetWorld(),
 			PlayerStats->RageStartedFMODEvent,
 			true);
+		
 		UsedRage.Instance->release();
 
 		// set time dilation and timer for time dilation
@@ -472,7 +561,16 @@ void APlayerCharacter::TryUseRage()
 		DoShockwave(FVector::UpVector, GetActorLocation(), PlayerStats->UseRageShockwaveParams);
 
 		RageHammerFlamesVFX->Activate(true);
+		RageReadyVFX->Deactivate();
 		RageFlameSFX->Play();
+		
+		if (HeartbeatEvent.Instance)
+		{
+			HeartbeatEvent.Instance->stop(FMOD_STUDIO_STOP_IMMEDIATE);
+			HeartbeatEvent.Instance->release();
+		}
+
+		RageIndicatorFadeIn.Broadcast();
 
 		OnRageUsed.Broadcast();
 	}
@@ -495,19 +593,25 @@ void APlayerCharacter::EndRage()
 			true);
 	
 	RageEmptied.Instance->release();
-
+	
 	if (MPC_MainInstance) MPC_MainInstance->SetScalarParameterValue("RageAmount", 0.0f);
 	
 	RageHammerFlamesVFX->Deactivate();
 	RageIndicatorFadeOut.Broadcast();
 	OnRageEmptied.Broadcast();
+	
+	if (HeartbeatEvent.Instance)
+	{
+		HeartbeatEvent.Instance->stop(FMOD_STUDIO_STOP_IMMEDIATE);
+		HeartbeatEvent.Instance->release();
+	}
 }
 
 void APlayerCharacter::KillPlayer()
 {
+	EndRage();
 	Shover->EndShover();
 	Camera->bUsePawnControlRotation = false;
-	UFMODBlueprintStatics::SetGlobalParameterByName(FName("RageLevel"), 0.0f);
 }
 
 #pragma endregion

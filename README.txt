@@ -93,6 +93,9 @@ https://docs.google.com/document/d/1ehc-OdcEjhZ-r4bKV2TPgCoMvgrhyriVntRf9aBeU7U/
 ## 2dLayout
 https://drive.google.com/file/d/1OYD335yfWFqh2Vw1Hncqp9WqU3hGf859/view?usp=sharing
 
+## Git Repo
+https://github.com/vfs-sct/GD76PG27FP-RageQuit
+
 ### Gameplay Controls  
 Action               | Keyboard Control  | Gamepad Control
 ---                          |---                             |---
@@ -137,14 +140,13 @@ Tips
 In engine: Prototype > Levels >LeveldesignV2 > PL_Game
 Smash everything the more you smash the more rage you get
 Charge attack is the best mobility, there is some fun tech that allows players to dash while
- mid air for more controll and Climb walls. none of this is game Breaking, so we like it
+ mid air for more controll. dont get hit and kill all the robots
 ===================================================================
 Bugs
 
 Dashing while in noclip turns back on gravity and your still in noclip XD
 Bots can still push eachother off the Nav Mesh and they get stuck
-when using the teleport debug if you go back to a cleaned up room it wont restart
-Skip main cutescean doesnt work in build Right now (works great in editor)
 Cynthia voice lines somtimes get cut off
 Some robots get stuck in their chairs
+If the player is on some rubble somtimes they spin and twist suddenly
 ===================================================================

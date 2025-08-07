@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "FMODBlueprintStatics.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BindingComponents/PlayerBindingComponent.h"
 #include "Components/HealthComponent.h"
@@ -74,6 +75,10 @@ protected:
 	UPlayerHUD* PlayerHUD;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
 	UNiagaraComponent* RageHammerFlamesVFX;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
+	UNiagaraComponent* HammerChargeVFX;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "VFX")
+	UNiagaraComponent* RageReadyVFX;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VFX")
 	TObjectPtr<UCameraShakeSourceComponent> WindUpCameraShakeSource;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SFX")
@@ -84,17 +89,17 @@ protected:
 
 #pragma region DELEGATES
 public:
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	UPROPERTY(BlueprintAssignable, Category = "Rage")
 	FOnRageUsed OnRageUsed;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	UPROPERTY(BlueprintAssignable, Category = "Rage")
 	FOnRageFilled OnRageFilled;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	UPROPERTY(BlueprintAssignable, Category = "Rage")
 	FOnRageEmptied OnRageEmptied;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeIn RageIndicatorFadeIn;
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
 	FRageIndicatorFadeOut RageIndicatorFadeOut;
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, Category = "Rage")
+	UPROPERTY(BlueprintAssignable, Category = "Rage")
 	FRageAdded RageAdded;
 #pragma endregion
 
@@ -133,6 +138,7 @@ public:
 	bool bHasRageBar = true;
 
 private:
+	FFMODEventInstance HeartbeatEvent;
 	bool bDoShockwaveOnLand = false;
 	FTimerHandle HasRageTimerHandle;
 	FTimerHandle JitterTimerHandle;
@@ -183,10 +189,10 @@ protected:
 #pragma region FUNCTIONS
 	UFUNCTION()
 	void DoShockwave(const FVector& UpDirection, const FVector& HitLocation, UShockwaveAttack* ShockwaveParams);
-	UFUNCTION()
-	void EnableRageJitter();
 
 public:
+	UFUNCTION()
+	void DoHeartbeat();
 	UFUNCTION(BlueprintCallable)
 	bool TryDash();
 	UFUNCTION(BlueprintCallable)

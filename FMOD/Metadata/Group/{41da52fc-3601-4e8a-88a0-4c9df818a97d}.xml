@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{41da52fc-3601-4e8a-88a0-4c9df818a97d}">
+		<property name="name">
+			<value>HammerSounds</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{b7292a93-831b-4136-a3c4-3794e0bc6ff6}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{3c95cc9d-03a5-42c7-8b9c-a84f112b3355}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{544688c5-a056-470d-b842-53a663676a3e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{b7292a93-831b-4136-a3c4-3794e0bc6ff6}">
+		<relationship name="effects">
+			<destination>{1898b39a-dfe4-44bf-82b1-ba1fea210d49}</destination>
+			<destination>{40409a3a-6371-4fff-b3d6-3789080f0fd1}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{3c95cc9d-03a5-42c7-8b9c-a84f112b3355}" />
+	<object class="MixerBusFader" id="{1898b39a-dfe4-44bf-82b1-ba1fea210d49}" />
+	<object class="MixerSend" id="{40409a3a-6371-4fff-b3d6-3789080f0fd1}">
+		<property name="level">
+			<value>-10</value>
+		</property>
+		<property name="inputFormat">
+			<value>2</value>
+		</property>
+		<relationship name="mixerReturn">
+			<destination>{3bf59bde-78ae-4a26-8603-424378304b15}</destination>
+		</relationship>
+	</object>
+</objects>

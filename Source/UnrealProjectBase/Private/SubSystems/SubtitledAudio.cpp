@@ -6,6 +6,7 @@
 #include "FMODBlueprintStatics.h"
 #include "fmod_errors.h"
 #include "NiagaraScript.h"
+#include "Data/SubtitleConfig.h"
 #include "Data/SubtitleTableRow.h"
 #include "Interfaces/Talkable.h"
 #include "Kismet/GameplayStatics.h"
@@ -17,34 +18,57 @@ struct FFMODUserData
 	TWeakObjectPtr<USubtitledAudio> SubtitledAudioSystem = nullptr;
 	FMOD::Sound* Sound = nullptr;
 	unsigned DurationMS = 0;
+
+	bool IsValid() const
+	{
+		return CoreSystem
+		&& StudioSystem
+		&& SubtitledAudioSystem.IsValid()
+		&& Sound;
+	}
 };
 
 FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE Type, FMOD_STUDIO_EVENTINSTANCE* Event, void* Parameters);
 
-void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject)
+USubtitledAudio::USubtitledAudio() : ActiveSubtitledAudioQueueObject()
 {
-	if (!bVoiceLinesEnabled) return;
+	// FIXME: set path
+	static ConstructorHelpers::FObjectFinder<USubtitleConfig> Config(TEXT("/Game/Game/Data/Configs/SubtitleConfig"));
+	if (Config.Succeeded())
+	{
+		SubtitleConfig = Config.Object;
+	}
+}
+
+bool USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject SubtitledAudioQueueObject, bool bAddsToQueue)
+{
+	if (!bVoiceLinesEnabled) return false;
 	
 	if (!SubtitledAudioQueueObject.SoundDataTable)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SoundDataTable invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	if (SubtitledAudioQueueObject.LineName.IsNone())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "LineName empty in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	if (!SubtitledAudioQueueObject.TargetActor.IsValid())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "AttachmentActor is invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
 	}
 	SubtitledAudioQueueObject.SpeakerComponent = Cast<USpeakerComponent>(SubtitledAudioQueueObject.TargetActor->GetComponentByClass(USpeakerComponent::StaticClass()));
 	if (!SubtitledAudioQueueObject.SpeakerComponent.IsValid())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "SpeakerComponent is invalid in SubtitledAudioQueueObject");
-		return;
+		return false;
+	}
+
+	if (RecentlySpokenLines.Contains(SubtitledAudioQueueObject.LineName))
+	{
+		return false;
 	}
 	
 	if (SubtitledAudioQueueObject.Priority > ActiveSubtitledAudioQueueObject.Priority)
@@ -52,9 +76,13 @@ void USubtitledAudio::TryPlaySubtitledAudio(FSubtitledAudioQueueObject Subtitled
 		SubtitledAudioQueue.Empty();
 		CancelActiveAudioAndSubtitles();
 	}
+
+	if (!bAddsToQueue && !SubtitledAudioQueue.IsEmpty()) return false;
 	
 	SubtitledAudioQueue.Enqueue(SubtitledAudioQueueObject);
 	PlaySubtitledAudioFromQueue();
+
+	return true;
 }
 
 void USubtitledAudio::PlaySubtitledAudioFromQueue()
@@ -67,7 +95,7 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 	// perform cursory validation
 	if (SubtitledAudioQueueObject.IsValid()
 		&& SubtitledAudioQueueObject.SpeakerComponent.IsValid()
-		&& SubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+		&& SubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 	{
 		ActiveSubtitledAudioQueueObject = SubtitledAudioQueueObject;
 
@@ -79,25 +107,6 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			return;
 		}
 
-		// construct the instance
-		FMOD::Studio::EventDescription* DialogueDescription =  IFMODStudioModule::Get().GetEventDescription(ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODEvent, EFMODSystemContext::Runtime);
-		FMOD::Studio::EventInstance* DialogueInstance = nullptr;
-		DialogueDescription->createInstance(&DialogueInstance);
-
-		// construct & set instance metadata
-		FFMODUserData* UserData = new FFMODUserData();
-		UserData->StudioSystem = IFMODStudioModule::Get().GetStudioSystem(EFMODSystemContext::Runtime);
-		UserData->StudioSystem->getCoreSystem(&UserData->CoreSystem);
-		UserData->SubtitledAudioSystem = this;
-		DialogueInstance->setUserData(UserData);
-
-		// bind to callback
-		DialogueInstance->setCallback(StaticDialogueEventCallback, FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND | FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND);
-
-		// play instance
-		DialogueInstance->start();
-		DialogueInstance->release();
-		
 		// spawn fmodaudiocomponent attached to actor
 		ActiveAudioComponent = UFMODBlueprintStatics::PlayEventAttached(
 			ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODEvent,
@@ -106,15 +115,31 @@ void USubtitledAudio::PlaySubtitledAudioFromQueue()
 			FVector::ZeroVector,
 			EAttachLocation::Type::SnapToTarget,
 			true,
-			false,
+			true,
 			true);
 
+		// construct & set instance metadata
+		FFMODUserData* UserData = new FFMODUserData();
+		UserData->StudioSystem = IFMODStudioModule::Get().GetStudioSystem(EFMODSystemContext::Runtime);
+		UserData->StudioSystem->getCoreSystem(&UserData->CoreSystem);
+		UserData->SubtitledAudioSystem = this;
+		ActiveAudioComponent->StudioInstance->setUserData(UserData);
+		
+		// bind to callback
+		ActiveAudioComponent->StudioInstance->setCallback(StaticDialogueEventCallback, FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND | FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND);
+		
+		// set fmod key name
+		ActiveAudioComponent->SetProgrammerSoundName(ActiveSubtitledAudioQueueObject.SubtitleTableRow->FMODKey);
+		
 		// start speakable
 		if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid()
-			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bCanSpeak)
+			&& ActiveSubtitledAudioQueueObject.SpeakerComponent->bSpeakerActive)
 		{
 			if (ITalkable* AsTalkable = Cast<ITalkable>(ActiveSubtitledAudioQueueObject.SpeakerComponent.Get())) AsTalkable->StartTalking();
 		}
+
+		// add to recently spoken lines queue
+		RecentlySpokenLines.Enqueue(ActiveSubtitledAudioQueueObject.LineName);
 	}
 }
 
@@ -156,13 +181,15 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 					Props->sound = reinterpret_cast<FMOD_SOUND*>(Sound);
 					Props->subsoundIndex = Info.subsoundindex;
 					Sound->getLength(&Context->DurationMS, FMOD_TIMEUNIT_MS);
-					
-					Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
 
 					// defer broadcasting the setsubtitlesection delegate to the gamethread, which should be safe 
 					AsyncTask(ENamedThreads::Type::GameThread, [=]()
 						{
-							Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+							if (Context && Context->SubtitledAudioSystem.IsValid())
+							{
+								Context->SubtitledAudioSystem->ActiveSubtitledAudioQueueObject.Sound = Sound;
+								Context->SubtitledAudioSystem->SetSubtitleSection(0, Context);
+							}
 						});
 				}
 			}
@@ -188,6 +215,8 @@ FMOD_RESULT F_CALL StaticDialogueEventCallback(FMOD_STUDIO_EVENT_CALLBACK_TYPE T
 						Context->SubtitledAudioSystem->CancelActiveAudioAndSubtitles();
 						Context->SubtitledAudioSystem->PlaySubtitledAudioFromQueue();
 					}
+
+					delete Context;
 				});
 
 			break;
@@ -225,22 +254,24 @@ void USubtitledAudio::SetSubtitleSection(const int SubtitleIndex, FFMODUserData*
 	{
 		// get subtitle text
 		const FText SubtitleText = FText::FromString(ActiveSubtitledAudioQueueObject.SubtitleTableRow->Subtitle[SubtitleIndex]);
-		
+
+		// empty safety for the conversion below
+		if (SubtitleText.IsEmpty()) return;
 		// display the subtitle
 		FString SubtitleString = SubtitleText.ToString();
 		
 		SubtitlePlayed.Broadcast(SubtitleString, ActiveSubtitledAudioQueueObject);
-		
 	}
-	
+
+	TWeakObjectPtr WeakThis = this;
 	// schedule next subtitle
 	GetWorld()->GetTimerManager().SetTimer(
 		SubtitleTimerHandle,
-		FTimerDelegate::CreateLambda([=, this]()
+		FTimerDelegate::CreateLambda([=]()
 		{
-			if (IsValid(this) && SubtitlePlayed.IsBound())
+			if (WeakThis.IsValid() && WeakThis->SubtitlePlayed.IsBound())
 			{
-				SetSubtitleSection(SubtitleIndex + 1, ActiveInstanceUserData);
+				WeakThis->SetSubtitleSection(SubtitleIndex + 1, ActiveInstanceUserData);
 			}
 		}),
 		TimeForSubtitle,
@@ -254,7 +285,13 @@ void USubtitledAudio::CancelActiveAudioAndSubtitles()
 	if (SubtitleStopped.IsBound()) SubtitleStopped.Broadcast();
 
 	// cancel sound
-	if (ActiveSubtitledAudioQueueObject.Sound) ActiveSubtitledAudioQueueObject.Sound->release();
+	if (ActiveAudioComponent.IsValid())
+	{
+		ActiveAudioComponent->Stop();
+		ActiveAudioComponent->Release();
+	}
+	
+	// if (ActiveSubtitledAudioQueueObject.Sound) ActiveSubtitledAudioQueueObject.Sound->release();
 
 	// disable speaker vfx
 	if (ActiveSubtitledAudioQueueObject.SpeakerComponent.IsValid())

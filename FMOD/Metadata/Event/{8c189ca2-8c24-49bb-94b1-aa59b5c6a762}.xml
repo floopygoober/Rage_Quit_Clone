@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{8c189ca2-8c24-49bb-94b1-aa59b5c6a762}">
 		<property name="name">
-			<value>PrinterExplosion</value>
+			<value>RQ_Destroyable_Printer_Explosion</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
-			<destination>{aa6b7e7b-d2ee-4450-ad8e-318b55f23c94}</destination>
+			<destination>{fa971713-21ac-4bea-ab10-87bf283e8bd3}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{dc8b4073-1419-4adc-91eb-d17866b65cfe}</destination>
@@ -54,7 +54,7 @@
 			<destination>{75dc6838-10b9-4f83-a927-fde48d63ce18}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{fef1b0fb-a69d-423c-87be-43597398aa8c}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{aee28eba-7990-4aff-b69c-3f533269eae4}">
@@ -165,6 +165,7 @@
 	<object class="MixerBusEffectChain" id="{875c2a85-632d-4c72-b519-6e5b380094a7}">
 		<relationship name="effects">
 			<destination>{ea1e1985-dcc9-4823-b154-08aa99870ec0}</destination>
+			<destination>{9075c86b-164a-4167-9427-2770421a6740}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{8f329744-94fe-42bc-8ad5-2479287003ec}" />
@@ -251,6 +252,7 @@
 	</object>
 	<object class="MixerBusPanner" id="{b5114e36-9f04-4246-9ffa-663250b6848e}" />
 	<object class="MixerBusFader" id="{ea1e1985-dcc9-4823-b154-08aa99870ec0}" />
+	<object class="SpatialiserEffect" id="{9075c86b-164a-4167-9427-2770421a6740}" />
 	<object class="AutomationPoint" id="{f3a50365-b361-48f8-bbbd-31081d1fcc63}">
 		<property name="position">
 			<value>0</value>

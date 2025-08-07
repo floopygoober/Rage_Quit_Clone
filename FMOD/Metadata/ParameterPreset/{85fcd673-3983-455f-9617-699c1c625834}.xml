@@ -16,14 +16,17 @@
 			<value>2</value>
 		</property>
 		<property name="maximum">
-			<value>5</value>
+			<value>8</value>
 		</property>
 		<property name="enumerationLabels">
+			<value>None</value>
 			<value>Drywall</value>
 			<value>Metal</value>
 			<value>Wood</value>
 			<value>Glass</value>
 			<value>Paper</value>
+			<value>Electric</value>
+			<value>VendingMachine</value>
 		</property>
 		<property name="initialValue">
 			<value>2</value>

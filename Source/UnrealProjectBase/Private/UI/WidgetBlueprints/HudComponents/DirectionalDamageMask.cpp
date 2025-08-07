@@ -142,7 +142,13 @@ void UDirectionalDamageMask::OnPlayerHealthBroadcasted(float CurrentPlayerHealth
 		MinAlpha = (PlayerLowHealthThreshold - (CurrentPlayerHealth / 2)) / PlayerLowHealthThreshold; // turn it into the min alpha value
 	} else
 	{
-		MinAlpha = 0.0f; // turn off the min alpha change;
+		// turn off the min alpha change;
+		MinAlpha = 0.0f;
+		
+		// Use the same timer setup to melt away the damage mask again. makes it less jarring.
+		GetWorld()->GetTimerManager().SetTimer(TimerHandle, this,
+											&UDirectionalDamageMask::UpdateDamageMask,
+											TimerUpdateFrequency, true);
 	}
 }
 

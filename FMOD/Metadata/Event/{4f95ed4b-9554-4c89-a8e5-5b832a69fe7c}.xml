@@ -56,10 +56,14 @@
 			<destination>{d21df137-54c9-4eb6-8902-3dfbb05e996e}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{624df206-3571-4de2-99d7-56b2d3fd6e9c}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{6019dcde-ba0f-482c-9c95-a4a22dccf4e0}" />
+	<object class="EventAutomatableProperties" id="{6019dcde-ba0f-482c-9c95-a4a22dccf4e0}">
+		<property name="maximumDistance">
+			<value>10000</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{537d1078-2e12-4677-b1e8-a2d89435b9dc}" />
 	<object class="Timeline" id="{d4b2a9d8-6714-4d65-a56d-5a8453ac42d2}">
 		<property name="isProxyEnabled">
@@ -72,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{6e14ba7d-5d19-4a67-9bd2-6ead461c8363}">
+		<property name="volume">
+			<value>3.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{c1b3c53a-e199-463b-b57c-fdd81d18ac58}</destination>
 		</relationship>
@@ -96,6 +103,7 @@
 	<object class="MixerBusEffectChain" id="{c1b3c53a-e199-463b-b57c-fdd81d18ac58}">
 		<relationship name="effects">
 			<destination>{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}</destination>
+			<destination>{1f8cb742-b7c4-45a4-86fd-d34de69256b4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5224941b-4804-4379-8739-e55f2491201f}" />
@@ -106,4 +114,21 @@
 	</object>
 	<object class="MixerBusFader" id="{19e5076a-11e1-484c-9f1a-68d853157b8d}" />
 	<object class="MixerBusFader" id="{a8a7ca6c-e39a-4d8e-9605-0b54962e7a42}" />
+	<object class="MultibandEqEffect" id="{1f8cb742-b7c4-45a4-86fd-d34de69256b4}">
+		<property name="bypass">
+			<value>true</value>
+		</property>
+		<property name="filterTypeB">
+			<value>14</value>
+		</property>
+		<property name="frequencyA">
+			<value>12063.5361</value>
+		</property>
+		<property name="frequencyB">
+			<value>72.2634354</value>
+		</property>
+		<property name="qualityA">
+			<value>2</value>
+		</property>
+	</object>
 </objects>

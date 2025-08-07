@@ -89,7 +89,11 @@
 			<destination>{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{cf7a299f-f7e3-418e-961b-875a0eb3a382}" />
+	<object class="EventAutomatableProperties" id="{cf7a299f-f7e3-418e-961b-875a0eb3a382}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{cd07772f-0b11-4ba3-bc57-bc42c09ae828}" />
 	<object class="MarkerTrack" id="{48d5187d-c2f9-4820-803d-7ecce72c0e99}" />
 	<object class="MarkerTrack" id="{3a1025bf-b948-4b8a-9ca7-0f167a5394eb}" />
@@ -768,6 +772,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{054dc064-7e00-4ac8-84a5-d3e6daff7aaf}">
+		<property name="volume">
+			<value>2.5</value>
+		</property>
 		<property name="name">
 			<value>Rage Music</value>
 		</property>

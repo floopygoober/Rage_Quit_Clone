@@ -5,7 +5,7 @@
 			<value>EricVoice</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -56,10 +56,14 @@
 			<destination>{09ac6ea8-6dc6-42ec-bd5e-60d2d94a2ecd}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{624df206-3571-4de2-99d7-56b2d3fd6e9c}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{a51e0ae9-f1ce-40b4-88f8-3b7e9dc01c02}" />
+	<object class="EventAutomatableProperties" id="{a51e0ae9-f1ce-40b4-88f8-3b7e9dc01c02}">
+		<property name="maximumDistance">
+			<value>100</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{5f43488e-109e-4ae2-ae10-74d771058353}" />
 	<object class="Timeline" id="{fe9c16ed-b9c8-4e79-92ba-3e066d5b1c98}">
 		<property name="isProxyEnabled">
@@ -72,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{cdf6d829-1bfc-462c-9fd9-08f5d4d7c06b}">
+		<property name="volume">
+			<value>-3</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{71b460fc-fcda-41fa-8c6b-db217a806e70}</destination>
 		</relationship>
@@ -96,14 +103,17 @@
 	<object class="MixerBusEffectChain" id="{71b460fc-fcda-41fa-8c6b-db217a806e70}">
 		<relationship name="effects">
 			<destination>{867babb1-2921-4dc5-af74-8409b70f537d}</destination>
+			<destination>{b1609f25-b942-44a8-a498-b556908d8509}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{97b69aac-d8ff-4eca-86c9-6ca8926f541c}" />
 	<object class="ProgrammerSound" id="{89407b3f-bb06-4650-86d5-e8abd3b5bfc5}">
+		<property name="name" />
 		<relationship name="placeholder">
 			<destination>{1f53da87-0f82-4480-9a30-a44dd83cffeb}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{d66df81f-e507-48d6-8ada-8d5a7a01135d}" />
 	<object class="MixerBusFader" id="{867babb1-2921-4dc5-af74-8409b70f537d}" />
+	<object class="SpatialiserEffect" id="{b1609f25-b942-44a8-a498-b556908d8509}" />
 </objects>

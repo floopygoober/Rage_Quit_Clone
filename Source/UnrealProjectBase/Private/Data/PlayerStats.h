@@ -33,7 +33,7 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attack")
     float AttackSpeed_Rage = 1.2f;
-	
+
 	// Dash Smash Travelling
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dash Smash Travelling")
     float LightAttackStepForce = 500.0f;
@@ -70,6 +70,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
     float ChargingMoveSpeedMult = 0.5f;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement")
+    float FootstepIncrementDistSqr = 150000.0f;
+	
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement|Dash")
     float DashVelocity = 2000.0f;
 	
@@ -157,6 +160,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	TSubclassOf<UCameraShakeBase> OnDamageCameraShake_High = nullptr;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
+	UFMODEvent* RageFilledHeartbeatEvent;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback | On Damage")
 	UFMODEvent* HurtFMODEvent;

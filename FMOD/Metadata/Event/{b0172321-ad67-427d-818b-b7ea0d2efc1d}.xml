@@ -5,7 +5,7 @@
 			<value>JamesVoice</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{456ba6b3-225b-442e-91c4-ed6b066df6af}</destination>
@@ -56,10 +56,14 @@
 			<destination>{09f02809-794c-47bc-875f-dd1f31ef9be4}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{624df206-3571-4de2-99d7-56b2d3fd6e9c}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{16a3c68a-e3e5-4ca0-a6cb-9738bd3154ab}" />
+	<object class="EventAutomatableProperties" id="{16a3c68a-e3e5-4ca0-a6cb-9738bd3154ab}">
+		<property name="maximumDistance">
+			<value>1000</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{fac082d2-b476-4b6a-be4b-91951a1eacce}" />
 	<object class="Timeline" id="{480e8342-2f4e-408d-9307-5189ffe168b5}">
 		<property name="isProxyEnabled">
@@ -96,6 +100,7 @@
 	<object class="MixerBusEffectChain" id="{17ba8de5-b88a-4e94-ab9e-392f0b1999ea}">
 		<relationship name="effects">
 			<destination>{d4d03015-6e09-4f99-baa9-b963d215e2ca}</destination>
+			<destination>{c065a394-7940-4688-99ce-8287026774a3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{73d15769-d72b-4f20-9d8f-b146bd1bf3a0}" />
@@ -106,4 +111,5 @@
 	</object>
 	<object class="MixerBusFader" id="{c7d57f5e-4bed-44e2-bf50-fafce4248334}" />
 	<object class="MixerBusFader" id="{d4d03015-6e09-4f99-baa9-b963d215e2ca}" />
+	<object class="SpatialiserEffect" id="{c065a394-7940-4688-99ce-8287026774a3}" />
 </objects>

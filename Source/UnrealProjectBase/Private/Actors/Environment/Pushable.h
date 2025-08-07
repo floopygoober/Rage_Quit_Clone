@@ -5,13 +5,15 @@
 #include "CoreMinimal.h"
 #include "Actors/BaseChaosImpact.h"
 #include "FMODAudioComponent.h"
-#include "NiagaraComponent.h"
 #include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
+#include "GeometryCollection/GeometryCollectionObject.h"
 #include "Pushable.generated.h"
 
 class UMultiNiagaraComponent;
 class UHealthComponent;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FPrinterEvent);
 
 UCLASS()
 class APushable : public AActor
@@ -50,6 +52,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Tunables")
 	int PushableHealth = 1;
 	
+	UPROPERTY(EditDefaultsOnly, Category = "Tunables")
+	TSubclassOf<AActor> PrinterGC_BP;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "DONT TOUCH FOR NOW")
 	UClass* ImpactClass;
 	
@@ -58,6 +63,12 @@ public:
 
 	UFUNCTION()
 	void Explode();
+
+	// callbacks
+	UPROPERTY(BlueprintAssignable)
+	FPrinterEvent ExplodeEvent;
+	UPROPERTY(BlueprintAssignable)
+	FPrinterEvent DestroyEvent;
 	
 protected:
 	virtual void BeginPlay() override;

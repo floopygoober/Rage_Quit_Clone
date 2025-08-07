@@ -75,7 +75,11 @@
 			<destination>{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{a21822b2-c6c2-4007-9f2c-918441006268}" />
+	<object class="EventAutomatableProperties" id="{a21822b2-c6c2-4007-9f2c-918441006268}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{428b1ecc-e7a6-4f55-8575-500c50fc80c8}" />
 	<object class="MarkerTrack" id="{a76c9aec-c3e4-4f6c-a4be-211e26c1a91e}" />
 	<object class="MarkerTrack" id="{e87da710-10a2-4ff2-9c2c-714155cf4840}" />
@@ -513,7 +517,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{816714c2-76e2-4a0d-8280-ac856a9149d0}">
 		<property name="volume">
-			<value>1.5</value>
+			<value>2.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 3</value>

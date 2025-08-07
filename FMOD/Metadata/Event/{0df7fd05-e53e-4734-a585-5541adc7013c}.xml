@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{0df7fd05-e53e-4734-a585-5541adc7013c}">
 		<property name="name">
-			<value>EnemyGunshot</value>
+			<value>RQ_EnemyAttacks_EnemyGunshot</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
@@ -53,7 +53,7 @@
 			<destination>{70bc7cbf-9573-4ee2-a5b5-d8a16e9ed098}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{75c39ce4-7e80-471a-bf09-f3731a5e6338}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{9d4447cc-f2e6-4c05-bbc6-c17e95fc7cdb}">

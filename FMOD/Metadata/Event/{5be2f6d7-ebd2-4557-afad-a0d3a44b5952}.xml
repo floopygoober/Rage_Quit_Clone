@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{5be2f6d7-ebd2-4557-afad-a0d3a44b5952}">
 		<property name="name">
-			<value>EnemyStunned</value>
+			<value>RQ_EnemyShield_EnemyStunned</value>
 		</property>
 		<property name="outputFormat">
 			<value>2</value>
@@ -57,7 +57,7 @@
 			<destination>{978b1919-939b-4f9b-9d27-44b0a6357592}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{175c9fbe-5ae8-41f1-a6ae-2c0079f33b39}</destination>
+			<destination>{75c39ce4-7e80-471a-bf09-f3731a5e6338}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{0fcf66b3-2f2e-4801-aac4-eaa327e8eeed}" />

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{c8d7d688-8a5c-4a76-9f2b-435f5a3d0ca5}">
+		<property name="name">
+			<value>Parameter 1</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1fe3472f-553b-4a54-976e-510d10293c10}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{bb736e51-2e05-4b05-91fb-d421ddc07a7e}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{bb736e51-2e05-4b05-91fb-d421ddc07a7e}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

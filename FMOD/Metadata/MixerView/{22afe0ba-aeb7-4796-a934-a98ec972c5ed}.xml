@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{22afe0ba-aeb7-4796-a934-a98ec972c5ed}">
+		<property name="name">
+			<value>PlayerSFX</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{544688c5-a056-470d-b842-53a663676a3e}</destination>
+			<destination>{4fe6ada9-2521-49bd-bd48-24a7e2c56c53}</destination>
+			<destination>{41da52fc-3601-4e8a-88a0-4c9df818a97d}</destination>
+			<destination>{091fa825-5e21-495e-a366-b637328f7b66}</destination>
+			<destination>{7671691d-6b1d-4320-8560-310923fc27e5}</destination>
+			<destination>{90d351f1-6bba-40b0-a8f9-e2f27985f64b}</destination>
+			<destination>{39e8e9e8-3ffb-4f27-85ee-acc5d705ff82}</destination>
+			<destination>{f052930e-81cd-4ca6-b69f-3abb3eafcd59}</destination>
+			<destination>{b9fe2fcb-acd7-4bfd-a860-91111e0a21f3}</destination>
+			<destination>{17cff1e4-5bda-4ca2-81eb-bc2b4df1bcc5}</destination>
+			<destination>{280abffa-c659-402d-b540-94b90b50d346}</destination>
+			<destination>{d2dbe5f9-6a05-475f-bf2a-4ebbd3152e53}</destination>
+			<destination>{61ad573d-13e0-4bcc-bc77-540371fd1d6d}</destination>
+			<destination>{bba15bf4-3bd0-4b8f-9f22-984d91da961c}</destination>
+			<destination>{3107f50b-6f03-4076-9244-fbf14363d5c4}</destination>
+			<destination>{f848ec23-0b65-4ab1-99ee-be126819bbf3}</destination>
+			<destination>{3877a1fc-defe-41ab-aedc-cf7cdb98d416}</destination>
+			<destination>{f5bbb874-492a-4152-99e7-ed1ea7553dd4}</destination>
+			<destination>{b0de3542-dc10-4373-b433-03378b4b2550}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a411aa95-e250-4143-8c2e-069c398563d5}</destination>
+		</relationship>
+	</object>
+</objects>

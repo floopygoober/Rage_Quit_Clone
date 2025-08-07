@@ -9,6 +9,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "HealthComponent.h"
 #include "NiagaraComponent.h"
+#include "Interfaces/Hittable.h"
 #include "ShieldComponent.generated.h"
 
 class UNiagaraSystem;
@@ -20,7 +21,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FShieldEvent);
  * 
  */
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
-class UShieldComponent : public UStaticMeshComponent
+class UNREALPROJECTBASE_API UShieldComponent : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 
@@ -56,12 +57,6 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UNiagaraSystem* ShieldBreakVFX;
-
-	// UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
-	// UNiagaraSystem* ShieldDownVFX;
-
-	// UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
-	// UNiagaraComponent* ShieldDownVFXComponent;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Plugs")
 	UNiagaraSystem* ShieldResetVFX;
