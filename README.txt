@@ -42,34 +42,26 @@ Keyboard, mouse, and speakers
 ===================================================================
 
 ### Gameplay Controls  
-Action               | Keyboard Control  | Gamepad Control
----                          |---                             |---
-Move                    | WASD                     | NA
-Aim                       | Mouse Look          | NA
-Light Attack         | Mouse L (click)    | NA
-Heavy Attack       | Mouse L (Hold)    | NA
-Dash                    | Shift                         | NA
-Parry                    | Mouse R (click)    | NA
-Pause                  | P /Esc                     | NA
+Action            | Keyboard Control   | Gamepad Control
+---               |---                 |---
+Move              | WASD               | NA
+Aim               | Mouse Look         | NA
+Light Attack      | Mouse L (click)    | NA
+Heavy Attack      | Mouse L (Hold)     | NA
+Dash              | Shift              | NA
+Parry             | Mouse R (click)    | NA
+Pause             | P /Esc             | NA
 
 ### Debug Controls  
-Action                              | Keyboard Control
----                                     |---          
-Heal                                | 1              
-Instant Rage                  | 2 
-Exit to Main Menu        | 3
-Debug Tools Menu     | /       
-Noclip                             | N
-Kill Bubble                     | K
-GodMode                      |G
-
-### Debug Menu Options ###
----
-No Clip
-God Mode
-Beat 1,2,3 teleport
-Instant Heal
-Instant Rage
+Action            | Keyboard Control
+---               |---          
+Heal              | 1              
+Instant Rage      | 2 
+Exit to Main Menu | 3
+Debug Tools Menu  | /       
+Noclip            | N
+Kill Bubble       | K
+GodMode           |G
 
 ===================================================================
 
