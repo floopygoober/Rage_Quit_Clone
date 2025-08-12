@@ -50,20 +50,30 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* PlayerActor, AActo
 	// FORMULA FOR ANGLE BETWEEN 2 VECTORS
 	// cos(theta) = (A DOT B) / (A.Mag * B.Mag) 
 	// Angle = inverse COS((A DOT B) / (A.Mag * B.Mag)) -> inverse COS(ForwardDot / BottomMagnitudeResult) = our angle. 
-
-	//this is no longer the forward but i was off by 90, this made it 180 but i can fix it with this and a - in the dot
+	
 	FVector2D PlayerForward(PlayerActor->GetActorForwardVector().X, PlayerActor->GetActorForwardVector().Y);
-	FVector2D InstigatorForward(Instigator->GetActorForwardVector().X, Instigator->GetActorForwardVector().Y);
+	FVector2D PlayerRight(PlayerActor->GetActorRightVector().X, PlayerActor->GetActorRightVector().Y);
+
+	const FVector DirectionToInstigator = PlayerActor->GetActorLocation() - Instigator->GetActorLocation();
+	FVector2D DamageDirection(DirectionToInstigator.X, DirectionToInstigator.Y);
+
+	// normalize for consistency
+	PlayerForward.Normalize();
+	PlayerRight.Normalize();
+	DamageDirection.Normalize();
 
 	// Get the dot result of the angle between the players forward vector and the attacker using using The players vector as our origin forward.
-	float ForwardDot = FVector2D::DotProduct(PlayerForward, InstigatorForward);
+	float ForwardDot = FVector2D::DotProduct(PlayerForward, DamageDirection);
+	float RightDot = FVector2D::DotProduct(PlayerRight, DamageDirection);
 
-	//now get the magnitude of each vector and multiply them together
-	float BottomMagnitudeResult = PlayerForward.Size() * InstigatorForward.Size(); // the bottom divisor of the formula
-
-	// its not a magic number if you use a library to get it :)
-	float AngleInRadians  = FMath::Acos(ForwardDot / BottomMagnitudeResult) + PI/2;
-
+	// Using Atan2 we can get the the corect angle in every direction, we flip the Right dot so left/right shows properly on hud. 
+	float AngleInRadians = FMath::Atan2(ForwardDot, -RightDot);
+	
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Angle in Degrees: %f"), FMath::RadiansToDegrees(AngleInRadians)));
+	}
+	
 	// pass it off to be converted to screenspace coordinates. 
 	ConvertToScreenSpaceDirection(AngleInRadians);	
 }
