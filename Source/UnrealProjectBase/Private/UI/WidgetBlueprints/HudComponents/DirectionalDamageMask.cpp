@@ -20,6 +20,7 @@ void UDirectionalDamageMask::NativeConstruct()
 	{
 		PlayerCharacter->OnTakeAnyDamage.AddDynamic(this, &UDirectionalDamageMask::OnPlayerTakeDamage); 
 		PlayerCharacter->GetHealthComponent()->OnHealthChange.AddDynamic(this, &UDirectionalDamageMask::OnPlayerHealthBroadcasted); 
+		PlayerCharacter->GetHealthComponent()->OnHeal.AddDynamic(this, &UDirectionalDamageMask::ClearDamageMask); 
 		PlayerLowHealthThreshold = PlayerCharacter->GetHealthComponent()->GetLowHealthBarrier();
 	}
 	
@@ -155,6 +156,16 @@ void UDirectionalDamageMask::OnPlayerHealthBroadcasted(float CurrentPlayerHealth
 											&UDirectionalDamageMask::UpdateDamageMask,
 											TimerUpdateFrequency, true);
 	}
+}
+
+void UDirectionalDamageMask::ClearDamageMask(float HealthAmount)
+{
+	CurrentMaskAlpha = 0.0f;
+	CurrentMaskIntensity = 0.0f;
+	DamageTaken = 0.0f;
+	DamageMaskMaterial->SetVectorParameterValue(DamageDirectionParamName, FLinearColor(0.5f, 0.5f, 0.0f, 1.0f));
+	DamageMaskImage->SetOpacity(CurrentMaskAlpha);
+	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
 }
 
 //	listens to the player's health change delegate broadcast
