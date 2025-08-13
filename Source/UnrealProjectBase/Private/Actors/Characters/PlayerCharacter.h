@@ -213,5 +213,6 @@ public:
 	void HandleDeadBot(AActor* DeadBot);
 	UFUNCTION(BlueprintCallable)
 	void CreateAndShowHUD(APlayerController* InPLayerController);
+	void InitializeHUDComponents();
 #pragma endregion
 };
