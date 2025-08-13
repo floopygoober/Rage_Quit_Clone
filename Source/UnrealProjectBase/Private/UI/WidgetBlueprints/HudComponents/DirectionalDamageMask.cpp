@@ -69,11 +69,6 @@ void UDirectionalDamageMask::CalculateDamageDirection(AActor* PlayerActor, AActo
 	// Using Atan2 we can get the the corect angle in every direction, we flip the Right dot so left/right shows properly on hud. 
 	float AngleInRadians = FMath::Atan2(ForwardDot, -RightDot);
 	
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, FString::Printf(TEXT("Angle in Degrees: %f"), FMath::RadiansToDegrees(AngleInRadians)));
-	}
-	
 	// pass it off to be converted to screenspace coordinates. 
 	ConvertToScreenSpaceDirection(AngleInRadians);	
 }
