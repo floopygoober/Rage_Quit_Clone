@@ -62,9 +62,6 @@
 		<property name="maxVoices">
 			<value>1</value>
 		</property>
-		<property name="voiceStealing">
-			<value>3</value>
-		</property>
 	</object>
 	<object class="MarkerTrack" id="{bee68a6e-f9fd-4430-9feb-ce85038fe21d}" />
 	<object class="MarkerTrack" id="{1bb4e7c7-3d89-4373-a30d-839a43dff848}" />
