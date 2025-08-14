@@ -61,7 +61,7 @@ Exit to Main Menu | 3
 Debug Tools Menu  | /       
 Noclip            | N
 Kill Bubble       | K
-GodMode           |G
+GodMode           | G
 
 ===================================================================
 
