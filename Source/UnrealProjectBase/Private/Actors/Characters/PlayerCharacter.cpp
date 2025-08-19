@@ -378,35 +378,44 @@ void APlayerCharacter::HandleDeadBot(AActor* DeadBot)
 	}
 }
 
-void APlayerCharacter::CreateAndShowHUD(APlayerController* InPLayerController)
+void APlayerCharacter::CreateAndShowHUD(APlayerController* InPlayerController)
 {
-	if (!PlayerHUD && InPLayerController)
-	{		
-		if (PlayerHUDClass) // --> UPROPERTY(EditDefaultsOnly) TSubclassOf<UPlayerHUD> HUDWidgetClass;
-		{	
-			PlayerHUD = CreateWidget<UPlayerHUD>(InPLayerController, PlayerHUDClass);
+    if (!InPlayerController || PlayerHUD || !PlayerHUDClass)
+    {
+        return;
+    }
+    
+    PlayerHUD = CreateWidget<UPlayerHUD>(InPlayerController, PlayerHUDClass);
+    if (!PlayerHUD)
+    {
+        return;
+    }
 
-			if (PlayerHUD)
-			{
-				PlayerHUD->AddToViewport();
-			}
+    PlayerHUD->AddToViewport();
+    InitializeHUDComponents();
+}
 
-			if (PlayerHUD->HealthProgressBar)
-			{
-				PlayerHUD->HealthProgressBar->InitWithHealthComp(this->HealthComponent);
-			}
-
-			if (PlayerHUD->RageProgressBar)
-			{
-				PlayerHUD->RageProgressBar->InitWithPlayerCharacter(this);
-			}
-
-			if (PlayerHUD->DamageMask)
-			{
-				PlayerHUD->DamageMask->PlayerCharacter = this;
-			}
-		}
-	}
+void APlayerCharacter::InitializeHUDComponents()
+{
+    if (!PlayerHUD)
+    {
+        return;
+    }
+	
+    if (PlayerHUD->HealthProgressBar)
+    {
+        PlayerHUD->HealthProgressBar->InitWithHealthComp(HealthComponent);
+    }
+	
+    if (PlayerHUD->RageProgressBar)
+    {
+        PlayerHUD->RageProgressBar->InitWithPlayerCharacter(this);
+    }
+	
+    if (PlayerHUD->DamageMask)
+    {
+        PlayerHUD->DamageMask->PlayerCharacter = this;
+    }
 }
 
 #pragma region RAGE

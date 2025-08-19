@@ -44,7 +44,7 @@ class UDirectionalDamageMask : public UUserWidget
 	float DamageTaken = 0.0f;
 	float CurrentMaskAlpha = 0.0f;
 	float MinAlpha = 0.0f;
-	float MinMaskIntensity = 1.0f;
+	float MinMaskIntensity = 2.0f;
 	float MaxMaskIntensity = 4.0f;
 	FTimerHandle TimerHandle;
 	
@@ -96,7 +96,8 @@ private:
 	UFUNCTION()
 	void OnPlayerHealthBroadcasted(float CurrentPlayerHealth);
 
-
+	UFUNCTION(BlueprintCallable)
+	void ClearDamageMask(float HealthAmount);
 #pragma endregion
 	
 };
