@@ -28,6 +28,11 @@ public:
 		return A == B;
 	}
 
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "PlusEqual Float (+=)"))
+	static float PlusEqual_Float(float Input, const float Delta)
+	{
+		return Input += Delta;
+	}
 };
 
 

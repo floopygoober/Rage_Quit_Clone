@@ -26,3 +26,4 @@ int32 UGameplayFunctions::HashStringToInt(const FString& Input)
 {
 	return static_cast<int32>(GetTypeHash(Input));
 }
+
