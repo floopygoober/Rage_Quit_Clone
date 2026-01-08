@@ -1,3 +1,15 @@
+========================================##IMPORTANT NOTE##================================================
+
+For anyone taking the time to look into this project, first of all thanks! I was not the only contributor on this project.
+
+This showcases one of the coolest projects ive had the chance to work on that i can share publicly. 
+
+Within this readme you can see all of the core team members and links to documentation and the software used.
+
+This project is no longer in development so the main goal was to make it public so anyone interested in my work can see the fantastic project i was lucky enough to help develop. 
+
+==========================================================================================================
+
 # Rage Quit
 Rage Quit is a fast-paced first-person Melee combat game set in a soulless 90s-style mega-corporate tower, where you play as the last human employee. 
 After being fired by email, you grab your sledgehammer and go on a rampage. With physics-driven movement, a Rage-fueled combat system, and a destructible 
